@@ -98,6 +98,10 @@ Cloudflare Turnstile widget 網域只加 `read-mei.vercel.app`
 已讀／刪除／隔離移動可用。權杖輪換：改 Vercel 環境變數後
 在主版收件匣貼上新值即可（舊值立即失效）。
 
+## v2.0.3 啟動相容守衛＋錯誤可見（2026-12-21）
+
+v2.0.2 線上全新瀏覽器仍顯示「載入失敗」：啟動路徑仍有多處未守衛的瀏覽器 API（matchMedia 於設定頁渲染/傾斜/主題/安裝偵測、FitOneLine canvas 量測、液體 ResizeObserver/IntersectionObserver 建構、Intl 日期格式、Turnstile render、YouTube player、AbortController），任一在真瀏覽器/WebView 缺失或丟錯都會整頁進錯誤邊界，jsdom 預設 stub 掩蓋了這類錯誤。v2.0.3 逐一守衛（失敗略過該功能、不擋啟動），錯誤邊界與 boot 看門狗顯示實際錯誤訊息（`data-boot-error` 可見小字）方便截圖診斷。資產 `?v=2.0.3`，SW 快取 `readmei-v2.0.3`，紀錄格式不變。敵意環境 jsdom 驗證（matchMedia 缺失、RO/IO 建構丟錯、canvas 丟錯、fonts 缺失）可正常渲染五分頁。
+
 ## v2.0.2 全新開啟載入失敗修正（2026-12-21）
 
 v2.0.1 的 boot 看門狗以 capture 監聽所有 error 事件，附屬資源（圖示／字體／統計腳本）載入失敗、ResizeObserver loop 警告或未處理的 promise 拒絕都可能在渲染前後清掉 root 誤顯示「載入失敗」（jsdom 不派發資源 error 事件，本地測試看不出來）。v2.0.2 改以 root 實際內容判定啟動成功、有內容永不清除、逾時拉長至 25 秒，只有 app.js 本身載入失敗才提早提示；FitOneLine／液體的 ResizeObserver 與字體事件、matchMedia 舊版 addListener 加守衛，缺新式 API 的舊瀏覽器／WebView 不再整頁進錯誤邊界。資產改以 `?v=2.0.2` 載入，SW 快取 `readmei-v2.0.2`，紀錄格式不變。
