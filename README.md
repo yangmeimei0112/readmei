@@ -98,6 +98,14 @@ Cloudflare Turnstile widget 網域只加 `read-mei.vercel.app`
 已讀／刪除／隔離移動可用。權杖輪換：改 Vercel 環境變數後
 在主版收件匣貼上新值即可（舊值立即失效）。
 
+## v2.0.5 window.va 撞名修復（2026-12-21）
+
+真正根因確認：網頁版 `assets/app.js` 原為 classic script 且未包 IIFE，頂層 `var` 全部掛上 `window`；壓縮器把 React `useContext` 別名縮成全域 `va`，而 `assets/analytics.js`＋defer 載入的 `/_vercel/insights/script.js`（Vercel Web Analytics）會覆寫 `window.va`。App 渲染時呼叫到的已是 Analytics 函式、回傳 `undefined`，因此拋出「No QueryClient set, use QueryClientProvider to set one」——Provider 其實有包，本地/jsdom 未載入 insights 時不會觸發。v2.0.5 起 `share-src/build.mjs` 以 Bun `format: "iife"` 打包，變數隔離在函式作用域、不再污染 `window`。資產 `?v=2.0.5`，SW 快取 `readmei-v2.0.5`，紀錄格式不變。驗證：jsdom 依線上順序載入 analytics→boot→app 後再以 insights 方式覆寫 `window.va`，舊 v2.0.4 重現 No QueryClient 失敗，新 v2.0.5 五分頁正常渲染、`data-booted=1`。
+
+## v2.0.4 QueryClientProvider 修復（2026-12-21）
+
+線上錯誤「No QueryClient set, use QueryClientProvider to set one」：網頁版 App 本體 hooks 必須在 QueryClientProvider 內。v2.0.4 起 share-src `App` 自帶 Provider 包住內層 `AppInner`（與主版 main 包 Provider 一致的保證，入口 main 不再重複包），任何入口直接渲染 `<App />` 都不會缺 Provider。資產 `?v=2.0.4`，SW 快取 `readmei-v2.0.4`，紀錄格式不變。全新 jsdom 驗證無此錯誤、五分頁正常渲染。
+
 ## v2.0.3 啟動相容守衛＋錯誤可見（2026-12-21）
 
 v2.0.2 線上全新瀏覽器仍顯示「載入失敗」：啟動路徑仍有多處未守衛的瀏覽器 API（matchMedia 於設定頁渲染/傾斜/主題/安裝偵測、FitOneLine canvas 量測、液體 ResizeObserver/IntersectionObserver 建構、Intl 日期格式、Turnstile render、YouTube player、AbortController），任一在真瀏覽器/WebView 缺失或丟錯都會整頁進錯誤邊界，jsdom 預設 stub 掩蓋了這類錯誤。v2.0.3 逐一守衛（失敗略過該功能、不擋啟動），錯誤邊界與 boot 看門狗顯示實際錯誤訊息（`data-boot-error` 可見小字）方便截圖診斷。資產 `?v=2.0.3`，SW 快取 `readmei-v2.0.3`，紀錄格式不變。敵意環境 jsdom 驗證（matchMedia 缺失、RO/IO 建構丟錯、canvas 丟錯、fonts 缺失）可正常渲染五分頁。
