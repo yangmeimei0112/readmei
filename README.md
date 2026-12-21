@@ -73,7 +73,7 @@
 - 安全標頭見 `vercel.json`：多檔案同源部署（index.html＋assets/），
   嚴格 CSP（`script-src 'self'`，Analytics 腳本同源載入）。
 
-## 網頁版回饋 API 部署（v1.27.0）
+## 網頁版回饋 API 部署（v2.0.0）
 
 網頁版表單 POST 同網域 `/api/feedback` → Vercel Function → Neon
 `web_feedback` 表；主版收件匣以擁有者權杖代理讀取合併顯示。

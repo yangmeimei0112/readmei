@@ -17,7 +17,7 @@
  * （icon-192.png、icon-512.png、icon-maskable-512.png、
  * apple-touch-icon.png）；缺檔時逐項容錯，不會讓安裝整體失敗。
  */
-const CACHE = "readmei-v1.27.0";
+const CACHE = "readmei-v2.0.0";
 const SHELL = [
   "./",
   "./index.html",
