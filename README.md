@@ -98,6 +98,10 @@ Cloudflare Turnstile widget 網域只加 `read-mei.vercel.app`
 已讀／刪除／隔離移動可用。權杖輪換：改 Vercel 環境變數後
 在主版收件匣貼上新值即可（舊值立即失效）。
 
+## v2.0.2 全新開啟載入失敗修正（2026-12-21）
+
+v2.0.1 的 boot 看門狗以 capture 監聽所有 error 事件，附屬資源（圖示／字體／統計腳本）載入失敗、ResizeObserver loop 警告或未處理的 promise 拒絕都可能在渲染前後清掉 root 誤顯示「載入失敗」（jsdom 不派發資源 error 事件，本地測試看不出來）。v2.0.2 改以 root 實際內容判定啟動成功、有內容永不清除、逾時拉長至 25 秒，只有 app.js 本身載入失敗才提早提示；FitOneLine／液體的 ResizeObserver 與字體事件、matchMedia 舊版 addListener 加守衛，缺新式 API 的舊瀏覽器／WebView 不再整頁進錯誤邊界。資產改以 `?v=2.0.2` 載入，SW 快取 `readmei-v2.0.2`，紀錄格式不變。
+
 ## v2.0.1 黑畫面快取修正（2026-12-21）
 
 資產改以 `?v=2.0.1` 載入避開已被瀏覽器長期快取的 v2.0.0 程式；`/assets/*` 不再送 immutable 快取標頭，避免部署途中被快取住舊檔後長期無法更新。啟動看門狗改為渲染成功後才解除，渲染錯誤顯示重新載入提示。使用者紀錄格式與 localStorage key 不變。
