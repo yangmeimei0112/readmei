@@ -17,7 +17,7 @@
  * （icon-192.png、icon-512.png、icon-maskable-512.png、
  * apple-touch-icon.png）；缺檔時逐項容錯，不會讓安裝整體失敗。
  */
-const CACHE = "readmei-v2.0.0";
+const CACHE = "readmei-v2.0.1";
 const SHELL = [
   "./",
   "./index.html",
@@ -66,7 +66,7 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "reload" })
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();
@@ -84,7 +84,7 @@ self.addEventListener("fetch", (event) => {
 
   event.respondWith(
     caches.match(request).then((hit) => {
-      const network = fetch(request)
+      const network = fetch(request, { cache: "reload" })
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();
