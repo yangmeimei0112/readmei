@@ -1,12 +1,20 @@
-/* 啟動看門狗（v2.0.1）：App 若因舊快取/網路/程式錯誤未成功渲染，
+/* 啟動看門狗（v2.0.2）：App 若因舊快取/網路/程式錯誤未成功渲染，
    顯示可重新載入的提示，避免只剩黑畫面。
-   判定「已啟動」需同時滿足 data-booted=1 且 root 有實際內容；
-   渲染錯誤造成 root 被清空時，即使曾標記也會顯示提示。 */
+   v2.0.1 誤判修正：先前以 capture 監聽所有 error 事件，任何子資源
+   （圖示、字體、統計腳本等）載入失敗、ResizeObserver loop 警告或
+   未處理的 promise 拒絕，都會在 App 渲染前後把 root 內容清掉換成
+   「載入失敗」，真實瀏覽器全新開啟也會中招（jsdom 不派發資源
+   error 事件，所以本地測試看不出來）。現在只看 root 是否已有
+   App 實際內容：有內容永不清除；逾時仍只有載入佔位才提示重載。
+   逾時拉長到 25 秒，避免慢網路下載約 1MB app.js 時誤判。 */
 (function () {
   function appReady(root) {
-    if (!root || root.getAttribute("data-booted") !== "1") return false;
-    if (root.querySelector(".boot")) return false;
-    return (root.textContent || "").replace(/\s+/g, "").length > 0;
+    if (!root) return false;
+    if (root.querySelector("#boot-reload")) return false;
+    var clone = root.cloneNode(true);
+    var boots = clone.querySelectorAll(".boot");
+    for (var i = 0; i < boots.length; i++) boots[i].remove();
+    return (clone.textContent || "").replace(/\s+/g, "").length > 0;
   }
   function showReload() {
     var root = document.querySelector("[data-app-root]");
@@ -32,7 +40,12 @@
       } catch (e) { done(); }
     });
   }
-  window.addEventListener("error", function () { setTimeout(showReload, 300); }, true);
-  window.addEventListener("unhandledrejection", function () { setTimeout(showReload, 300); });
-  setTimeout(showReload, 10000);
+  // 只有 App 主程式本身載入失敗才提早提示；其他資源錯誤不干擾啟動。
+  window.addEventListener("error", function (e) {
+    var t = e && e.target;
+    if (t && t.tagName === "SCRIPT" && /assets\/app\.js/.test(t.src || "")) {
+      setTimeout(showReload, 300);
+    }
+  }, true);
+  setTimeout(showReload, 25000);
 })();
