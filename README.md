@@ -76,17 +76,18 @@
 ## 網頁版回饋 API 部署（v2.0.0）
 
 網頁版表單 POST 同網域 `/api/feedback` → Vercel Function → Neon
-`web_feedback` 表；主版收件匣以擁有者權杖代理讀取合併顯示。
+`web_feedback` 表；主版收件匣以簽章自動連接代理讀取合併顯示（v2.0.6 起不用貼權杖）。
 讀書資料不經過 API。未設定完成前 API 回 `503 not_configured`，
 表單自動退回電子郵件寄出，不會壞掉。
 
 Vercel 專案 `readmei` → Settings → Environment Variables（Production）
-需設定以下五個變數（值只放 Vercel 後台，絕不進 GitHub／聊天／前端）：
+需設定以下變數（密鑰只放 Vercel 後台，絕不進 GitHub／聊天／前端；公鑰非密鑰）：
 
 | 變數 | 說明 |
 |---|---|
 | `DATABASE_URL` | Neon 專案 `reading-sync` 的連線字串（建議 pooled） |
-| `FEEDBACK_OWNER_TOKEN` | 擁有者權杖，密碼產生器產生 32 字元以上隨機字串；主版收件匣「網頁版回饋權杖」欄貼上相同值 |
+| `FEEDBACK_OWNER_PUBLIC_KEY` | 主版收件匣簽章公鑰（SPKI base64，非密鑰）；由主版 action `getFeedbackPublicKey` 取得後放進來驗簽，使用者不用貼任何權杖 |
+| `FEEDBACK_OWNER_TOKEN` | 舊擁有者權杖（保留相容，自動連接確認後可移除） |
 | `FEEDBACK_HASH_SECRET` | IP／內容 HMAC 雜湊鹽，32 字元以上隨機字串（與權杖不同值） |
 | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile widget 的 secret key |
 | `TURNSTILE_SITE_KEY` | Turnstile site key（公開值，經 `GET /api/feedback?action=config` 回給前端，前端不硬編） |
@@ -95,8 +96,11 @@ Cloudflare Turnstile widget 網域只加 `read-mei.vercel.app`
 （本機測試可另加 `localhost`）。設定完環境變數後重新部署，
 再依序驗證：`GET /api/feedback?action=config` 回 `enabled:true`、
 網頁版送出一則測試回饋、主版收件匣出現「網頁版」徽章、
-已讀／刪除／隔離移動可用。權杖輪換：改 Vercel 環境變數後
-在主版收件匣貼上新值即可（舊值立即失效）。
+已讀／刪除／隔離移動可用。金鑰輪換：主版 DB 清除簽章私鑰後重新取得公鑰、更新 Vercel 環境變數即可。
+
+## v2.0.6 網頁版回饋自動連接（2026-12-21）
+
+開發者收件匣移除「網頁版回饋權杖」欄位，不用再貼任何密碼。改為簽章自動連接：主版 server 首次使用時自產 ECDSA P-256 金鑰對，私鑰只存主版資料庫 settings（匯出備份白名單不含、不進前端、不經聊天）；公鑰（非密鑰）放 Vercel 環境變數 `FEEDBACK_OWNER_PUBLIC_KEY`（SPKI base64，由主版 action `getFeedbackPublicKey` 取得）。每次呼叫 `/api/feedback` 以私鑰簽 canonical 字串（版本＋時間戳＋method＋path＋body），Vercel 端驗簽＋5 分鐘時間窗防重放；`GET /api/feedback?action=config` 的 `ownerAuth: "signature"` 表示配對完成。舊 `FEEDBACK_OWNER_TOKEN` 保留相容、確認自動連接後可移除。資產 `?v=2.0.6`，SW 快取 `readmei-v2.0.6`，紀錄格式不變。
 
 ## v2.0.5 window.va 撞名修復（2026-12-21）
 
