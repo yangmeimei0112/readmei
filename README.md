@@ -98,6 +98,10 @@ Cloudflare Turnstile widget 網域只加 `read-mei.vercel.app`
 網頁版送出一則測試回饋、主版收件匣出現「網頁版」徽章、
 已讀／刪除／隔離移動可用。金鑰輪換：主版 DB 清除簽章私鑰後重新取得公鑰、更新 Vercel 環境變數即可。
 
+## v2.0.7 網頁版回饋讀不到修復（2026-12-21）
+
+擁有者簽章呼叫不再套用瀏覽器 Origin 檢查（Space server fetch 可能自動帶 Origin 而被 403 誤擋，安全性由簽章驗證把關）；主版呼叫逾時 6 秒改 15 秒並自動重試一次，新增 `getFeedbackConnectionStatus` 診斷 action。資產 `?v=2.0.7`，SW 快取 `readmei-v2.0.7`。
+
 ## v2.0.6 網頁版回饋自動連接（2026-12-21）
 
 開發者收件匣移除「網頁版回饋權杖」欄位，不用再貼任何密碼。改為簽章自動連接：主版 server 首次使用時自產 ECDSA P-256 金鑰對，私鑰只存主版資料庫 settings（匯出備份白名單不含、不進前端、不經聊天）；公鑰（非密鑰）放 Vercel 環境變數 `FEEDBACK_OWNER_PUBLIC_KEY`（SPKI base64，由主版 action `getFeedbackPublicKey` 取得）。每次呼叫 `/api/feedback` 以私鑰簽 canonical 字串（版本＋時間戳＋method＋path＋body），Vercel 端驗簽＋5 分鐘時間窗防重放；`GET /api/feedback?action=config` 的 `ownerAuth: "signature"` 表示配對完成。舊 `FEEDBACK_OWNER_TOKEN` 保留相容、確認自動連接後可移除。資產 `?v=2.0.6`，SW 快取 `readmei-v2.0.6`，紀錄格式不變。
