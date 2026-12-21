@@ -17,7 +17,7 @@
  * （icon-192.png、icon-512.png、icon-maskable-512.png、
  * apple-touch-icon.png）；缺檔時逐項容錯，不會讓安裝整體失敗。
  */
-const CACHE = "readmei-v1.26.0";
+const CACHE = "readmei-v1.27.0";
 const SHELL = [
   "./",
   "./index.html",
@@ -60,6 +60,9 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.startsWith("/_vercel/")) return;
+  // 回饋 API 不進快取：config／送出結果必須即時，離線時由表單退回郵件備援。
+  if (url.pathname.startsWith("/api/")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(

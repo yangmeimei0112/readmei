@@ -19,6 +19,9 @@
 - `client/`、`server/`、`drizzle/`、`tests/`：主版（Muse Space／Android 方向）
   原始碼與測試；網頁版原始碼與主版共用大部分模組，資料層不同
   （網頁版 localStorage、主版資料庫）。
+- `api/feedback.js`、`lib/feedback-core.js`：網頁版回饋 API（Vercel Function，
+  零 npm 依賴，Neon 以 SQL-over-HTTP 查詢）；`docs/web-feedback-schema.sql`
+  為建表 SQL（API 首次請求也會自動 idempotent 建表）。
 
 ## 資料保存規則（發布時不可違反）
 
@@ -55,12 +58,42 @@
 
 ## 安全與隱私
 
-- 網頁版沒有自建伺服器與帳號，讀書紀錄只存使用者瀏覽器；網站由 Vercel 代管，
-  代管商會處理基本連線日誌。詳見 App 內隱私權政策與使用條款。
-- 外部連線僅 Google Fonts（字體）與 YouTube（專注音樂嵌入，
-  使用 youtube-nocookie 網域）；無廣告、無行為分析 SDK。
-- 安全標頭見 `vercel.json`。現行單檔以 data: URI 載入 JS／CSS／manifest，
-  CSP 因此需允許 `script-src data:`／`style-src data:`，防護力有限；
-  拆成多檔案部署（同源 app.js／app.css）後應收緊為嚴格 CSP
-  （移除 data:、style 僅保留必要 `'unsafe-inline'`），並先以
-  Report-Only 驗證無違規再 enforce。
+- 網頁版沒有帳號，讀書紀錄只存使用者瀏覽器、不上傳；唯一例外是使用者主動
+  送出的意見回饋，經同網域 `/api/feedback` 存入 Neon（新加坡）回饋資料庫，
+  進開發者主版收件匣（Turnstile 機器人驗證＋限流＋隔離，IP 只存 HMAC 雜湊，
+  保留 2 年）。網站由 Vercel 代管，代管商會處理基本連線日誌；公開網頁版
+  使用 Vercel Web Analytics 匿名流量統計（彙總造訪人數／瀏覽量等，
+  不含讀書紀錄、不用 Cookie）。詳見 App 內隱私權政策與使用條款。
+- 外部連線僅 Google Fonts（字體）、YouTube（專注音樂嵌入，
+  使用 youtube-nocookie 網域）、Cloudflare Turnstile（回饋機器人驗證，
+  challenges.cloudflare.com）與同源 Vercel Web Analytics 端點
+  （`/_vercel/insights/*`，匿名彙總流量統計）；無廣告、無跨站追蹤。
+  啟用方式：Vercel 專案後台 Analytics → Enable Web Analytics，
+  之後重新部署，`/_vercel/insights/script.js` 才會由平台提供。
+- 安全標頭見 `vercel.json`：多檔案同源部署（index.html＋assets/），
+  嚴格 CSP（`script-src 'self'`，Analytics 腳本同源載入）。
+
+## 網頁版回饋 API 部署（v1.27.0）
+
+網頁版表單 POST 同網域 `/api/feedback` → Vercel Function → Neon
+`web_feedback` 表；主版收件匣以擁有者權杖代理讀取合併顯示。
+讀書資料不經過 API。未設定完成前 API 回 `503 not_configured`，
+表單自動退回電子郵件寄出，不會壞掉。
+
+Vercel 專案 `readmei` → Settings → Environment Variables（Production）
+需設定以下五個變數（值只放 Vercel 後台，絕不進 GitHub／聊天／前端）：
+
+| 變數 | 說明 |
+|---|---|
+| `DATABASE_URL` | Neon 專案 `reading-sync` 的連線字串（建議 pooled） |
+| `FEEDBACK_OWNER_TOKEN` | 擁有者權杖，密碼產生器產生 32 字元以上隨機字串；主版收件匣「網頁版回饋權杖」欄貼上相同值 |
+| `FEEDBACK_HASH_SECRET` | IP／內容 HMAC 雜湊鹽，32 字元以上隨機字串（與權杖不同值） |
+| `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile widget 的 secret key |
+| `TURNSTILE_SITE_KEY` | Turnstile site key（公開值，經 `GET /api/feedback?action=config` 回給前端，前端不硬編） |
+
+Cloudflare Turnstile widget 網域只加 `read-mei.vercel.app`
+（本機測試可另加 `localhost`）。設定完環境變數後重新部署，
+再依序驗證：`GET /api/feedback?action=config` 回 `enabled:true`、
+網頁版送出一則測試回饋、主版收件匣出現「網頁版」徽章、
+已讀／刪除／隔離移動可用。權杖輪換：改 Vercel 環境變數後
+在主版收件匣貼上新值即可（舊值立即失效）。
