@@ -53,3 +53,74 @@ App 內可選字體經 Google Fonts 載入，皆為 SIL Open Font License 1.1（
 - Apple、iOS、Mac、Android、Windows、Google Fonts、YouTube、Vercel 等
   名稱與標誌為其各自權利人的商標；本 App 與宣傳素材中提及或描繪平台標誌，
   僅為說明支援平台之指示性使用，不表示與該等權利人有任何合作或背書關係。
+
+---
+
+## English
+
+### Project license status
+
+© 咩創意工作室 meicreativestudio. All rights reserved.
+
+This repository **includes no open-source license (no LICENSE file)**.
+Publicly viewing the source does not grant reuse rights: except for
+viewing and forking as permitted by the GitHub Terms of Service, you may
+not reproduce, distribute, or adapt this project's code, interface design,
+icons, the name "讀咩 ReadMei", or related text, or use them commercially,
+without the developer's written consent. If the project is open-sourced in
+the future, a LICENSE file will be added and announced; until then, do not
+assume this project uses MIT or any other open-source license.
+
+### Third-party component licenses
+
+This app uses the third-party components below; rights belong to their
+respective owners and they are used under their own license terms. The
+table is the maintainer's record; the authoritative text is each
+component's official license. When redistributing this app, retain the
+copyright and license notices each component requires.
+
+| Component | Purpose | License |
+|---|---|---|
+| React, React DOM | UI framework | MIT |
+| Tailwind CSS | Styling utility | MIT |
+| TanStack Query (@tanstack/react-query) | Data state management | MIT |
+| Recharts | Charts | MIT |
+| Zod | Data validation | MIT |
+| Drizzle ORM | Main-version database access | Apache License 2.0 |
+| TypeScript | Development tool | Apache License 2.0 |
+| Muse Space SDK (@hatch/space-sdk) | Main-version platform SDK (private) | Under Muse platform terms; not publicly licensed |
+
+### Font licenses
+
+Selectable in-app fonts are loaded via Google Fonts and are all under the
+SIL Open Font License 1.1 (OFL 1.1): free for commercial use with no
+attribution required; the font files themselves must not be sold
+separately; if fonts are ever bundled into a native app, include the OFL
+notice in the app.
+
+- 思源黑體 Noto Sans TC, 思源宋體 Noto Serif TC
+- 霞鶩文楷 TC (LXGW WenKai TC), 霞鶩標題黑 (LXGW Marker Gothic)
+- 粉圓 Huninn, 芫荽 Iansui
+
+The system-default font option only references device font names and does
+not distribute font files.
+
+### Music and media
+
+- Promo video music: "Our Journey" by Michael Ramir C., from Mixkit, used
+  under the Mixkit free license (commercial use allowed, no attribution
+  required). The track is used only in the promo video and is not
+  distributed with the app or this repository.
+- In-app focus music is official YouTube embedded streaming; copyright
+  belongs to the original channels/rights holders. This app does not
+  download, transcode, or redistribute that content.
+
+### Trademarks
+
+- "讀咩 ReadMei" and the 咩創意工作室 marks are names and marks used by
+  the developer.
+- Apple, iOS, Mac, Android, Windows, Google Fonts, YouTube, Vercel, and
+  other names and marks are trademarks of their respective owners.
+  Mentions or depictions of platform marks in this app and promo materials
+  are nominative use to indicate supported platforms only, and do not imply
+  any partnership with or endorsement by those owners.
