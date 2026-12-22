@@ -49,6 +49,43 @@
             "isPartOf": { "@id": "https://read-mei.vercel.app/#website" }
           },
           {
+            "@type": "FAQPage",
+            "@id": "https://read-mei.vercel.app/#faq",
+            "inLanguage": "zh-TW",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "讀咩 ReadMei 是什麼？",
+                "acceptedAnswer": { "@type": "Answer", "text": "讀咩 ReadMei 是記錄閱讀進度的 App：以書和單元記錄讀到第幾頁，圖塊像液體一樣隨進度填滿，還有番茄鐘專注計時和考試倒數配速。" }
+              },
+              {
+                "@type": "Question",
+                "name": "讀咩 ReadMei 要錢嗎？",
+                "acceptedAnswer": { "@type": "Answer", "text": "不用，讀咩 ReadMei 免費使用，沒有廣告。" }
+              },
+              {
+                "@type": "Question",
+                "name": "使用讀咩 ReadMei 需要註冊帳號嗎？",
+                "acceptedAnswer": { "@type": "Answer", "text": "不需要註冊，打開網頁就能直接開始記錄閱讀進度。" }
+              },
+              {
+                "@type": "Question",
+                "name": "我的閱讀紀錄存在哪裡？",
+                "acceptedAnswer": { "@type": "Answer", "text": "紀錄只存在你自己的瀏覽器裡，不上傳到伺服器；換裝置不會同步，建議定期在設定裡匯出備份。" }
+              },
+              {
+                "@type": "Question",
+                "name": "讀咩 ReadMei 支援哪些裝置和語言？",
+                "acceptedAnswer": { "@type": "Answer", "text": "支援手機、平板和電腦瀏覽器，可安裝到主畫面或桌面；介面有繁體中文、简体中文、英文（美式／英式）、日文、韓文六種語言。" }
+              },
+              {
+                "@type": "Question",
+                "name": "怎麼安裝 Android 版讀咩 ReadMei？",
+                "acceptedAnswer": { "@type": "Answer", "text": "到 https://read-mei.vercel.app/download/readmei.apk 下載 APK 安裝，或在瀏覽器把網頁版加入主畫面。Android 版有桌面小工具，可顯示書名頁數並按下一頁 +1。" }
+              }
+            ]
+          },
+          {
             "@type": "Organization",
             "@id": "https://read-mei.vercel.app/#author",
             "name": "咩創意工作室 meicreativestudio",
@@ -89,6 +126,16 @@
       }
       @keyframes boot-spin { to { transform: rotate(360deg); } }
       @media (prefers-reduced-motion: reduce) { .boot-ring { animation: none; } }
+      /* 靜態介紹（載入畫面內，App 掛載後整段被取代）：
+         讓不執行 JavaScript 的爬蟲也讀得到與 App 一致的內容。
+         必須留在 .boot 內，boot.js 看門狗判定啟動成功時會剝除
+         .boot，才不會把靜態文字誤判成 App 已啟動、擋住錯誤提示。 */
+      .boot-intro { max-width: 560px; padding: 0 24px; text-align: center; line-height: 1.7; }
+      .boot-intro h1 { font-size: 28px; margin: 0 0 8px; color: #1c1c1e; }
+      @media (prefers-color-scheme: dark) { .boot-intro h1 { color: #f2f2f7; } }
+      .boot-intro p { margin: 0 0 12px; }
+      .boot-intro ul { margin: 0 0 12px; padding: 0; list-style: none; }
+      .boot-intro a { color: #0a7a54; }
     </style>
   </head>
   <body>
@@ -96,11 +143,24 @@
       <div class="boot" role="status">
         <div class="boot-ring" aria-hidden="true"></div>
         <p style="margin:0">讀咩 ReadMei 載入中…</p>
+        <section class="boot-intro">
+          <h1>讀咩 ReadMei</h1>
+          <p>讀咩 ReadMei 是免費的閱讀進度記錄 App，幫你記住每一頁：以書和單元記錄讀到第幾頁，不再忘記讀到哪裡。免註冊、無廣告，紀錄只存在你自己的瀏覽器裡，不上傳。</p>
+          <ul>
+            <li>以書和單元記錄閱讀頁數，長按快速翻頁</li>
+            <li>液體進度圖塊隨進度填滿，手機傾斜液體跟著晃</li>
+            <li>六款番茄鐘樣式，專注與休息計時</li>
+            <li>考試倒數與每日配速，知道每天至少要讀幾頁</li>
+            <li>六種語言：繁體中文、简体中文、英文、日文、韓文</li>
+            <li>可安裝到主畫面或桌面，Android 版有桌面小工具</li>
+          </ul>
+          <p><a href="https://read-mei.vercel.app/">立即使用讀咩 ReadMei 網頁版</a>｜<a href="https://read-mei.vercel.app/download/readmei.apk">下載 Android 版 APK</a></p>
+        </section>
       </div>
     </div>
     <noscript>
-      <p style="padding:24px;font-family:system-ui,sans-serif">
-        讀咩 ReadMei 需要啟用 JavaScript 才能使用。
+      <p style="padding:24px;font-family:system-ui,sans-serif;line-height:1.7">
+        讀咩 ReadMei 需要啟用 JavaScript 才能使用。它是免費的閱讀進度記錄 App：以書和單元記頁數、液體進度圖塊、番茄鐘、考試倒數配速，免註冊，紀錄只存在你的瀏覽器裡。
       </p>
     </noscript>
     <script src="assets/analytics.js?v=2.2.3"></script>
