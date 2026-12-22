@@ -17,14 +17,16 @@
  * （icon-192.png、icon-512.png、icon-maskable-512.png、
  * apple-touch-icon.png）；缺檔時逐項容錯，不會讓安裝整體失敗。
  */
-const CACHE = "readmei-v2.2.2";
+const CACHE = "readmei-v2.2.3";
 const SHELL = [
   "./",
   "./index.html",
-  "assets/app.js?v=2.2.2",
-  "assets/app.css?v=2.2.2",
-  "assets/boot.js?v=2.2.2",
-  "./manifest.webmanifest",
+  "assets/app.js?v=2.2.3",
+  "assets/app.css?v=2.2.3",
+  "assets/boot.js?v=2.2.3",
+  "./manifest-light.webmanifest",
+  "./manifest-dark.webmanifest",
+  "./apk-version.json",
   "./icon-192.png",
   "./icon-512.png",
   "./icon-maskable-512.png",
@@ -66,6 +68,8 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/_vercel/")) return;
   // 回饋 API 不進快取：config／送出結果必須即時，離線時由表單退回郵件備援。
   if (url.pathname.startsWith("/api/")) return;
+  // APK 殼版號設定不進快取：殼更新通知要讀到最新 latestShellVersion。
+  if (url.pathname.endsWith("/apk-version.json")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(

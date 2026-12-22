@@ -12,7 +12,8 @@
 - `index.html`：網頁版單檔版（JS／CSS／manifest／icon 以 data: URI 內嵌），
   Vercel 專案 `readmei` 連結本 repo，push `main` 自動部署到 read-mei.vercel.app。
 - `vercel.json`：安全標頭（CSP、frame-ancestors、Permissions-Policy 等）與快取規則。
-- `sw.js`、`manifest.webmanifest`：PWA 離線殼與安裝資訊（部署根目錄版）。
+- `sw.js`、`manifest-light.webmanifest`／`manifest-dark.webmanifest`：PWA 離線殼與安裝資訊（部署根目錄版，淺／深變體依主題選用；舊 `manifest.webmanifest` 已改為淺色內容相容舊連結）。
+- `apk-version.json`：APK 殼最新版號設定（`latestShellVersion`）；只有殼本身更新、必須下載新 APK 時才升版，內容更新不要升。APK 檔放 `download/readmei.apk`。
   部署時根目錄還需 `icon-192.png`、`icon-512.png`、`icon-maskable-512.png`、
   `apple-touch-icon.png` 四個圖示檔，且 `index.html` 的 manifest／icon 連結
   需由 data: URI 改指向這些檔案（由建置流程產生，勿手改部署檔）。
@@ -97,6 +98,19 @@ Cloudflare Turnstile widget 網域只加 `read-mei.vercel.app`
 再依序驗證：`GET /api/feedback?action=config` 回 `enabled:true`、
 網頁版送出一則測試回饋、主版收件匣出現「網頁版」徽章、
 已讀／刪除／隔離移動可用。金鑰輪換：主版 DB 清除簽章私鑰後重新取得公鑰、更新 Vercel 環境變數即可。
+
+## v2.2.3 同步主版（2026-12-22）
+
+網頁版與 read-mei 同步主版 v2.2.3：手機系統列（狀態列＋下方三鍵／
+手勢導航列）底色跟隨 App 淺／深色（淺 `#f2f2f7`、深 `#000000`，
+不再綠色）——動態換新 meta theme-color、淺／深 manifest 變體依主題
+選用、APK 橋接 `window.ReadMeiAndroid.setSystemBars(背景色, 是否深色)`；
+APK 殼更新通知（UA 帶 `ReadMeiAndroid/<版號>` 且落後
+`apk-version.json` 的 `latestShellVersion` 時才跳，只有「下載更新」
+＋「稍後再說」；內容更新只跳內容版號通知）；APK 桌面小工具橋接
+（`updateWidget(JSON)` 推目前書名／頁數／單元／百分比，
+`consumePendingPageIncrements()` 套用小工具「下一頁 +1」累積次數）。
+資產 `?v=2.2.3`，SW 快取 `readmei-v2.2.3`，紀錄格式不變。
 
 ## v2.2.2 同步主版（2026-12-22）
 
