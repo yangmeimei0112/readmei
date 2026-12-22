@@ -1,4 +1,5 @@
 {
   "downloadUrl": "https://read-mei.vercel.app/download/readmei.apk",
-  "latestShellVersion": "2.2.3"
+  "latestShellVersion": "2.2.4",
+  "releaseNotes": "修復部分手機開啟閃退（啟動防呆）"
 }
