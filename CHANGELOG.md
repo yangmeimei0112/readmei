@@ -1,11 +1,11 @@
 # 版本紀錄 Changelog
 
 讀咩 ReadMei 版本紀錄（繁體中文＋English），由新到舊。
-更早版本（v2.0.0 以前）見 App 內「設定 → 關於 → 工作日誌」。
+v1 系列條目整理自 App 內工作日誌（設定 → 關於 → 工作日誌）。
 
 Release notes for 讀咩 ReadMei (Traditional Chinese + English), newest
-first. For earlier versions (before v2.0.0), see the in-app work log under
-Settings → About.
+first. The v1 entries are condensed from the in-app work log
+(Settings → About → Work log).
 
 ---
 
@@ -208,5 +208,1070 @@ Settings → About.
 
 ---
 
-更早版本見 App 內工作日誌（設定 → 關於）。
-For earlier versions, see the in-app work log (Settings → About).
+## v1 系列與 v2.0.0（整理自 App 工作日誌）
+
+以下 v2.0.0 與 v1.0.0–v1.27.0 條目整理自 App 內工作日誌
+（設定 → 關於 → 工作日誌）繁中原文精簡條列，英文為對應翻譯。
+
+The v2.0.0 and v1.0.0–v1.27.0 entries below are condensed from the
+in-app work log (Settings → About → Work log), with English translations.
+
+## v2.0.0（2026-12-21）
+
+**繁體中文** — 讀咩進入 v2：回饋直達＋網頁版修復
+
+- 網頁版「意見回饋」正式改為按下送出就直接傳給開發者收件匣，不用再開郵件 App；送出時自動附上 App 版本、時間與裝置資訊，並做機器人驗證防止濫用。直接送出失敗時內容會保留在表單裡，可以改用電子郵件寄出。
+- 修復網頁版開不起來／黑畫面：更新程式與快取版本避免舊快取卡住載入，啟動太久或失敗時會顯示重新載入提示，不再只剩黑畫面。
+- 主版與網頁版同步進入 v2.0.0。
+
+**English** — ReadMei enters v2: direct feedback + web fix
+
+- Web feedback now goes straight to the developer inbox when you tap Send — no mail app needed. It automatically includes the app version, time, and device info, with bot verification to prevent abuse.
+- Fixed the web version failing to open or showing a black screen: updated the app and cache version so stale cache no longer blocks loading, and a reload prompt now appears if startup takes too long or fails instead of leaving a black screen.
+- The main and web versions move to v2.0.0 together, with all existing books, units, exams, and reading records kept intact.
+
+## v1.27.0（2026-12-21）
+
+**繁體中文** — 網頁版回饋直接送達收件匣
+
+- 網頁版「意見回饋」改為按下送出就直接傳給開發者，不用再開郵件 App、也不怕忘記寄出；送出時自動附上 App 版本、時間與裝置資訊，並做機器人驗證防止濫用。直接送出失敗時內容會保留在表單裡，可以改用電子郵件寄出。
+- 開發者收件匣合併顯示主版與網頁版回饋並標示來源；疑似垃圾的網頁版回饋會先進隔離區，確認是真人回饋可放回收件匣，也可一鍵清空隔離區。
+- 隱私權政策同步更新：揭露網頁版回饋的儲存位置（Neon 新加坡）、機器人驗證（Cloudflare Turnstile）、IP 只存雜湊值與保留 2 年等事項。
+
+**English** — Web feedback delivered straight to the inbox
+
+- Feedback on the web version now goes straight to the developer when you tap Send — no mail app to open and nothing to forget to send.
+- The developer inbox now combines app and web feedback with source badges.
+- The Privacy Policy now discloses where web feedback is stored (Neon, Singapore), the bot check (Cloudflare Turnstile), that IPs are stored only as hashes, and the 2-year retention period.
+
+## v1.26.1（2026-12-21）
+
+**繁體中文** — 公開網頁版匿名流量統計
+
+- 公開網頁版（read-mei.vercel.app）新增 Vercel Web Analytics 匿名流量統計，讓開發者知道大約有多少人使用；畫面上不會顯示任何東西，只彙總造訪人數與瀏覽量、來源網站、國家／地區與裝置／瀏覽器類型，不使用 Cookie、不做廣告或跨站追蹤，也不包含書名、閱讀進度等讀書紀錄。
+
+**English** — Anonymous traffic statistics on the public web version
+
+- The public web version (read-mei.vercel.app) now uses Vercel Web Analytics for anonymous traffic statistics so the developer can see roughly how many people use it.
+
+## v1.26.0（2026-12-21）
+
+**繁體中文** — 上架前資料安全與法務補齊
+
+- 資料保護升級：紀錄損壞時不再被空白覆寫，原始資料會被隔離保存並顯示救援提示，可下載原始資料、匯入備份還原或確認後重置；每次儲存保留上一份完好副本，主資料異常時自動退回備份。
+- 匯入備份完整驗證：檔案大小、筆數與每個欄位都會先檢查，異常或惡意檔案會被拒絕且完全不動現有紀錄；同時開兩個分頁時會自動同步最新紀錄，不再互相覆蓋。
+- 備份提醒：設定「資料」顯示上次匯出備份時間，太久沒備份會提醒；iPhone／iPad Safari 未加入主畫面時提示加入，避免瀏覽器自動清除紀錄。
+- 新增使用條款，隱私權政策補上網站代管連線資訊、Safari 自動清除情境與個人資料告知事項；網站加上安全標頭與離線快取，更新後紀錄保存方式不變。
+
+**English** — Pre-launch data safety and legal updates
+
+- Stronger data protection: corrupted records are no longer overwritten with a blank database.
+- Full backup-import validation: file size, record counts, and every field are checked first, and invalid or malicious files are rejected without touching existing records.
+- Backup reminders: Settings > Data shows when you last exported a backup and reminds you if it has been too long. iPhone/iPad Safari prompts you to add the app to the Home Screen so the browser does not clear records automatically.
+- Added Terms of Use; the Privacy Policy now covers hosting connection data, Safari automatic clearing, and personal-data notices. The website adds security headers and an offline cache, with record storage unchanged after updates.
+
+## v1.25.0（2026-12-19）
+
+**繁體中文** — 安裝 APP 新增一鍵安裝按鈕
+
+- 設定「安裝 APP」新增「立即安裝」按鈕：裝置與瀏覽器支援一鍵安裝時（例如 Android 或電腦的 Chrome／Edge）才會顯示，點按直接叫出瀏覽器的安裝對話框，確認後圖示就加到主畫面，不用再自己翻選單。
+
+**English** — One-tap Install button in Install App
+
+- Settings → Install App gains an “Install Now” button: it appears only when your device and browser support one-tap install (such as Chrome or Edge on Android or desktop), and tapping it opens the browser's install dialog directly — confirm and the icon lands on your home screen, no menu-diving needed.
+
+## v1.24.4（2026-12-19）
+
+**繁體中文** — 最近紀錄日期與書名分兩行
+
+- 專注頁「最近紀錄」每一筆改為兩行：日期一行（例如「12/19（六）」），書名另起一行（例如「《範例書名》」），不再用「·」把日期和書名接在同一行。書名維持完整顯示，分鐘數與刪除按鈕位置不變；沒有綁定書本的紀錄只顯示日期一行。
+
+**English** — Recent sessions: date and book on separate lines
+
+- Each entry under Recent Sessions on the Focus tab now takes two lines: the date on one line (e.g. “12/19 (Sat)”) and the book title on the next line, instead of joining them with “·” on a single line.
+
+## v1.24.3（2026-12-19）
+
+**繁體中文** — 進度環看起來更置中
+
+- 記錄讀書頁的進度環其實一直水平置中在卡片正中央，但看起來像偏掉：未讀部分的淺灰軌道太淡幾乎看不見，畫面上只剩右上角一小段書色弧，視覺重心被拉向右上；卡片右緣的滑動把手又比環心低一截，更拉偏視線。
+
+**English** — Progress ring now looks centered
+
+- The progress ring on a book's reading screen was always horizontally centered in the card, but it looked off-center: the light gray track for the unread part was so faint it nearly vanished, leaving only the short colored arc at the upper right and pulling the visual weight that way, while the swipe handle on the card's right edge sat below the ring's center and pulled the eye further.
+
+## v1.24.2（2026-12-19）
+
+**繁體中文** — 長按提示改為短暫顯示
+
+- 「長按上一頁／下一頁可快速增減頁數」提示不再常駐：剛點進一本書時顯示在上一頁／下一頁按鈕下方，停留幾秒後以淡出動畫消失並收合高度，下方的「記錄進度／單元清單」按鈕隨動畫往上移補位，畫面更乾淨。
+
+**English** — Press-and-hold hint now shows briefly
+
+- The “Press and hold Previous or Next to move faster” hint no longer stays on screen: it appears under the Previous/Next buttons when you first open a book, then after a few seconds it fades out and collapses, and the Log progress / Unit list buttons below slide up to fill the space, leaving a cleaner screen.
+
+## v1.24.1（2026-12-19）
+
+**繁體中文** — 開發者與電子信箱換行顯示
+
+- 隱私權政策的開發者與電子信箱改為標籤、內容分兩行：「開發者：」一行，下一行「咩創意工作室 meicreativestudio」自動縮小字體維持在同一行；「電子信箱：」一行，下一行信箱同樣縮小字體維持在同一行，不再被擠到換行或斷字。
+
+**English** — Developer and email on their own lines
+
+- The Privacy Policy now puts the developer and email labels and values on separate lines: “Developer:” on one line with “咩創意工作室 meicreativestudio” below it, automatically shrunk to stay on a single line; “Email:” on one line with the address below it, likewise shrunk to one line instead of wrapping or breaking.
+
+## v1.24.0（2026-12-19）
+
+**繁體中文** — 效能優化＋新增書總頁數必填＋帳號與安裝欄位
+
+- 全軟體效能優化，流暢度優先：書本液體靜止後降低物理運算頻率（傾斜或拖曳時立即恢復跟隨，手感不變）；設定頁不在前景時不再輪詢傾斜狀態、不預先載入全部字體、回饋收件匣改為進設定頁才查詢；每日頁數與專注總計改由資料庫直接加總，紀錄越多、開啟與小工具更新越不卡。
+- 相容性補強：舊瀏覽器不支援 dvh 高度或 color-mix 混色時自動使用後備樣式，不破版、文字仍清楚；iOS／Android／桌面瀏覽器與深淺色維持一致行為。
+- 新增書本時「總頁數」改為必填：未填不能儲存並會顯示提示，避免建出無法計算進度的書；編輯既有書維持相容，原本沒填總頁數的書仍可編輯儲存。
+- 設定新增「帳號」欄位，標示 Coming Soon：帳號登入尚未開放，先佔位預告，不影響現有資料與使用方式。
+
+**English** — Performance pass, required total pages, Account and Install sections
+
+- A whole-app performance pass with smoothness first: book liquid lowers its physics rate once settled (tilting or dragging restores full-rate following instantly, feel unchanged); Settings no longer polls tilt state, preloads every font, or queries the feedback inbox while it is off-screen; daily pages and focus totals are now summed by the database, so opening the app and refreshing widgets stay smooth as records grow.
+- Compatibility fallbacks: older browsers without dvh heights or color-mix get fallback styles automatically — no broken layout, text stays readable — with consistent behavior across iOS, Android, desktop browsers, and light/dark appearance.
+- Total pages is now required when adding a book: leaving it blank blocks saving with a prompt, so you cannot create a book whose progress cannot be calculated.
+- Settings gains an Account section marked Coming Soon: account sign-in is not open yet; this is a placeholder and does not affect your existing data or how you use the app.
+
+## v1.23.5（2026-12-19）
+
+**繁體中文** — 配速只顯示在綁定的書＋小修正
+
+- 單本書畫面的考試配速文字（例如「學測 34 天後 · 每天至少讀 8 頁」）改為只有綁定該考試的書才顯示：沒有被考試綁定的書不再出現配速文字，不會誤以為每本書都要趕同一場考試。
+- 修正桌面小工具（大尺寸）單元名稱被省略號截斷的問題：單元列左右內距與間距微調，給標題多一點寬度，範例長單元名這類長度現在能完整顯示；更長的單元名仍以省略號收尾。
+- 閱讀頁書本圖塊右下角「繼續閱讀／尚未開始」狀態字顏色加深一階，壓在書色液體上也清楚可讀（已讀完的灰字同樣加深）；書本分頁與考試倒數的指示點實際點按範圍上下擴大，比較好點，版面與間距不變。
+- 設定「關於」工作日誌列的說明改為兩行：「開發與更新紀錄」一行、「目前版本」與日期另起一行，不再擠在同一行。
+
+**English** — Pace hint only on the linked book, plus small fixes
+
+- The exam pace line on a book's reading screen (for example, “GSAT in 34 days · at least 8 pages a day”) now shows only on the book linked to that exam.
+- Fixed unit names being cut off with an ellipsis in the large home-screen widget: the unit rows' side padding and spacing were trimmed slightly to give the title a little more width, so names of that length now show in full.
+- The “Continue reading / Not started” status text at the bottom right of each book tile on the Reading tab is now a step darker, so it stays clearly readable over the book-colored liquid (the gray “Finished” text is deepened the same way).
+- The What's New row in Settings > About now puts its description on two lines: “Development and release notes” on one line and the current version and date on the next, instead of squeezing both onto one line.
+
+## v1.23.4（2026-12-19）
+
+**繁體中文** — 番茄鐘樣式名稱上下等距
+
+- 番茄鐘下方「時鐘刻度」等樣式名稱的位置調整為上下等距：名稱與上方計時器、與下方開始／重設等按鈕的距離相同，不再貼近按鈕、離計時器一大截。六款樣式共用同一個名稱位置，左右滑切換時名稱不上下跳；按鈕位置與名稱淡出行為都不變。
+
+**English** — Pomodoro style name evenly spaced above and below
+
+- The style name under the Pomodoro timer (such as “Clock Ticks”) now sits at an equal distance from the timer above and from the Start/Reset buttons below, instead of hugging the buttons with a long gap under the timer.
+
+## v1.23.3（2026-12-19）
+
+**繁體中文** — 書架顯示切換與「新增」拉開間隔
+
+- 書架標題右側的顯示方式圖示切換與「新增」按鈕之間拉開一點間隔，兩者不再貼在一起，點按時比較不容易誤觸；圖示、與標題同高和切換行為都不變。
+
+**English** — A little space between the Bookshelf display switch and Add
+
+- The display-switch icons beside the Bookshelf title now sit a little farther from the Add button, so the two no longer crowd each other and are harder to tap by mistake.
+
+## v1.23.2（2026-12-19）
+
+**繁體中文** — 書架顯示方式改為圖示、與標題同高
+
+- 書架標題右側的顯示方式切換不再顯示「捲動／分頁」文字，改為一眼看懂的圖示：左邊是清單加上上下箭頭，代表全部書列出來上下滑；右邊是一頁紙加上下方頁碼點，代表每頁 3 本、一頁一頁切換。
+- 切換選項的高度改為與「書架」大標題同高，上下緣與標題齊平對齊，右側「新增」也同高置中，標題列看起來整齊一致。
+
+**English** — Bookshelf display switch is now icons, as tall as the title
+
+- The display switch beside the Bookshelf title no longer shows the words Scroll and Pages; it uses icons you can read at a glance.
+- The switch is now exactly as tall as the large Bookshelf title, with its top and bottom edges aligned with the title; the Add button beside it matches the same height, so the title row lines up neatly.
+
+## v1.23.1（2026-12-19）
+
+**繁體中文** — 番茄鐘樣式箭頭改為左右雙箭頭、短暫顯示後淡出
+
+- 番茄鐘樣式切換改為左右各一顆箭頭：停在第一款（經典圓環）時只有右箭頭，切到第二款起左箭頭出現，中間幾款左右都顯示；切回第一款時左箭頭會淡出並往外滑開消失，切到最後一款時右箭頭同樣淡出消失，不再是單顆箭頭翻轉方向。
+
+**English** — Pomodoro style arrows: a left/right pair that fades out
+
+- Pomodoro style switching now has an arrow on each side: on the first style (Classic Ring) only the right arrow shows, from the second style on the left arrow appears too, and the middle styles show both; switching back to the first style fades the left arrow out as it slides away, and reaching the last style fades the right arrow out the same way — no more single arrow flipping direction.
+
+## v1.23.0（2026-12-19）
+
+**繁體中文** — 書架新增捲動／分頁顯示方式
+
+- 書架標題右側新增「捲動｜分頁」切換：捲動維持全部書列出來慢慢滑；分頁每頁固定 3 本，下方頁碼點數字直接跳到該頁（例如第 1 頁點「3」直達第 3 頁），也有上一頁／下一頁箭頭，頁數多時中間以「…」省略。
+- 選擇會記住，下次開啟沿用上次的顯示方式（唯讀訪客僅本次瀏覽）；分頁停留的頁只記在本次瀏覽，重開回到第 1 頁。
+
+**English** — Bookshelf display: Scroll or Pages
+
+- A “Scroll | Pages” switch now sits beside the Bookshelf title: Scroll keeps listing every book to swipe through, while Pages shows a fixed 3 books per page with page numbers below — tap a number to jump straight there (for example, tap “3” on page 1 to land on page 3), with previous/next arrows and “…” collapsing the middle when there are many pages.
+- Your choice is remembered for next time (read-only visitors keep it for the visit only), while the current page is session-only and reopening starts back on page 1.
+
+## v1.22.0（2026-12-19）
+
+**繁體中文** — 工作日誌改為依系列分組下拉
+
+- 工作日誌整理成下拉欄位：以 v1.21、v1.20 這樣的系列為一個整理單位，同系列的修訂版（例如 v1.21.0～v1.21.3）收在同一欄，點按欄位右側箭頭展開或收起。
+
+**English** — What's New grouped into expandable series
+
+- What's New is now organized into expandable sections: each series (such as v1.21 or v1.20) is one group, with its patch releases (for example v1.21.0–v1.21.3) tucked inside. Tap the arrow on the right to expand or collapse a group.
+
+## v1.21.3（2026-12-19）
+
+**繁體中文** — 移除「全選」外層底框
+
+- 回收站頂端「全選」外層的膠囊底框移除了：現在只剩勾選方框與「全選」文字，不再框中有框。點按範圍、勾選動畫與部分選取橫線都不變，復原／永久刪除按鈕維持原樣。
+
+**English** — Removed the frame behind “Select All”
+
+- The pill-shaped frame behind “Select All” at the top of the Trash is gone: now only the checkbox and the “Select All” label remain, with no box inside a box.
+
+## v1.21.2（2026-12-19）
+
+**繁體中文** — 「全選」改為打勾方框＋番茄陰影修正
+
+- 回收站頂端的「全選」按鈕改為核取方框：方框在左、「全選」文字在右。點按全選時方框填滿主題色並輕彈一下，勾以描邊動畫畫出來；只勾選一部分書本時方框顯示橫線，點按即補齊全選；已全選時再點按取消全部，勾快速縮回消失。
+- 修正番茄刻度樣式果身陰影下方被裁切的問題：計時區上下加上留白，陰影與番茄蒂完整顯示、不再被切出一條硬邊；六款樣式共用同一高度，左右滑切換不會跳位，右側箭頭仍對齊計時面中心。
+
+**English** — “Select All” checkbox + tomato shadow fix
+
+- The “Select All” button at the top of the Trash is now a checkbox: the box sits on the left with the “Select All” label beside it.
+- Fixed the tomato dial's body shadow being clipped at the bottom: the timer area now has vertical breathing room so the shadow and the tomato stem show in full with no hard cut-off edge.
+
+## v1.21.1（2026-12-19）
+
+**繁體中文** — 修正 Android 誤顯示 iOS 授權按鈕
+
+- 修正 Android 手機在設定「動態效果」看到 iOS 授權說明、還要點「允許動作感應」才能用傾斜感應的問題：新版 Chrome 在 Android 也提供了授權 API，軟體誤判成 iOS。
+
+**English** — Fixed Android wrongly showing the iOS permission button
+
+- Fixed Android phones seeing iOS permission wording in Settings → Motion Effects and having to tap “Allow Motion Sensing” before tilt sensing worked: newer Chrome also provides the permission API on Android, and the app mistook that for iOS.
+
+## v1.21.0（2026-12-19）
+
+**繁體中文** — 無傾斜感應器的裝置不顯示動態效果欄
+
+- 用電腦或一般筆電開啟時，設定不再顯示「動態效果」欄：軟體改為實際偵測裝置有沒有傾斜感應器（讀感應事件是否回傳真實角度），不是看裝置類型猜測。
+
+**English** — Motion Effects hidden on devices without a tilt sensor
+
+- When you open the app on a computer or an ordinary laptop, Settings no longer shows the Motion Effects section: the app now actually checks whether the device has a tilt sensor (whether sensor events report real angles) instead of guessing from the device type.
+
+## v1.20.1（2026-12-19）
+
+**繁體中文** — 番茄鐘樣式名稱改為短暫顯示後淡出
+
+- 番茄鐘下方「經典圓環」等樣式名稱不再一直存在：只有進專注頁、左右滑動切換樣式（或點箭頭）時才會顯示幾秒，之後以淡出動畫消失，畫面更乾淨；滑動過程中名稱保持顯示，放開後才開始倒數淡出。
+
+**English** — Pomodoro style name now fades out
+
+- The style name under the pomodoro timer (such as Classic Ring) no longer stays on screen: it appears for a few seconds only when you open the Focus tab or swipe to switch styles (or tap the arrow), then fades out for a cleaner look.
+
+## v1.20.0（2026-12-19）
+
+**繁體中文** — 軟體改名「讀咩 ReadMei」
+
+- 軟體正式改名為「讀咩 ReadMei」：App 標題、設定「關於」、隱私權政策（六種語言）、工作日誌與桌面小工具名稱全面換上新名，開發者仍為咩創意工作室 meicreativestudio。
+
+**English** — Renamed to 讀咩 ReadMei
+
+- The app is now officially called 讀咩 ReadMei: the app title, Settings → About, the Privacy Policy (all six languages), What's New, and the home-screen widget names all carry the new name, still developed by 咩創意工作室 meicreativestudio.
+
+## v1.19.4（2026-12-19）
+
+**繁體中文** — 隱私權政策「聯絡我們」加上工作室 logo
+
+- 隱私權政策「聯絡我們」段落加上咩創意工作室通用 logo「Mei Flow」：logo 在左，右邊並列工作室名稱「咩創意工作室 meicreativestudio」與聯絡信箱 meicreativestudio.tw@gmail.com（信箱可點按寄信）。
+
+**English** — Studio logo added to Contact us in the Privacy Policy
+
+- The Contact us section of the Privacy Policy now shows the 咩創意工作室 meicreativestudio logo “Mei Flow” on the left, with the studio name “咩創意工作室 meicreativestudio” and the contact email meicreativestudio.tw@gmail.com (tap to write) beside it.
+
+## v1.19.3（2026-12-19）
+
+**繁體中文** — 開發者名稱與聯絡信箱更新
+
+- 隱私權政策的開發者名稱改為「咩創意工作室 meicreativestudio」，聯絡信箱改為 meicreativestudio.tw@gmail.com；政策生效日期同步更新。意見回饋與資料刪除等聯絡方式一律以新信箱為準。
+
+**English** — Developer name and contact email updated
+
+- The developer named in the Privacy Policy is now 咩創意工作室 meicreativestudio, and the contact email is now meicreativestudio.tw@gmail.com; the policy effective date was updated to match.
+
+## v1.19.2（2026-12-19）
+
+**繁體中文** — 點「閱讀」回書籍第一頁
+
+- 閱讀頁書籍分多頁時，按下底部導覽列的「閱讀」會平順滑回第一頁的書籍頁面，頁面指示點同步跟著移動；已經停在閱讀選書頁、或從單本書畫面及其他分頁點「閱讀」回來，都一樣回到第一頁。其他分頁點按回根頁的行為不變。
+
+**English** — Tap Reading to return to the first book page
+
+- When the books on the Reading tab span multiple pages, tapping Reading in the bottom navigation now smoothly slides back to the first book page, with the page dots moving in sync.
+
+## v1.19.1（2026-12-19）
+
+**繁體中文** — 書架書列入場動畫
+
+- 切換到書架頁面時，書架底下的各本書欄位會依序往上彈出並淡入，帶一點彈簧回彈感；只在切換進書架時播放，在書架頁內操作或捲動不會重播。新增書本後滑到該書定位時維持原本的滑動與白框閃爍，不疊加入場動畫；開啟減少動態效果時不播放。
+
+**English** — Bookshelf rows animate in
+
+- When you switch to the Bookshelf tab, each book row now pops up and fades in one after another with a slight spring. It plays only when entering the Bookshelf — actions and scrolling within the page don't replay it.
+
+## v1.19.0（2026-12-19）
+
+**繁體中文** — 番茄鐘新增多款樣式，左右滑切換
+
+- 番茄鐘新增五款樣式，加上原來的經典圓環共六款：極簡大數字（放大數字＋細進度條）、液體填充（液面隨剩餘時間下降、波浪輕晃）、番茄刻度（紅果身綠蒂、內圈刻度逐格亮起）、柔和光暈（主題色光暈呼吸＋細環）、時鐘刻度（60 格刻度逐格亮起）。
+- 在計時區左滑／右滑即可切換樣式：畫面跟隨手指、放開平順吸附，滑到第一款／最後一款有回彈感；不用指示點，右側箭頭提示可以滑，滑到最後一款箭頭自動轉向左，點箭頭也能切換。
+- 修正長按「上一頁／下一頁」連續翻頁時，上方記錄數字會重新播放一次彈出動畫的問題：長按連續增減期間數字只即時更新、不重播動畫，放開也不再彈一次；短按翻頁保留輕微滾動回饋。
+- 修正番茄鐘內圓點與「第 N 輪」沒有置中的問題：以前圓點本身置中、輪次文字另外貼在圓點右邊，整組看起來偏右；現在圓點與輪次整組在番茄鐘內水平置中，六款樣式一致，休息時圓點單獨置中。
+
+**English** — Six pomodoro styles — swipe to switch
+
+- The pomodoro timer gained five new styles, six in total with the original Classic Ring: Minimal Digits (oversized numbers with a slim progress bar), Liquid Fill (the surface sinks as time runs out, waves drifting), Tomato Dial (red body with a green stem and ticks that light up), Soft Glow (a breathing theme-color halo with a thin ring), and Clock Ticks (60 ticks lighting up one by one).
+- Swipe left or right on the timer to change styles: it follows your finger and settles smoothly, with a gentle bounce at the first and last style.
+- Fixed the page number replaying its pop animation during press-and-hold page flipping: while holding, the number now updates in place with no animation replay, and releasing no longer pops it once more; a short tap keeps its gentle roll feedback.
+- Fixed the pomodoro dots and round label not being centered: the dots were centered on their own with the round text pinned to their right, so the pair looked shifted right.
+
+## v1.18.0（2026-12-19）
+
+**繁體中文** — 翻頁數字即時同步修正＋長按連續翻頁
+
+- 修正快速連點「下一頁」時上方記錄數字偶爾沒有即時同步：以前連點後數字先跳到最新頁，伺服器逐筆回應時又把數字覆寫回中間值再爬回來，看起來像回跳、漏計。
+- 「上一頁／下一頁」新增長按連續翻頁：短按仍只翻一頁；按住約 0.4 秒後開始連續增減，速度漸進加速（每秒 5 → 10 → 20 頁），數字與進度環即時跳動，按鈕上方膠囊顯示這次累計增減的頁數，箭頭輕推提示方向，開始與到邊界有輕微觸覺回饋。
+- 還沒有書時的空狀態說明改為三行定版換行，並補上紀錄保存方式：紀錄會保存在你的帳號裡，換裝置登入也能接著讀。
+
+**English** — Page numbers now stay in sync + press-and-hold to flip pages
+
+- Fixed the recorded page number occasionally falling out of sync when tapping Next rapidly: the number used to jump ahead with your taps, then each server response overwrote it with an intermediate value before it climbed back, looking like it jumped backward or missed pages.
+- Previous and Next now support press-and-hold: a short tap still moves one page; hold for about 0.4 seconds and pages keep moving, speeding up gradually (5 → 10 → 20 pages per second) with the number and progress ring updating live, a capsule above the button showing how many pages this hold has moved, the chevron nudging in the direction of travel, and a light haptic tick when the hold starts and when it reaches a boundary.
+- The empty-state message shown before you add any books now uses the fixed three-line layout and explains where records live: they're saved to your account, so you can pick up where you left off on another device.
+
+## v1.17.1（2026-12-19）
+
+**繁體中文** — 「開始讀第 1 頁」停用狀態重新設計
+
+- 書本還沒設定總頁數時，「開始讀第 1 頁」不再蓋淡灰色遮罩，改為柔和中性底、虛線描邊、次要文字與鎖定圖示的停用樣式，一眼看出還沒設定好、暫時不能開始，淺色與深色模式都清楚好看；點按跳通知、點「書架」跳轉定位的行為不變。
+
+**English** — Redesigned disabled state for Start on page 1
+
+- When a book has no total page count yet, Start on page 1 no longer sits under a light gray overlay.
+
+## v1.17.0（2026-12-19）
+
+**繁體中文** — 工作日誌與隱私權政策納入多語言＋未設總頁數引導
+
+- 工作日誌全部版本條目與隱私權政策全文納入六語言：依目前語言顯示繁體中文、简体中文、English (US)、English (UK)、日本語或한국어版本，翻譯採各語言慣用說法（英式／美式拼寫分開），不再只有繁體中文全文。
+- 其他語言版頂部保留一句譯本說明：譯本僅供參考，如有歧義以繁體中文版為準。
+- 書本還沒設定總頁數時，「開始讀第 1 頁」按鈕加上淡灰色遮罩停用；點按會跳出通知，提醒到書架頁面設定這本書的總頁數，通知中的「書架」以主題色顯示、可以點按，點下直接切換到書架分頁、從最上面平順滑到那本書，並以白色框框閃爍兩次定位。
+- 主題色新增黃色選項：明亮清新的琥珀黃，淺色模式文字用芥末深黃、深色模式用明亮黃，文字與裝飾對比都達標；點色票即套用到整個 App 並保存同步。
+
+**English** — What's New and Privacy Policy in six languages + guidance when total pages aren't set
+
+- Every What's New entry and the full Privacy Policy are now available in six languages — Traditional Chinese, Simplified Chinese, English (US), English (UK), Japanese, and Korean — shown in your current language with natural, localized wording (including separate US and UK spelling) instead of Traditional Chinese only.
+- Other-language versions keep a short note at the top: the translation is provided for convenience, and the Traditional Chinese version prevails if anything differs.
+- When a book has no total page count yet, the Start on page 1 button is disabled under a light gray overlay; tapping it shows a notification reminding you to set the book's total pages on the Bookshelf page, with “Bookshelf” in the theme color and tappable — tapping it switches straight to the Bookshelf tab, smoothly scrolls from the top to that book, and flashes a white frame twice to locate it.
+- Theme color gained a Yellow option: a bright, fresh amber — deep mustard for text in Light mode and bright yellow in Dark mode, with text and decorative contrast both meeting the bar.
+
+## v1.16.21（2026-12-19）
+
+**繁體中文** — 考試列底色修正＋通知左右滑消失
+
+- 「所有考試」的考試列未滑開時，列底下不再透出編輯／刪除按鈕的底色：按鈕層改為左滑開始才繪製、收回原位即完全隱藏，前景列靜止時也不再掛位移圖層。左滑浮現、長左滑刪除與點按編輯的手感不變。
+- 底部彈出通知除了下滑，左滑、右滑也能讓它消失：跟隨手指移動並隨距離淡出，滑過門檻（或快速甩動）放開就朝該側滑出，未達門檻則彈回原位；下滑消失與通知上的按鈕點按照常。
+
+**English** — Exam row background fix + swipe notifications away sideways
+
+- Exam rows under All Exams no longer show the Edit/Delete button colors bleeding through underneath when closed: the button layer is now drawn only once a left swipe begins and hidden completely when the row settles back, and a resting row no longer carries a transform layer.
+- Bottom notifications can now be dismissed with a left or right swipe as well as a downward one: they follow your finger and fade with distance, slide out on release past the threshold (or after a quick flick), and spring back if you let go short of it.
+
+## v1.16.20（2026-12-19）
+
+**繁體中文** — 回收站工具列排版調整
+
+- 回收站頂端工具列改為「全選」「復原」「永久刪除」三顆按鈕等寬並列一排；已選數量與操作說明文字移到按鈕下方置中顯示。選取模式功能不變：點整列勾選多選、未勾選時復原／永久刪除停用、永久刪除仍跳確認。
+
+**English** — Recently Deleted toolbar layout
+
+- The toolbar at the top of Recently Deleted is now three equal-width buttons in a row — Select All, Restore, and Delete Permanently — with the selected count and instructions centered underneath.
+
+## v1.16.19（2026-12-19）
+
+**繁體中文** — 修復考試列左滑失效
+
+- 「所有考試」列表的考試列左滑恢復：觸控改走原生 touch 事件，接管水平滑動的當下擋下頁面捲動，不再被捲動搶走手勢；方向判定同步放寬，手指自然斜左滑（帶一點上下分量）也能滑開，不會被誤判成捲頁面。
+- 滑開後立刻點「編輯」或「刪除」不再偶爾沒反應：防誤觸攔截只擋滑動本身產生的點擊，新的點按一開始就解除；列還在展開動畫途中點到前景邊緣也不會誤收回。
+
+**English** — Fixed left-swipe on exam rows
+
+- Left-swipe on exam rows under All Exams works again: touch handling now uses native touch events and blocks page scrolling the moment a horizontal swipe is claimed, so scrolling no longer steals the gesture.
+- Tapping Edit or Delete right after swiping no longer occasionally does nothing: the accidental-tap guard now blocks only the click produced by the swipe itself and clears as soon as a new tap begins, and tapping the edge of the foreground row mid-animation no longer closes it by mistake.
+
+## v1.16.18（2026-12-19）
+
+**繁體中文** — 考試長左滑刪除文字動畫
+
+- 「所有考試」列表的考試列長左滑進入刪除觸發區時，紅色刪除鈕文字由「刪除」平順變為「長滑刪除」：舊字向上滾出、新字由下滾入，垃圾桶圖示同步微放大；滑回門檻內同樣以動畫恢復「刪除」。手指停在門檻邊緣時文字不會反覆閃爍切換。
+
+**English** — Animated label for full-swipe exam delete
+
+- When you swipe an exam row under All Exams far enough to arm deletion, the red button's label rolls smoothly from “Delete” to “Full swipe delete” — the old text rolls up and out, the new text rolls in from below, and the trash icon scales up slightly.
+
+## v1.16.17（2026-12-19）
+
+**繁體中文** — 專注計時排版位置統一
+
+- 專注分頁計時圓環內的排版位置統一：書名／「休息一下」標題、計時數字與下方圓點列在專注、短休息、長休息三個階段都固定在同一位置，切換階段時不再上下或左右跳位；「第 N 輪」固定顯示在圓點右側，休息時消失也不影響其他元素。
+
+**English** — Consistent focus timer layout
+
+- Inside the focus tab's timer ring, the book title or “Take a break” heading, the timer digits, and the dots below now sit in exactly the same place across Focus, Short Break, and Long Break, so nothing jumps up, down, or sideways when the phase changes.
+
+## v1.16.16（2026-12-19）
+
+**繁體中文** — 單本書畫面一屏呈現＋字體標籤調整
+
+- 閱讀頁點書進入單本書畫面後，全部內容改為呈現在一個畫面內、不需滑動：版面依視窗高度自適應，螢幕較矮時自動壓縮間距、進度環與按鈕高度，螢幕較高時維持舒展的定版尺寸；返回列、書名與單元、進度環、進度資訊、上一頁／下一頁、記錄進度／單元清單與配速提示都保留原位。
+- 設定「字體」目前字體列的標籤由「目前使用」改為「使用中」，並移到一旁兩行文字（字體名稱／介紹與預覽句）的正中間垂直置中對齊。
+
+**English** — Single-book screen fits one page + font label tweak
+
+- Opening a book from the Reading tab now shows everything on one screen with no scrolling: the layout adapts to the window height, compressing spacing, the progress ring, and button heights on shorter screens while keeping the roomy standard sizes on taller ones.
+- In Settings → Font, the current-font label changed from “Currently using” to “In use” and is now vertically centered between the two lines beside it (font name/description and the preview sentence).
+
+## v1.16.15（2026-12-19）
+
+**繁體中文** — 回收站改為選取模式＋彈出視窗流暢化
+
+- 回收站的復原與永久刪除改為統一放在頂端：先勾選書本（可多選，附全選／取消全選與已選數量），再按頂端的「復原」或「永久刪除」一次批次處理；未勾選時兩顆按鈕停用，永久刪除仍會跳出確認。
+- 修復彈出視窗偶爾卡頓：檢查後主因是背景書本圖塊的液體物理在彈窗開啟時仍持續重繪（包含看不見的離屏圖塊），與彈窗滑入動畫及導覽列毛玻璃搶效能。
+
+**English** — Recently Deleted selection mode + smoother sheets
+
+- Restore and permanent deletion in Recently Deleted moved to a shared toolbar at the top: select books first (multiple selection, with Select All/Deselect All and a selected count), then tap Restore or Delete Permanently to act on them in one batch.
+- Fixed occasional sheet stutter: the main cause was the liquid physics in the background book tiles continuing to repaint while a sheet was open (including off-screen tiles you couldn't see), competing with the sheet's slide-in animation and the tab bar's frosted glass.
+
+## v1.16.14（2026-12-19）
+
+**繁體中文** — 導覽列點按不出現底色
+
+- 底部導覽列點按任一分頁時，不再出現灰色或主題色底色；目前所在分頁只以圖示與文字顏色標示。
+
+**English** — No background flash on tab bar taps
+
+- Tapping any tab in the bottom tab bar no longer flashes a gray or theme-color background; the current tab is indicated by icon and label color only.
+
+## v1.16.13（2026-12-19）
+
+**繁體中文** — 專注階段切換更明顯
+
+- 專注分頁「專注／短休息／長休息」切換改为主題色實心膠囊指示：選中的階段以主題色實心底、加粗文字與柔和陰影標示，未選中維持次要灰字；切換時膠囊平順滑到新的階段，目前在哪個階段一眼可辨。
+
+**English** — Clearer focus phase switcher
+
+- The Focus / Short Break / Long Break switcher on the Focus tab now uses a solid theme-color capsule: the selected phase has a filled theme-color background, bold text, and a soft shadow, while unselected phases stay in secondary gray.
+
+## v1.16.12（2026-12-19）
+
+**繁體中文** — 設定新增支持開發者欄位
+
+- 設定「關於」新增「支持開發者」欄位：小額贊助即將開放，目前先顯示 Coming Soon 佔位，贊助管道開通後即可在此支持開發者。
+
+**English** — Support the Developer row in Settings
+
+- Settings → About gained a “Support the Developer” row: small tips are coming soon, shown as a Coming Soon placeholder for now, and you'll be able to support the developer there once a payment channel is set up.
+
+## v1.16.11（2026-12-19）
+
+**繁體中文** — 底部通知配色跟隨外觀設定＋設定新增清空所有資料
+
+- 底部通知（例如刪除後的復原提示）配色改為跟隨設定中的外觀：淺色模式淺底深字、深色模式深底淺字，跟隨系統時依系統深淺顯示，與 App 整體外觀一致；通知上的動作按鈕與關閉圖示維持主題色，對比清晰。
+- 設定「資料」新增紅色「清空所有資料」選項：經兩段確認後，永久刪除所有書本（包含回收站）、單元、閱讀紀錄、考試與專注紀錄，清空後回到空狀態，無法復原（建議先匯出備份）；語言、字體、外觀、主題色等偏好設定與意見回饋保留。
+
+**English** — Notifications follow appearance + Clear All Data in Settings
+
+- Bottom notifications (such as the restore prompt after deleting) now follow your appearance setting: light background with dark text in Light mode, dark background with light text in Dark mode, and the system setting when set to follow the system — matching the rest of the app.
+- Settings → Data gained a red “Clear All Data” option: after a two-step confirmation it permanently deletes all books (including Recently Deleted), units, reading history, exams, and focus sessions, returning the app to its empty state with no undo (export a backup first).
+
+## v1.16.10（2026-12-19）
+
+**繁體中文** — 考試列左滑刪除動畫流暢化＋資收車台灣回收標誌＋編輯表單不自動聚焦
+
+- 「所有考試」的考試列長左滑時，紅色刪除區改為跟隨手指連續擴展，編輯按鈕隨滑動距離平順被推走並淡出，不再滑到門檻才突然被遮掉；放開後的吸附展開／收回與刪除滑出改用彈簧動畫並銜接手指放開的速度，整段滑動連貫不跳格。
+- 移除書本確認說明的小資源回收車，貨斗上的標誌改為台灣資源回收標誌：四支彎曲箭頭組成的方形循環圖案、箭頭斜指中心，圖示大小與位置不變。
+- 考試編輯表單開啟時不再自動進到名稱欄位：不跳鍵盤、不選取文字，點欄位才編輯；新增考試、書本、單元與意見回饋等表單一致不自動聚焦（記錄頁數的跳頁輸入框與專注自訂分鐘是打開就要打字，維持自動聚焦）。
+- 修正設定字體「目前使用」列的框：描邊圓角改為跟隨卡片圓角，四角不再突出；展開字體清單時下緣改直角與選項銜接。
+
+**English** — Smoother exam swipe-delete + Taiwan recycling mark + no autofocus in edit forms
+
+- On a long left swipe of an exam row under All Exams, the red delete area now expands continuously with your finger and the Edit button is pushed away and fades smoothly with swipe distance, instead of being abruptly covered at the threshold.
+- The little recycling truck in the remove-book confirmation now carries the Taiwan recycling mark on its cargo bed — four bent arrows forming a square cycle, arrowheads pointing toward the center.
+- The exam edit form no longer jumps straight into the name field when it opens: no keyboard, no text selection — tap a field to edit.
+- Fixed the outline around the current-font row in Settings → Font: its corners now follow the card radius instead of poking out, and its bottom edge squares off to meet the options when the font list expands.
+
+## v1.16.9（2026-12-19）
+
+**繁體中文** — 新增書本定位動畫修正
+
+- 修正新增書本後書架定位動畫可能沒有實際播放的問題：新增完成立即進到書架，從第一本書平順滑動到新增書本的那一列，不再等待資料重新載入才觸發，滑動中途的觸摸也不會誤取消定位。
+- 新增書本列的白色框框在淺色模式也清楚可見（白框內外加深色細邊定義邊緣），抵達後閃爍兩次後消失，只在這次新增時顯示一次，之後不再出現。
+
+**English** — Add-book scroll-to animation fix
+
+- Fixed the bookshelf scroll-to animation after adding a book sometimes not actually playing: adding a book now goes straight to the bookshelf and smoothly scrolls from the first book to the new book's row without waiting for data to reload, and touching mid-scroll no longer cancels it by mistake.
+- The white frame on the new book's row is clearly visible in Light mode too (dark hairlines inside and out define its edges), flashes twice on arrival, then disappears — shown only once for that addition and never again.
+
+## v1.16.8（2026-12-19）
+
+**繁體中文** — 資收車圖示移到文字右邊＋本週閱讀卡回復固定位置
+
+- 移除書本確認說明的小資源回收車圖示改放在「資源回收車」文字右邊，與文字同高、垂直置中。
+- 取消「本週閱讀」卡依上方書本圖塊列數移動位置，回復原本圖塊下方固定間距的位置，不隨列數或分頁上下移動。
+
+**English** — Recycling truck icon beside the text + This Week card back to fixed position
+
+- The little recycling truck icon in the remove-book confirmation moved to the right of the words “recycling truck”, level with the text and vertically centered.
+- The This Week card on the Reading tab no longer moves with the number of book-tile rows above it; it's back at its original fixed spacing below the tiles and doesn't shift with row count or paging.
+
+## v1.16.7（2026-12-19）
+
+**繁體中文** — 本週閱讀卡位置跟隨書本數量
+
+- 閱讀頁「本週閱讀」卡改依上方書本圖塊的實際列數移動：圖塊只有一列時卡片上移貼近圖塊，兩列或分頁時下移，與圖塊保持固定間距，不留大空白也不重疊；切換到只有一列的末頁、或新增／刪除書本改變列數時，卡片平順滑動到新位置，桌面版同樣依列數貼近。
+
+**English** — This Week card follows the book count
+
+- The This Week card on the Reading tab now moves with the actual number of book-tile rows above it: with a single row it moves up close to the tiles, with two rows or paging it moves down, always keeping a fixed gap — no big empty space, no overlap.
+
+## v1.16.6（2026-12-19）
+
+**繁體中文** — 資源回收車小圖示
+
+- 移除書本確認說明的「資源回收車」文字旁加上一台自己畫的小資源回收車圖示（貨斗上有回收符號），與文字同高、垂直置中，車身顏色跟隨主題色，淺色與深色模式都清楚可見。
+
+**English** — Little recycling truck icon
+
+- A hand-drawn little recycling truck icon (with a recycling symbol on its cargo bed) now sits beside the words “recycling truck” in the remove-book confirmation, level with the text and vertically centered, its body colored with the theme color and clearly visible in both Light and Dark mode.
+
+## v1.16.5（2026-12-19）
+
+**繁體中文** — 字體說明兩行版＋保留強調
+
+- 設定「字體」下方的說明改為兩行：「點選後立即套用到整個 app 並保存，重開後仍保留；」「字體經網路載入，載入失敗時自動改用系統字體。」
+- 移除書本確認說明的「保留」也加粗並以主要文字色強調，「保留 30 天」整段在淺色與深色模式都更醒目。
+
+**English** — Two-line font note + emphasized “kept”
+
+- The note under Settings → Font is now two lines: “Applies to the whole app immediately and is saved; it stays after reopening.” and “Fonts load over the network; if loading fails, the system font is used automatically.”
+- In the remove-book confirmation, “kept” is now bold in the primary text color too, so the whole “kept for 30 days” stands out in both Light and Dark mode.
+
+## v1.16.4（2026-12-19）
+
+**繁體中文** — 移除書本確認說明三行版
+
+- 移除書本的確認說明改為三行：「這本書會被資源回收車移到回收站，」「單元與閱讀紀錄保留 30 天，」「期間可隨時復原；逾期才永久刪除。」其中「30 天」加粗並以主要文字色強調，淺色與深色模式都更醒目。
+
+**English** — Three-line remove-book confirmation
+
+- The remove-book confirmation is now three lines: “This book will be taken by the recycling truck to Recently Deleted,” “with its units and reading history kept for 30 days,” and “so you can restore it anytime; after that it's permanently deleted.” “30 days” is bold in the primary text color, standing out in both Light and Dark mode.
+
+## v1.16.3（2026-12-19）
+
+**繁體中文** — 移除書本確認說明調整
+
+- 移除書本的確認說明改為兩行：「這本書會被資源回收車移到回收站，單元與閱讀紀錄保留 30 天，」換行「期間可隨時復原；逾期才永久刪除。」
+
+**English** — Remove-book confirmation wording
+
+- The remove-book confirmation became two lines: “This book will be taken by the recycling truck to Recently Deleted, with its units and reading history kept for 30 days,” then “so you can restore it anytime; after that it's permanently deleted.”
+
+## v1.16.2（2026-12-19）
+
+**繁體中文** — 字體目前使用列區隔
+
+- 設定「字體」正在顯示的字體列加上淺主題色底與描邊、預覽行右側「目前使用」標籤與主題色箭頭，與展開後的字體選項列區隔；選項列維持一般列表，選中的字體打勾，收合與展開都一眼可辨。
+
+**English** — Current-font row set apart
+
+- The font row currently shown in Settings → Font now has a soft theme-color background and outline, a “Currently using” label on the right of the preview line, and a theme-color chevron, setting it apart from the expanded font options.
+
+## v1.16.1（2026-12-19）
+
+**繁體中文** — 指示點點按灰底移除
+
+- 閱讀頁書本分頁與考試大卡的膠囊指示點，點按時不再出現灰色長方形底，只顯示指示點本身；點按跳頁與目前頁膠囊拉長動畫維持不變。
+
+**English** — No gray background when tapping page dots
+
+- Tapping the capsule page dots for book paging on the Reading tab and the exam card no longer shows a gray rectangular background — just the dots themselves.
+
+## v1.16.0（2026-12-19）
+
+**繁體中文** — 新增書本定位書架＋專注自訂原地輸入＋主題色＋字體收拉欄
+
+- 新增書本完成後不再跳到記錄頁數的單本書畫面，改為進到書架：畫面先停在第一本書，再平順滑動到新增書本的那一列，抵達後該列加上白色框框閃爍兩次後消失，只在這次新增時顯示一次，之後不再出現。從書架點「新增」完成也是同樣行為。
+- 專注頁「專注時長」按下「自訂」後，該按鈕直接原地變成輸入分鐘的框並自動聚焦，輸入完成按 Enter、鍵盤完成或離開欄位即套用，不再另外展開輸入列；自訂時長上限由 240 分鐘提高為 999 分鐘。
+- 設定「外觀」新增「主題色」：預設為現在的綠色，另有藍、紫、橘、粉、青五色可選，點色票圓點即套用到整個 App（按鈕、導覽列選中、進度與指示點等）並保存；每種顏色在淺色與深色模式都自動調整深淺，文字與按鈕保持清晰可見。
+- 設定「字體」改為收拉欄：預設只顯示目前字體一列與向下箭頭，點按平順展開全部字體選項，箭頭轉向上可收回；選了其他字體後收起，顯示該字體的名稱與介紹。
+
+**English** — Add book lands on bookshelf + in-place custom focus length + theme color + collapsible font picker
+
+- Adding a book no longer jumps to the single-book page-recording screen; it lands on the bookshelf instead: the view starts at the first book, smoothly scrolls to the new book's row, and a white frame flashes twice around that row on arrival, then disappears — shown only once for that addition.
+- On the Focus tab, tapping Custom under Focus length now turns that segment itself into a minutes input in place and focuses it; press Enter, the keyboard's Done, or leave the field to apply, with no separate input row expanding.
+- Settings → Appearance gained Theme color: the current green by default, plus blue, purple, orange, pink, and teal.
+- Settings → Font is now a collapsible section: by default it shows just the current font row with a down chevron; tap to smoothly expand all font options, with the chevron flipping up to collapse.
+
+## v1.15.0（2026-12-19）
+
+**繁體中文** — 專注時長新增自訂
+
+- 專注頁「專注時長」在 15／25／45／60 分之外新增「自訂」：點按展開輸入列，可輸入 1–240 分鐘的任意整數時長，套用後計時器即以自訂時長運作，「自訂」選項顯示為「自訂 · N 分」並呈選中狀態；選擇會保存，重新開啟或換裝置都維持自訂時長。
+
+**English** — Custom focus length
+
+- Focus length on the Focus tab gained a Custom option alongside 15/25/45/60 minutes: tap to expand an input row and enter any whole number from 1 to 240 minutes.
+
+## v1.14.2（2026-12-19）
+
+**繁體中文** — 工作日誌內容精簡＋指示點間距縮小
+
+- 工作日誌內容精簡。
+- 閱讀頁分頁指示點與上方標題、下方書本圖塊的間距再縮小一點，上下保持相同（各約 20px）。
+
+**English** — Trimmed What's New + tighter page-dot spacing
+
+- Trimmed the What's New entries.
+- The page dots on the Reading tab sit a little closer to the heading above and the book tiles below, with equal spacing on both sides (about 20px each).
+
+## v1.14.1（2026-12-19）
+
+**繁體中文** — 閱讀頁分頁指示點上下等距
+
+- 手機版閱讀頁書本分頁的膠囊指示點往上移：原本指示點離上方「今天讀哪一本？」標題較遠、離下方書本圖塊較近（截圖量測約 38px 對 20px），現在指示點置於標題與圖塊正中間，上下間距相同（各約 29px），書本圖塊位置不變。
+
+**English** — Even spacing around Reading page dots
+
+- The capsule page dots for book paging on the mobile Reading tab moved up: they used to sit farther from the “What to read today?” heading above than from the book tiles below (about 38px vs 20px measured from screenshots); now they're centered between heading and tiles with equal spacing (about 29px each), and the tiles didn't move.
+
+## v1.14.0（2026-12-19）
+
+**繁體中文** — 考試倒數大卡左右滑切換
+
+- 考試頁「最近一場考試」大卡預設顯示最近一場；未來考試多於一場時可左右滑切換其他場（左滑看下一場、右滑回上一場，依日期順序，吸附整張卡不停在兩場中間），每場格式與最近一場完全相同（名稱／天數／日期／綁定書進度／配速提示），上方標籤依序顯示「最近一場考試」「第 2 場考試」…。
+
+**English** — Swipe between exam countdown cards
+
+- The big next-exam card on the Exams tab shows the nearest exam by default; with more than one upcoming exam you can swipe left and right through the others (left for the next, right to go back, in date order, snapping to whole cards rather than stopping between two).
+
+## v1.13.0（2026-12-19）
+
+**繁體中文** — 導覽列回根頁＋考試左滑刪除＋書本分頁
+
+- 底部導覽列五個按鈕（閱讀／書架／專注／考試／設定）點按即回到該分頁的第一個頁面：在閱讀的單本書畫面點「閱讀」回選書首頁，在書架的單元設定子頁點「書架」回書架清單，設定開啟中的語言／工作日誌／隱私權政策／意見回饋／回饋收件匣／匯入預覽／回收站點「設定」即關閉回設定首頁，考試的新增／編輯表單、編輯模式與左滑展開列也一併收回。
+- 考試頁「所有考試」每一列左滑浮現「編輯」＋紅色「刪除」兩顆按鈕；點刪除直接刪除並顯示復原提示（數秒內可復原，不跳確認）。
+- 手機版閱讀頁書本超過 4 本起自動分頁（照分頁計畫書推薦值）：每頁 4 本 2×2，左右滑翻頁並吸附整頁、不停在兩頁中間；「今天讀哪一本？」與圖塊之間出現膠囊指示點，目前頁拉長亮起、點數等於總頁數、可點按跳頁，滑動時即時跟著變。
+- 修正設定「字體」清單「霞鶩標題黑」介紹「標題黑 · LXGW Marker Gothic，個性鮮明」未選中時被刪節號截斷：名稱改 16px、名稱與介紹間距及勾選框收緊、介紹可縮至 8.5px 並微調字距，量測留安全邊界且字體載入後重量，七款介紹在手機寬度完整一行顯示，選中與未選中一致。
+
+**English** — Tab bar pops to root + swipe-to-delete exams + book paging
+
+- Tapping any of the five bottom tab bar buttons (Reading / Bookshelf / Focus / Exams / Settings) returns to that tab's first page: tapping Reading on a single-book screen goes back to the book picker, tapping Bookshelf in a unit-settings subpage goes back to the shelf list, tapping Settings closes any open Language / What's New / Privacy Policy / Feedback / Feedback Inbox / import preview / Recently Deleted sheet back to the Settings home, and exam add/edit forms, edit mode, and swiped-open rows close too.
+- Each row under All Exams on the Exams tab swipes left to reveal Edit and a red Delete button; tapping Delete deletes immediately with a restore prompt (restorable for a few seconds, no confirmation).
+- On mobile, the Reading tab pages automatically past four books (per the paging plan's recommended values): four books per page in a 2×2 grid, swipe to page with whole-page snapping that never stops between pages.
+- Fixed the LXGW Marker Gothic description (“Display gothic · LXGW Marker Gothic, bold character”) being truncated with an ellipsis when unselected in Settings → Font: the name is now 16px, spacing between name and description and the checkmark tightened, the description can shrink to 8.5px with slightly adjusted letter-spacing, measurements keep a safety margin and re-measure after fonts load, and all seven descriptions fit on one line at phone width, selected or not.
+
+## v1.12.2（2026-12-19）
+
+**繁體中文** — 字體名稱與介紹同一行
+
+- 設定「字體」清單每款字體的名稱與介紹改為同一行顯示，格式統一如「思源黑體　黑體 · Noto Sans TC，清晰俐落」：左邊字體名稱、緊接介紹文字，系統預設與六款字體全部一致。
+- 介紹太長時自動縮小字級塞進一行，仍放不下才以刪節號收尾，不再換行；下方預覽句維持不變。
+
+**English** — Font name and description on one line
+
+- Each font in Settings → Font now shows its name and description on the same line, in a uniform format such as “Noto Sans TC　Sans · Noto Sans TC, clean and crisp”: font name on the left, description right after it, consistent across System Default and all six fonts.
+- A long description shrinks to fit one line and only ends with an ellipsis if it still doesn't fit; it no longer wraps. The preview sentence below is unchanged.
+
+## v1.12.1（2026-12-19）
+
+**繁體中文** — 工作日誌說明精簡
+
+- 工作日誌頂部的說明精簡為一句：「這款 App 的開發與更新紀錄，依版本由新到舊排列，目前版本 v1.12.1。」版本編號規則整段移除。
+- 說明中的目前版本號由最新一版條目動態帶入，之後每次更新自動跟上，不需手改。
+
+**English** — Trimmed What's New intro
+
+- The intro at the top of What's New is now a single sentence: “Development and release notes for this app, newest version first, currently v1.12.1.” The version-numbering rules paragraph was removed entirely.
+- The current version in the intro is filled in dynamically from the newest entry, so future updates keep it current with no manual edit.
+
+## v1.12.0（2026-12-19）
+
+**繁體中文** — 考試列左滑編輯
+
+- 考試頁「所有考試」每一列可以左滑浮現「編輯」按鈕：跟隨手指移動，放開後吸附展開，點按開啟既有考試編輯表單；右滑或輕點列身收回，同時只展開一列。
+- 滑動不誤觸點擊，上下捲動不受影響；右上角「編輯」模式保留，唯讀訪客不顯示編輯入口。
+- 閱讀頁「本週閱讀」卡的「最近 7 天／最近 14 天」切換欄位改為與左邊標題＋連續天數區塊同高，上下邊緣對齊。
+
+**English** — Swipe exam rows to edit
+
+- Each row under All Exams on the Exams tab can swipe left to reveal an Edit button: it follows your finger, snaps open on release, and tapping it opens the existing exam edit form; swipe right or tap the row to close, with only one row open at a time.
+- Swiping doesn't trigger taps by mistake and vertical scrolling is unaffected; the Edit mode in the top corner stays, and read-only visitors see no edit entry.
+- The Last 7 days / Last 14 days switcher on the This Week card on the Reading tab is now the same height as the title-and-streak block on its left, with top and bottom edges aligned.
+
+## v1.11.5（2026-12-19）
+
+**繁體中文** — 拖曳中的書本顯示完整資料
+
+- 長按拖曳書籍圖塊時，跟著手指浮起的圖塊改為顯示與平常圖塊相同的完整資料：書名、單元圓框與單元名稱、頁數與百分比進度條、今日已讀、右下角繼續閱讀狀態，不再只有書名與讀到第幾頁。
+- 半透明（約 65%）、微微放大浮起、液體晃動與放開歸位行為維持不變。
+
+**English** — Dragged book shows full details
+
+- While long-press dragging a book tile, the tile floating with your finger now shows the same full details as a resting tile: title, unit pill and unit name, page count and percentage progress bar, pages read today, and the continue-reading state at bottom right — no longer just the title and current page.
+- The translucency (about 65%), slight scale-up lift, liquid sloshing, and settle-on-release behavior are unchanged.
+
+## v1.11.4（2026-12-19）
+
+**繁體中文** — 程式拆檔（液體／封面）
+
+- 液體物理填充、書架小封面、本週閱讀卡與進度條自 App.tsx 純搬移至獨立檔案，物理參數、傾斜手感與畫面完全不變。App.tsx 由約 4,900 行降至約 2,100 行（閱讀核心依規劃學測後再拆）。
+
+**English** — Code split (liquid / covers)
+
+- Liquid-physics fill, bookshelf mini covers, the This Week card, and progress bars moved verbatim out of App.tsx into their own files; physics parameters, tilt feel, and visuals are completely unchanged.
+
+## v1.11.3（2026-12-19）
+
+**繁體中文** — 程式拆檔（書架編輯）
+
+- 書架編輯（單元設定、書本表單、刪書）自 App.tsx 純搬移至獨立檔案，行為與定版排版不變。
+
+**English** — Code split (bookshelf editing)
+
+- Bookshelf editing (unit settings, book form, delete book) moved verbatim out of App.tsx into its own file; behavior and finalized layout are unchanged.
+
+## v1.11.2（2026-12-19）
+
+**繁體中文** — 程式拆檔（考試）
+
+- 考試倒數與配速提示自 App.tsx 純搬移至獨立檔案，行為與畫面不變。
+
+**English** — Code split (exams)
+
+- Exam countdowns and pace hints moved verbatim out of App.tsx into their own file; behavior and visuals are unchanged.
+
+## v1.11.1（2026-12-19）
+
+**繁體中文** — 程式拆檔（設定區）
+
+- 設定區（語言、字體、外觀、傾斜感應、資料、意見回饋、回饋收件匣、工作日誌、隱私權政策）與共用 UI 元件自 App.tsx 純搬移至獨立檔案，行為與定版微排版不變；之後微調定位更快、誤傷面更小。
+
+**English** — Code split (Settings)
+
+- Settings (language, font, appearance, tilt sensing, data, feedback, feedback inbox, What's New, Privacy Policy) and shared UI components moved verbatim out of App.tsx into their own files; behavior and finalized micro-layout are unchanged, and future tweaks are quicker to locate with a smaller blast radius.
+
+## v1.11.0（2026-12-19）
+
+**繁體中文** — 自動化測試地基
+
+- 新增 bun test 測試（零新依賴）：配速計算（緩衝 0／3／7、考試當天、已讀完）、單元定位與邊界、總頁數推導（含總頁數推導回歸案例）、日期運算、六語言文案齊全檢查；伺服器整合測試覆蓋匯出匯入往返、軟刪除復原與回收站到期、非擁有者寫入把關。
+
+**English** — Automated test foundation
+
+- Added bun test tests (zero new dependencies): pace calculation (0/3/7-day buffers, exam day, already finished), unit lookup and boundaries, total-page derivation (including a total-page derivation regression case), date math, and a six-language copy completeness check; server integration tests cover export/import round-trips, soft-delete restore and Recently Deleted expiry, and non-owner write gating.
+
+## v1.10.1（2026-12-19）
+
+**繁體中文** — 清理與番茄鐘設定同步
+
+- 番茄鐘設定（專注分鐘、自動音樂、預設書本、音樂頻道與音量）同步到設定資料，換裝置自動跟隨；進行中的計時狀態維持在本機，不跨裝置接續。
+- 專注統計改由伺服器彙總（今日／近 7 天／累計與每日長條），紀錄再多也不會被最近 60 筆列表上限低估；專注頁新增三格統計。
+- 設定「資料」新增 CSV 匯出（書本進度＋每日頁數，給試算表檢視）。
+- 移除未使用的 recharts 依賴、修剪舊截圖稽核檔案、退役 P1 遷移備份表（備份職責由 JSON 匯出接手）；畫面與資料不變。
+
+**English** — Cleanup and Pomodoro settings sync
+
+- Pomodoro preferences (focus minutes, auto music, default book, music channel, and volume) sync through settings data and follow you across devices; an in-progress timer stays on-device and doesn't continue across devices.
+- Focus totals are now aggregated on the server (today / last 7 days / all time, plus daily bars), so no amount of history is underestimated by the old latest-60 list cap; the Focus tab gained a three-stat summary.
+- Settings → Data gained CSV export (book progress plus daily pages, for viewing in a spreadsheet).
+- Removed the unused recharts dependency, pruned old screenshot audit files, and retired the P1 migration backup table (JSON export takes over the backup role); visuals and data are unchanged.
+
+## v1.10.0（2026-12-19）
+
+**繁體中文** — 資料保險：匯出匯入與回收站（P2）
+
+- 設定新增「資料」區（擁有者專屬）：JSON 完整備份匯出（書、單元、每日頁數、考試、專注紀錄與設定，檔名帶日期；意見回饋內容不匯出），匯入先預覽將新增的數量、確認後合併匯入——不覆蓋現有資料、重複匯入同一份備份不會重複建書，同書同日頁數取較大值。
+- 刪書改為軟刪除：書移到回收站保留 30 天，單元、頁數紀錄與考試／專注連結原封不動；刪除當下通知附「復原」按鈕（10 秒），設定「回收站」可隨時復原或立即永久刪除，逾期自動真刪。
+- 隱私權政策補上回收站保留期與匯出檔保管說明。
+
+**English** — Data insurance: export/import and Recently Deleted (P2)
+
+- Settings gained a Data section (owner only): full JSON backup export (books, units, daily pages, exams, focus sessions, and settings, with the date in the filename; feedback content is not exported), and import that previews how much will be added, then merge-imports on confirmation — never overwriting existing data, never duplicating books when the same backup is imported twice, and keeping the larger value for the same book and day.
+- Deleting a book is now a soft delete: the book moves to Recently Deleted for 30 days with its units, page history, and exam/focus links untouched; the deletion notification carries a Restore button (10 seconds), Settings → Recently Deleted can restore or permanently delete anytime, and expired items are truly deleted automatically.
+- The Privacy Policy now covers the Recently Deleted retention period and keeping exported files safe.
+
+## v1.9.4（2026-12-19）
+
+**繁體中文** — 拖曳排序放開不再重播彈出淡出動畫
+
+- 修正長按拖曳書籍圖塊排序、放開落定後，圖塊又重新播放一次彈出淡入動畫的問題：進場動畫只在圖塊首次出現時播放，拖曳過的圖塊放開後直接穩定停在新位置，不再彈出或淡入淡出重播。
+- 拖曳中的浮起、其他圖塊的讓位滑動，以及圖塊首次出現的進場動畫都維持不變。
+
+**English** — Drag-reorder release no longer replays the pop/fade animation
+
+- Fixed a book tile replaying its pop-and-fade entrance animation after long-press drag reordering settled: the entrance animation now plays only when a tile first appears, and a dragged tile rests steadily in its new spot on release with no pop or fade replay.
+- The lift while dragging, other tiles sliding aside, and the entrance animation on first appearance are all unchanged.
+
+## v1.9.3（2026-12-19）
+
+**繁體中文** — 資安加強
+
+- 意見回饋防濫用升級為分層限流：同一來源節流、全域上限、同內容去重分開計算，取代舊的全域 20 秒鎖，正常送出不受他人影響；來源只存雜湊、不存原始識別碼。
+- 回饋內容檢查：連結數量、異常字元與重複內容把關，內文一律視為不可信輸入、只以文字呈現。
+- 伺服器輸入驗證補強（編號型別與範圍、版本格式等），錯誤訊息不洩漏內部細節；擁有者寫入把關維持不變。
+
+**English** — Security hardening
+
+- Feedback anti-abuse upgraded to layered rate limiting: per-source throttling, a global cap, and same-content deduplication counted separately, replacing the old global 20-second lock so normal submissions aren't affected by other people; sources are stored only as hashes, never raw identifiers.
+- Feedback content checks: link count, abnormal characters, and duplicate content are gated, and message text is always treated as untrusted input rendered as plain text only.
+- Stronger server input validation (ID types and ranges, version format, and more), error messages that don't leak internal details, and owner write gating unchanged.
+
+## v1.9.2（2026-12-19）
+
+**繁體中文** — 對比與小字改善
+
+- 淺色模式次要文字加深一階（日期行、說明文字、字體預覽句等），綠色文字改用加深的文字用綠、圖示保留原品牌綠；導覽未選灰加深，字級 10→11px，進度百分比 11→12px 並專用更深一階的次要色。不加任何色塊底，定版排版不變。
+- 書架小書封百分比逐書自動補足對比：淺色依書色往黑加深、深色混白至少 35% 再自動補足，任何書色都達 WCAG AA（4.5:1）。
+- 紅色文字（刪除、錯誤訊息、未讀標示）加深一階；實心按鈕與徽章底同步加深，白字更清楚。深色模式本來合格的次要文字與導覽顏色不動。
+- 閱讀頁首日期行與「今天讀哪一本？」間距加一點，右邊考試倒數跟著維持垂直置中。
+
+**English** — Contrast and small-text improvements
+
+- Secondary text in Light mode deepened a step (date lines, notes, font preview sentences, and more), green text switched to a deeper text green while icons keep the brand green; unselected tab gray deepened and grew from 10 to 11px, and progress percentages grew from 11 to 12px in a dedicated deeper secondary color.
+- Percentages on bookshelf mini covers now auto-correct contrast per book: darkened toward black by book color in Light mode, mixed with at least 35% white then auto-corrected in Dark mode, reaching WCAG AA (4.5:1) for any book color.
+- Red text (delete, error messages, unread markers) deepened a step; solid buttons and badge backgrounds deepened in sync so white text reads more clearly. Secondary text and tab colors that already passed in Dark mode are untouched.
+- A little more space between the Reading header date line and “What to read today?”, with the exam countdown on the right staying vertically centered.
+
+## v1.9.1（2026-12-19）
+
+**繁體中文** — 配速提示精簡
+
+- 最近一場考試卡拿掉「綁定一本書即可顯示配速」提示：未綁定書本時不顯示配速行、也不留空白。
+- 考試編輯的「複習緩衝」欄位改為有綁定書籍才顯示：選了書平順展開、取消綁定收合；已選的緩衝天數保留，重新綁定時還在。
+
+**English** — Trimmed pace hints
+
+- The next-exam card dropped the “Link a book to see your pace” prompt: with no book linked, there's no pace line and no blank space.
+- The Review buffer field in exam editing now appears only when a book is linked: it expands smoothly when you pick a book and collapses when you unlink; the chosen buffer days are kept and still there when you relink.
+
+## v1.9.0（2026-12-19）
+
+**繁體中文** — 效能、閱讀趨勢與配速提示（P1）
+
+- 翻頁、點選書本與修改設定不再每次全量重抓資料，改以伺服器回傳值即時更新畫面；其他裝置仍即時同步，操作失敗會回滾並重新對帳。
+- 每日頁數紀錄改為「書＋日期」彙總：既有逐筆紀錄合併為每天一列（淨頁數、今日已讀與總進度不變），遷移前逐筆紀錄保留備份供回滾。
+- 閱讀首頁圖塊下方新增「本週閱讀」：連續閱讀天數與近 7／14 天每日頁數長條，可切換天數。
+- 考試配速提示：依剩餘頁數與考試天數算出「每天至少讀幾頁」，顯示在最近一場考試卡與單本書閱讀頁；考試編輯可選複習緩衝 0／3／7 天（預設 0），未綁定書本的考試會提示綁定後顯示配速，今日已讀達標也會標示。
+
+**English** — Performance, reading trends, and pace hints (P1)
+
+- Turning pages, selecting a book, and changing settings no longer refetch all data every time; the screen updates instantly from the server's return values.
+- Daily page history is now aggregated by book + date: existing per-entry records merged into one row per day (net pages, pages read today, and total progress unchanged), with the pre-migration entries kept as a backup for rollback.
+- A This Week card joined the Reading home below the tiles: reading streak plus daily page bars for the last 7 or 14 days, switchable.
+- Exam pace hints: remaining pages and days until the exam become a “read at least N pages a day” figure on the next-exam card and the single-book Reading page; exam editing offers a 0/3/7-day review buffer (default 0), exams without a linked book prompt you to link one to see the pace, and hitting today's target is marked.
+
+## v1.8.1（2026-12-19）
+
+**繁體中文** — 傾斜感應說明改為四行
+
+- 設定頁「傾斜感應」說明改為四行：狀態兩行，感應資料只在本機即時使用、桌面小工具無法感應傾斜的說明各獨立一行；開啟與關閉狀態同格式。
+
+**English** — Tilt-sensing note in four lines
+
+- The Tilt sensing note in Settings became four lines: status across two lines, then one line each for sensor data staying on-device in real time and home-screen widgets being unable to sense tilt; on and off states share the format.
+
+## v1.8.0（2026-12-18）
+
+**繁體中文** — 多語言在地化
+
+- 設定頁新增「語言」選項，支援繁體中文、简体中文、English (US)、English (UK)、日本語、한국어，選擇會保存、重開保留；唯讀模式下只套用當次瀏覽。
+- 全 App 介面在地化：五分頁、閱讀／書架／專注／考試／設定、表單、通知、空狀態、意見回饋與收件匣、唯讀提示與錯誤訊息；書名、單元名與考試名等你輸入的內容不翻譯。
+- 翻譯採在地化用語（簡中大陸用語、美式／英式拼寫與日期格式、日文單元與韓文個人資料處理方針等慣用說法），日期、星期、天數與頁數依語言格式與複數規則呈現；中文頁數格式統一全形斜線（第 N／總頁數頁）。
+
+**English** — Multilingual localization
+
+- Settings gained a Language option — Traditional Chinese, Simplified Chinese, English (US), English (UK), Japanese, and Korean — saved across reopening; in read-only mode it applies to the current visit only.
+- The whole app interface is localized: the five tabs, Reading / Bookshelf / Focus / Exams / Settings, forms, notifications, empty states, feedback and its inbox, read-only notices, and error messages; content you enter, such as book, unit, and exam names, is not translated.
+- Translation uses localized wording (mainland terms for Simplified Chinese, US/UK spelling and date formats, Japanese 単元 and Korean 개인정보 처리방침 conventions), with dates, weekdays, day counts, and page counts following each language's formats and plural rules; Chinese page counts use the full-width slash throughout (current page / total pages).
+
+## v1.7.4（2026-12-18）
+
+**繁體中文** — 資料索引與刪除策略
+
+- 資料表加上索引：單元（書＋編號唯一、書＋起始頁）、頁數紀錄（書＋日期）、考試（日期、書）、專注紀錄（日期、書）、意見回饋（時間、未讀）。
+- 刪除策略固定：刪書時單元與頁數紀錄連帶刪除，考試與專注歷史保留、只取消書本連結；寫入前伺服器先驗證書本與目標存在，不再產生孤兒資料。
+
+**English** — Data indexes and deletion policy
+
+- Tables gained indexes: units (book + number unique, book + start page), page history (book + date), exams (date, book), focus sessions (date, book), and feedback (time, unread).
+- Deletion policy fixed: deleting a book cascades to its units and page history, while exam and focus history are kept with only the book link cleared; the server validates that the book and target exist before writing, so no orphan data is created.
+
+## v1.7.3（2026-12-18）
+
+**繁體中文** — 總頁數以單元推導為準
+
+- 總頁數改以單元最大結束頁推導為單一真相，書本欄位降為伺服器自動維護的快取；已有單元的書不能再直接改總頁數，要改請調整單元結束頁。沒有單元的書仍可手填總頁數。
+- 既有資料遷移：總頁數快取修正為單元推導值，顯示頁數不變。
+
+**English** — Total pages derived from units
+
+- Total pages are now derived from the largest unit end page as the single source of truth, with the book field demoted to a server-maintained cache; a book with units can no longer have its total edited directly — adjust a unit's end page instead.
+- Existing data migration: total-page cache corrected to the unit-derived value; books, units, page history, exams, and settings are fully preserved.
+
+## v1.7.2（2026-12-18）
+
+**繁體中文** — 伺服器驗證補齊
+
+- 伺服器新增驗證：引用的書本與更新／刪除目標必須存在；同一本書單元編號不得重複、頁面區間不得重疊（允許間隙）；封面顏色須為合法色碼；日期須為真實日期。
+- 驗證失敗時顯示明確中文訊息（指出哪個單元、重疊範圍與修正方向），表單輸入保留不清空，方便直接修正再送出。
+
+**English** — Server validation completed
+
+- New server validation: referenced books and update/delete targets must exist; unit numbers within a book must not repeat and page ranges must not overlap (gaps allowed); cover colors must be valid color codes; dates must be real dates.
+- Validation failures show a clear message (which unit, the overlapping range, and how to fix it) and form input is kept, not cleared, so you can correct and resubmit directly.
+
+## v1.7.1（2026-12-18）
+
+**繁體中文** — 擁有者寫入把關（唯讀模式）
+
+- Space 版定位為開發者自用：書本、單元、考試、設定、閱讀進度與專注紀錄只有開發者本人能修改，伺服器逐一檢查身分；訪客開啟時自動進入唯讀模式，編輯入口隱藏、顯示唯讀提示。
+- 意見回饋送出不受影響，訪客仍可送出；回饋收件匣維持只有開發者本人能開啟。唯讀模式下字體、外觀與傾斜感應調整只套用在當次瀏覽。
+
+**English** — Owner write gating (read-only mode)
+
+- The Space version is for the developer's own use: only the developer can change books, units, exams, settings, reading progress, and focus sessions, with the server checking identity on each write; visitors opening it enter read-only mode automatically, with edit entries hidden and a read-only notice shown.
+- Sending feedback is unaffected — visitors can still send it — and the feedback inbox remains developer-only. In read-only mode, font, appearance, and tilt changes apply to the current visit only.
+
+## v1.7.0（2026-12-18）
+
+**繁體中文** — 意見回饋上線
+
+- 設定頁「關於」新增「意見回饋」：在 App 內選類別（功能建議／問題回報／其他）、寫下意見（最多 1000 字），聯絡 Email 選填；送出時自動附上 App 版本與送出時間，內容只提供給開發者、不會公開。
+- 新增「回饋收件匣」（只有開發者本人能開啟）：在設定頁查看所有回饋（新到舊、未讀標記），點開標已讀，也可標回未讀或刪除單筆；關於區塊會顯示未讀數量。
+- 隱私權政策補上意見回饋資料的收集、使用與刪除說明。
+
+**English** — Feedback launched
+
+- Settings → About gained Feedback: pick a category in the app (feature request / bug report / other) and write your message (up to 1,000 characters), with an optional contact email; the app version and send time are attached automatically, and the content goes only to the developer, never public.
+- New Feedback Inbox (developer only): view all feedback in Settings (newest first, unread marked), open to mark read, mark back to unread, or delete individual items; the About section shows the unread count.
+- The Privacy Policy now covers how feedback data is collected, used, and deleted.
+
+## v1.6.2（2026-12-18）
+
+**繁體中文** — 字體預覽示範句調整
+
+- 設定頁字體選擇的預覽示範句改為「今天讀哪一本？第 2／5 頁」，所有字體選項同步更新。
+
+**English** — Font preview sentence
+
+- The font preview sentence in Settings changed to “What to read today? Page 2 of 5”, updated across all font options.
+
+## v1.6.1（2026-12-18）
+
+**繁體中文** — 傾斜感應說明與工作日誌排版
+
+- 設定頁「傾斜感應」說明改為三行：狀態兩行，感應資料只在本機即時使用、桌面小工具無法感應傾斜的說明獨立一行；開啟與關閉狀態同格式。
+- 工作日誌每版日期移到版本號正下方一行，主題與條列在其後。
+- 閱讀頁頁首考試倒數加上最近一場考試名稱（例如「學測 35 天後」），名稱過長時截斷；日期後的分隔點移除。
+
+**English** — Tilt note and What's New layout
+
+- The Tilt sensing note in Settings became three lines: status across two lines, with the note that sensor data is used on-device in real time and widgets can't sense tilt on its own line; on and off states share the format.
+- In What's New, each version's date moved to its own line directly under the version number, with the title and entries after it.
+- The exam countdown in the Reading header now includes the nearest exam's name (for example, “GSAT in 35 days”), truncating long names; the separator dot after the date was removed.
+
+## v1.6.0（2026-12-18）
+
+**繁體中文** — 工作日誌加入版本號
+
+- 工作日誌每批更新除了日期，再標版本號，區分內容上線的時間點；過去的更新依實際上線順序回溯編號（v1.0.0～v1.5.0）。
+
+**English** — Version numbers in What's New
+
+- Each What's New batch now carries a version number alongside its date, marking when the content shipped; past updates were numbered retroactively in actual release order (v1.0.0–v1.5.0).
+
+## v1.5.0（2026-12-18）
+
+**繁體中文** — 液體真實物理、工作日誌上線
+
+- 傾斜感應液體改為真實物理：水面傾角與手機實際傾斜接近 1:1、不再放大，平放不會翻到上方，接近橫放／倒置才貼側邊／上方；水面滯後跟隨、波浪約 1 秒平穩。
+- 設定頁「關於」新增工作日誌。
+
+**English** — Realistic liquid physics; What's New launched
+
+- Tilt-sensing liquid switched to realistic physics: the surface angle matches the phone's actual tilt about 1:1 with no amplification, lying flat doesn't flip it to the top, and only near-sideways or inverted does it hug a side wall or the top; the surface lags as it follows and waves settle in about a second.
+- Settings → About gained What's New.
+
+## v1.4.0（2026-12-18）
+
+**繁體中文** — 液體在整個圖塊框框內流動
+
+- 書中液體不再只待在底部：整個圖塊框框都是容器，水量守恆（水量就是閱讀 %），傾斜時整片水往低處湧、另一邊水位下降，晃動時波浪在框裡來回流動。
+
+**English** — Liquid flows through the whole tile
+
+- The liquid in a book no longer stays at the bottom: the whole tile frame is the container and volume is conserved (the water level is your reading percentage), so tilting sends the water surging to the low side while the other side drops, and shaking sends waves flowing back and forth inside the frame.
+
+## v1.3.0（2026-12-18）
+
+**繁體中文** — 傾斜感應
+
+- 新增傾斜感應：傾斜手機時書中液體往低處流，閱讀頁圖塊與書架小封面同步；設定頁可開關，iOS 需授權動作感應。
+- 專注頁短休息／長休息不再顯示輪次字樣。
+
+**English** — Tilt sensing
+
+- New tilt sensing: tilt your phone and the liquid in your books flows to the low side, in sync across Reading tiles and bookshelf mini covers; toggle it in Settings, with iOS motion permission required.
+- Short and long breaks on the Focus tab no longer show round wording.
+
+## v1.2.0（2026-12-18）
+
+**繁體中文** — 隱私權政策與介面細節調整
+
+- 隱私權政策加入設定頁「關於」，可在 App 內直接閱讀全文。
+- 上一頁／下一頁圖塊顏色統一，記錄進度與單元清單配色／樣式互換對齊；底部通知離場改為往下滑出＋淡出。
+- 專注頁文字調整為「紀錄讀書時間」。
+
+**English** — Privacy Policy and interface details
+
+- The Privacy Policy joined Settings → About, readable in full inside the app.
+- Previous/Next tile colors unified, Log Progress and Units swapped colors/styles to align, and bottom notifications now exit by sliding down and fading out.
+- Focus tab wording changed to “Record study time”.
+
+## v1.1.0（2026-12-18）
+
+**繁體中文** — iOS 風格重新設計
+
+- iOS 風格重新設計：閱讀／書架／專注／考試／設定五分頁、明亮配色、淺色／深色外觀。
+- 設定頁新增字體選擇（思源黑體、思源宋體、霞鶩文楷、粉圓、芫荽、霞鶩標題黑等開源繁體中文字體）。
+- 書本圖塊液體填充：水量就是閱讀 %，長按拖曳排序、拖到垃圾桶移除，拖曳時液體跟著晃動。
+
+**English** — iOS-style redesign
+
+- iOS-style redesign: Reading / Bookshelf / Focus / Exams / Settings tabs, bright colors, and Light/Dark appearance.
+- Settings gained font selection (open-source Traditional Chinese fonts including Noto Sans TC, Noto Serif TC, LXGW WenKai TC, Huninn, Iansui, and LXGW Marker Gothic).
+- Liquid fill in book tiles: the water level is your reading percentage, long-press drag to reorder or drag to the trash to remove, with the liquid sloshing as you drag.
+
+## v1.0.0（2026-12-17）
+
+**繁體中文** — 初版建立
+
+- 建立「讀書進度記錄」：書本與單元（編號、名稱、起始／結束頁數）管理，以頁數記錄閱讀進度與今日已讀頁數。
+- 考試倒數、番茄鐘專注計時與讀書時間紀錄。
+- 專注頁串流讀書音樂（YouTube 公開直播）。
+
+**English** — First version
+
+- Created Reading Progress: books and units (number, name, start/end pages) with page-based reading progress and pages read today.
+- Exam countdowns, a Pomodoro focus timer, and study-time records.
+- Streaming study music on the Focus tab (public YouTube livestreams).

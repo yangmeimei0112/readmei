@@ -161,6 +161,9 @@ v2.0.1 的 boot 看門狗以 capture 監聽所有 error 事件，附屬資源（
 
 資產改以 `?v=2.0.1` 載入避開已被瀏覽器長期快取的 v2.0.0 程式；`/assets/*` 不再送 immutable 快取標頭，避免部署途中被快取住舊檔後長期無法更新。啟動看門狗改為渲染成功後才解除，渲染錯誤顯示重新載入提示。使用者紀錄格式與 localStorage key 不變。
 
+v2.0.0 與 v1 系列（v1.0.0–v1.27.0）雙語紀錄見
+[CHANGELOG.md 的 v1 段落](CHANGELOG.md#v12702026-12-21)。
+
 ---
 
 ## English
@@ -437,3 +440,6 @@ Assets load with `?v=2.0.1` to bypass long-cached v2.0.0 code in browsers;
 being cached mid-deploy and stuck long-term. The startup watchdog now
 disarms only after successful render, and render errors show a reload
 prompt. User record format and localStorage keys unchanged.
+
+For v2.0.0 and the v1 series (v1.0.0–v1.27.0), see the
+[v1 section of CHANGELOG.md](CHANGELOG.md#v12702026-12-21).
