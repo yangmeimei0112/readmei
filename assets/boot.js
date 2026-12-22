@@ -1,13 +1,24 @@
-/* 啟動看門狗（v2.2.3）：App 若因舊快取/網路/程式錯誤未成功渲染，
+/* 啟動看門狗（v2.2.4）：App 若因舊快取/網路/程式錯誤未成功渲染，
    顯示可重新載入的提示與實際錯誤訊息（data-boot-error 可見文字），
    方便使用者截圖回報診斷，避免只剩黑畫面或無資訊的「載入失敗」。
    判定原則不變：root 已有 App 實際內容永不清除；附屬資源
    （圖示、字體、統計腳本）錯誤不干擾啟動；只有 app.js 本身
    載入/執行錯誤、或逾時仍只有載入佔位，才顯示重載提示。
    v2.0.3 新增：捕捉 window error 的實際訊息（渲染例外、語法錯誤），
-   顯示在提示下方小字；ResizeObserver loop 等良性警告忽略。 */
+   顯示在提示下方小字；ResizeObserver loop 等良性警告忽略。
+   v2.2.4 新增錯誤自動回報：確認載入失敗（顯示重載提示）時，
+   依原因送出 load_failure／js_error／boot_timeout 到既有回饋 API
+   （action="error-report"，category="error:<kind>"），離線先存
+   localStorage 佇列、下次開啟由 App 送出；佇列／去重格式與
+   share-src/src/errorReport.ts 共用。只在公開網頁版
+   （read-mei.vercel.app）與 APK WebView 啟用，主版 Space 不誤送；
+   內容只含錯誤類別與原因、版本、UA 摘要、時間，不含讀書紀錄。 */
 (function () {
   var firstError = "";
+  var appJsFailed = false;
+  var reported = false;
+  // currentScript 只在同步執行時有效，先抓住自己的 src 取版號 ?v=
+  var bootSrc = (document.currentScript && document.currentScript.src) || "";
   function noteError(msg) {
     if (firstError || !msg) return;
     var text = String(msg).slice(0, 300);
@@ -30,10 +41,91 @@
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
+  /* ---- 錯誤自動回報（v2.2.4）---- */
+  function reportBootFailure() {
+    if (reported) return;
+    reported = true;
+    try {
+      var host = window.location.hostname;
+      var ua = String(navigator.userAgent || "");
+      if (host !== "read-mei.vercel.app" && !/ReadMeiAndroid\//.test(ua)) return;
+      var kind = appJsFailed ? "load_failure"
+        : firstError ? "js_error" : "boot_timeout";
+      var message = (firstError || "boot timeout: app did not render in 25s")
+        .replace(/https?:\/\/[^\s"')]+/g, function (u) { return u.split(/[?#]/)[0]; })
+        .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, "[email]")
+        .slice(0, 500);
+      var version = "";
+      try {
+        var m = /[?&]v=([\d.]+)/.exec(bootSrc);
+        if (m) version = "v" + m[1];
+      } catch (e) { /* ignore */ }
+      // 錯誤碼（目錄見 share-src/src/errorCodes.ts）：boot 階段只判
+      // 載入類與歷史已知特徵，比對不到一律 999 未知。
+      var errorCode = 999;
+      if (kind === "boot_timeout") errorCode = 201;
+      else if (kind === "load_failure") errorCode = /app\.js/i.test(message) ? 202 : 209;
+      else if (/No QueryClient|QueryClientProvider/i.test(message)) errorCode = 301;
+      else if (/ChunkLoadError|Loading chunk|MIME type/i.test(message)) errorCode = 204;
+      else if (/SyntaxError|Unexpected token/i.test(message)) errorCode = 304;
+      else if (/ReferenceError|is not defined/i.test(message)) errorCode = 303;
+      else if (/TypeError|Cannot read propert/i.test(message)) errorCode = 302;
+      var report = {
+        category: "error:" + kind,
+        kind: kind,
+        errorCode: errorCode,
+        knownError: errorCode !== 999,
+        message: message,
+        appVersion: version,
+        ua: ua.slice(0, 180),
+        time: new Date().toISOString(),
+        tab: "boot",
+      };
+      // 1 小時持久去重（與 errorReport.ts 共用 key）：重複重載不洗版
+      var fp = kind + ":" + message.slice(0, 200);
+      try {
+        var raw = window.localStorage.getItem("readmei-error-report-last-v1");
+        var map = raw ? JSON.parse(raw) : {};
+        var now = Date.now();
+        if (typeof map[fp] === "number" && now - map[fp] < 3600000) return;
+        map[fp] = now;
+        window.localStorage.setItem(
+          "readmei-error-report-last-v1", JSON.stringify(map));
+      } catch (e) { /* ignore */ }
+      var queueReport = function () {
+        try {
+          var qRaw = window.localStorage.getItem("readmei-error-report-queue-v1");
+          var queue = qRaw ? JSON.parse(qRaw) : [];
+          if (!Array.isArray(queue)) queue = [];
+          var dup = queue.some(function (r) {
+            return r && r.kind === kind
+              && String(r.message || "").slice(0, 200) === message.slice(0, 200);
+          });
+          if (!dup) {
+            queue.push(report);
+            if (queue.length > 20) queue = queue.slice(queue.length - 20);
+            window.localStorage.setItem(
+              "readmei-error-report-queue-v1", JSON.stringify(queue));
+          }
+        } catch (e) { /* ignore */ }
+      };
+      if (typeof fetch !== "function") { queueReport(); return; }
+      fetch("https://read-mei.vercel.app/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "error-report", report: report }),
+        keepalive: true,
+      }).then(function (res) {
+        // 429／5xx 保留佇列下次再送；4xx 丟棄避免無限重送
+        if (!res.ok && (res.status === 429 || res.status >= 500)) queueReport();
+      }, queueReport);
+    } catch (e) { /* 回報失敗絕不影響看門狗 */ }
+  }
   function showReload() {
     var root = document.querySelector("[data-app-root]");
     if (!root || appReady(root)) return;
     if (root.querySelector("#boot-reload")) return;
+    reportBootFailure();
     var detail = firstError
       ? '<p data-boot-error="' + escapeHtml(firstError) + '" style="margin:0;max-width:320px;font-size:12px;line-height:1.5;word-break:break-word;opacity:.75">'
         + escapeHtml(firstError) + "</p>"
@@ -62,7 +154,8 @@
   window.addEventListener("error", function (e) {
     var t = e && e.target;
     if (t && t.tagName === "SCRIPT" && /assets\/app\.js/.test(t.src || "")) {
-      noteError("app.js 載入失敗：" + (t.src || ""));
+      appJsFailed = true;
+      noteError("app.js 載入失敗：" + (t.src || "").split(/[?#]/)[0]);
       setTimeout(showReload, 300);
       return;
     }
