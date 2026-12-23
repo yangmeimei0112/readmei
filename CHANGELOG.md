@@ -9,6 +9,113 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.5.1（2026-12-23）
+
+**繁體中文**
+
+- 設定選完語言後，語言列表改為往下收回動畫消失（與下滑／
+  點遮罩關閉同一條滑出動畫，滑完才真正關閉），不再直接
+  消失；開啟減少動態效果時維持直接關閉。
+- 切換顯示模式（淺色／深色）改為整個畫面顏色慢慢漸變
+  （外觀 token 註冊為 `<color>` 自訂屬性過渡 500ms；
+  跟隨系統時系統切換同樣漸變；減少動態效果時直接切換；
+  不支援 `@property` 的舊瀏覽器維持直接切換）。
+- 內容版 v2.5.1；APK 殼維持 v2.5.0（殼未變更，不誤叫
+  下載），apk-version latestWeb 2.5.1／latestShell 2.5.0；
+  資產 `?v=2.5.1`、SW 快取 `readmei-v2.5.1`。
+
+**English**
+
+- After choosing a language in Settings, the language list
+  now slides back down before disappearing (the same closing
+  animation as swiping down or tapping the backdrop; it
+  closes for real only after sliding out) instead of vanishing
+  instantly. With Reduce Motion on, it still closes instantly.
+- Switching the display mode (Light/Dark) now fades the
+  whole screen gradually (appearance tokens registered as
+  `<color>` custom properties transitioning over 500ms;
+  system light/dark switches fade the same way when
+  following the system; Reduce Motion switches instantly;
+  older browsers without `@property` keep instant switching).
+- Content v2.5.1; APK shell stays v2.5.0 (shell unchanged,
+  no needless APK download), apk-version latestWeb 2.5.1 /
+  latestShell 2.5.0; assets `?v=2.5.1`, SW cache
+  `readmei-v2.5.1`.
+
+---
+
+## v2.5.0（2026-12-23）
+
+**繁體中文**
+
+- 新增 NFC 移轉（Android APK 專屬，設定「NFC 移轉」，非 APK
+  不顯示）：舊手機傳送、新手機接收，兩支手機背對背碰一下
+  配對（NFC 交換一次性鑰匙、藍牙加密傳輸），雙邊確認碼
+  相同才傳，進度即時顯示；QR code 配對備援（自行編碼繪製，
+  不引入外部 CDN）＋接收端掃描（相機 BarcodeDetector）或
+  手動貼上配對文字。接收後預覽書／考試數量與紀錄日期，
+  選合併（importData 合併）或取代（先救援匯出下載、再確認
+  一次後整份覆蓋）。雲端備份同步碼、密碼、權杖等密鑰
+  剔除、不進移轉 payload。錯誤白話提示六語言（NFC 未開啟／
+  不支援／藍牙未開啟／權限拒絕／配對逾時／傳輸中斷／對方
+  版本太舊／解密失敗），錯誤碼新增 6xx（601–608）同步
+  errorCodes／lib／docs。隱私政策六語言補 NFC 條目（只在
+  兩支手機間傳、不上傳）。
+- 設定「版本檢查」APK 列說明與內容列一樣整列全寬顯示：
+  「最新 APK vX，已是最新版本。」同一行，徽章不擠壓換行，
+  六語言長譯文自然換行不截斷。
+- APK 更新／下載流程新增安裝安全提醒（六語言）：更新通知與
+  設定「版本檢查」更新 APK（僅有更新時）說明 Google Play
+  安全防護「已封鎖有害的應用程式」為未上架商店的誤判、點
+  「仍要安裝」即可，並說明安裝檔只從官方網站
+  read-mei.vercel.app 下載、具正式簽名、更新只連官方
+  網站、不收集個人資料。安裝引導（PWA 加主畫面）不重複
+  顯示。
+- 殼與內容同版號 v2.5.0；apk-version latestShell/latestWeb
+  2.5.0；資產 `?v=2.5.0`、SW 快取 `readmei-v2.5.0`。
+
+**English**
+
+- New NFC Transfer (Android APK only, Settings → NFC Transfer;
+  hidden outside the APK): send on the old phone, receive on
+  the new one, touch the phones back to back to pair (NFC
+  exchanges a one-time key, encrypted data follows over
+  Bluetooth), confirm the same code on both sides, with live
+  progress. QR-code pairing fallback (encoded in-app, no
+  external CDN) plus camera scanning (BarcodeDetector) or
+  manual pairing-text entry on the receiver. After receiving,
+  a preview shows book/exam counts and the latest record
+  date; choose Merge (importData merge) or Replace (rescue
+  export download first, confirm again, then replace all).
+  Secrets such as the cloud backup sync code, password, and
+  tokens are stripped and never enter the transfer payload.
+  Plain-language errors in six languages (NFC off /
+  unsupported / Bluetooth off / permission denied / pairing
+  timeout / interrupted / peer too old / decryption failed);
+  new 6xx error codes (601–608) synced across errorCodes /
+  lib / docs. Privacy Policy gains an NFC item in six
+  languages (phone-to-phone only, never uploaded).
+- Settings → Version Check: the APK row note now spans the
+  full row like the content row — “Latest APK vX — you're up
+  to date.” on one line, the badge no longer squeezes the
+  text, and longer translations wrap naturally without
+  truncation.
+- APK update/download flows gain an install safety note (six
+  languages): the update notice and Settings → Version Check
+  (only when an APK update is available) explain that Google
+  Play Protect's “Blocked harmful app” is a false alarm
+  because ReadMei is not on Google Play yet — tap “Install
+  anyway” — and that the installer comes only from the
+  official read-mei.vercel.app site, is properly signed,
+  updates connect only to the official site, and it does not
+  collect personal data. The PWA install guide does not
+  repeat it.
+- Shell and content unified at v2.5.0; apk-version
+  latestShell/latestWeb 2.5.0; assets `?v=2.5.0`, SW cache
+  `readmei-v2.5.0`.
+
+---
+
 ## v2.4.0（2026-12-23）
 
 **繁體中文**
