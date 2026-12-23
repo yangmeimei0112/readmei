@@ -9,6 +9,60 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.3.2（2026-12-23）
+
+**繁體中文**
+
+- APK App 內更新（殼 v2.2.6）：殼更新通知點「下載更新」改為
+  App 內下載＋進度對話框，完成自動跳系統安裝畫面確認一次，
+  不用去下載資料夾點檔案；含安裝未知來源權限引導（回 App
+  自動接續）、下載失敗重試、檔名帶版號 readmei-v<版號>.apk。
+  舊殼無橋接時 fallback 外部下載連結。
+- 資產 `?v=2.3.2`，SW 快取 `readmei-v2.3.2`。
+
+**English**
+
+- In-app APK updates (shell v2.2.6): tapping Download Update in
+  the shell-update notice now downloads inside the app with a
+  progress dialog and opens the system install screen
+  automatically when done — confirm once, no need to open the
+  file from the downloads folder. Includes unknown-sources
+  permission guidance (resumes automatically on return),
+  download retry, and versioned file names
+  (readmei-v<version>.apk). Older shells without the bridge
+  fall back to the external download link.
+- Assets `?v=2.3.2`, SW cache `readmei-v2.3.2`.
+
+---
+
+## v2.3.1（2026-12-23）
+
+**繁體中文**
+
+- 設定備份密碼改為兩步驟：輸入時不倒數，兩次一致按下「確認」
+  後才開始 10 分鐘倒數完成設定，逾時自動取消、同步碼備份
+  不受影響；密碼欄位新增眼睛按鈕查看／隱藏輸入內容。
+- 設定頁「顯示同步碼」改為從下方彈出視窗查看並複製，可下滑
+  關閉，不再直接露在設定列上。
+- 設定頁「開啟雲端備份」與「還原雲端備份」改為同一行並排、等寬。
+- 資產 `?v=2.3.1`，SW 快取 `readmei-v2.3.1`。
+
+**English**
+
+- Setting a backup password is now two steps: no countdown while
+  typing; the 10-minute countdown to finish setup starts only
+  after both entries match and you tap Confirm. Timing out
+  cancels setup and leaves sync-code backup unaffected. Password
+  fields gain an eye button to show/hide what you typed.
+- Show Sync Code in Settings now opens a bottom sheet to view
+  and copy the code (swipe down to close) instead of revealing
+  it inline in the settings row.
+- Turn On Cloud Backup and Restore Cloud Backup in Settings
+  are now side by side on one row, equal width.
+- Assets `?v=2.3.1`, SW cache `readmei-v2.3.1`.
+
+---
+
 ## v2.3.0（2026-12-23）
 
 **繁體中文**
