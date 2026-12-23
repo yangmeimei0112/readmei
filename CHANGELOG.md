@@ -9,6 +9,65 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.4.0（2026-12-23）
+
+**繁體中文**
+
+- Android 桌面小工具六款：2x2 進度環、4x2 目前書 +1（重新設計，
+  已放置自動變新設計）、4x1 考試倒數、4x2 番茄鐘（暫停／繼續、
+  每分鐘更新）、4x2 本週閱讀、4x4 今日總覽；每款 previewLayout＋
+  previewImage 預覽、淺深色，點按開對應分頁／書本。資料橋接一包
+  共用（目前書、三本書、考試、本週頁數、今日統計、番茄鐘狀態）。
+- 載入畫面 Logo 動畫（進度環畫出、書頁打開、名稱浮現）取代轉圈，
+  參考宣傳影片結尾以 SVG/CSS 重繪；靜態介紹 visually-hidden 與
+  JSON-LD 保留。
+- 設定新增暫時「測試載入動畫」（TEMP，之後移除）：全螢幕播放載入
+  Logo 動畫，播完或點按關閉。
+- 殼與內容同版號 v2.4.0（versionCode 20400），APK
+  readmei-v2.4.0.apk；apk-version latestShell/latestWeb 2.4.0。
+
+**English**
+
+- Six Android home-screen widgets: 2x2 progress ring, 4x2 current
+  book +1 (redesigned; placed widgets update in place), 4x1 exam
+  countdown, 4x2 pomodoro (pause/resume, per-minute updates), 4x2
+  weekly reading, 4x4 today overview; each with previewLayout +
+  previewImage previews, light/dark, tap-through to the matching
+  tab/book. One shared bridge payload (current book, top books,
+  exam, weekly pages, today stats, pomodoro state).
+- Loading logo animation (ring draws, book opens, name fades in)
+  replaces the spinner, redrawn in SVG/CSS after the promo video
+  ending; visually-hidden intro and JSON-LD kept.
+- Shell and content unified at v2.4.0 (versionCode 20400), APK
+  readmei-v2.4.0.apk; apk-version latestShell/latestWeb 2.4.0.
+
+---
+
+## v2.3.4（2026-12-23）
+
+**繁體中文**
+
+- 載入畫面只顯示轉圈＋「載入中」：index.html 靜態介紹
+  （H1／功能條列／連結）改 visually-hidden（1px＋clip，
+  不用 display:none），使用者看不到、搜尋引擎仍讀得到；
+  JSON-LD 保留，介紹仍在 `.boot` 內供看門狗剝除。
+- 資產 `?v=2.3.4`，SW 快取 `readmei-v2.3.4`；
+  apk-version latestWebVersion 2.3.4、latestShellVersion 維持
+  2.3.2（殼未變更，不誤叫下載 APK）。
+
+**English**
+
+- Loading screen shows only the spinner and “Loading…”:
+  the static intro in index.html (H1, feature list, links)
+  is now visually hidden (1px + clip, not display:none) —
+  invisible to users, still readable by search engines;
+  JSON-LD kept, intro stays inside `.boot` for the watchdog.
+- Assets `?v=2.3.4`, SW cache `readmei-v2.3.4`;
+  apk-version latestWebVersion 2.3.4, latestShellVersion stays
+  2.3.2 (shell unchanged, no needless APK download prompt).
+
+---
+
 ## v2.3.3（2026-12-23）
 
 **繁體中文**
