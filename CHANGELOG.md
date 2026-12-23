@@ -9,6 +9,54 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.7.1（2026-12-23）
+
+**繁體中文**
+
+- 通知欄通知圖片改為讀咩 Logo：通知大圖（large icon）顯示
+  完整彩色 Logo（藍綠漸層進度環＋攤開的書，取 App 圖示
+  ic_launcher），狀態列／標題旁小圖示改為同款 Logo 剪影
+  （進度環弧線＋書，白色向量、系統自動上色），通知強調色
+  改品牌藍 #257BFC。Logo 載入失敗不擋通知。
+- 載入動畫不卡：播放期間凍結底下液體圖塊重繪（揭露後
+  恢復流動）、設定頁預覽字體改進入後空閒時載入（選定
+  字體仍動畫期間預載）、圖示低優先非同步解碼、動畫圖層
+  獨立合成（translateZ／contain／will-change）、index
+  boot／app 腳本改 defer 先播動畫再解析。動畫外觀、播完
+  一輪、預載優先規則不變。Logo 下方新增 App 名字
+  「讀咩 ReadMei」淡入上浮動畫（opacity／transform，
+  0.95s 起 0.65s 定位，靜態 boot／閘門／測試按鈕一致，
+  減少動態效果直接顯示）。
+- 內容與 APK 殼同升 v2.7.1；apk-version latestWeb／
+  latestShell 皆 2.7.1；資產 `?v=2.7.1`、SW 快取
+  `readmei-v2.7.1`。
+
+**English**
+
+- Notification image is now the ReadMei logo: the large icon
+  shows the full-color logo (blue-to-green progress ring with
+  an open book, from the app icon ic_launcher), and the small
+  status-bar/title icon is the same logo as a silhouette (ring
+  arc and book, white vector tinted by the system), with the
+  notification accent color set to brand blue #257BFC. A logo
+  load failure never blocks the notification.
+- Smoother loading animation: liquid tiles freeze repainting
+  underneath while it plays (flow resumes after reveal),
+  Settings preview fonts load in idle time after entry (the
+  selected font still preloads during the animation), icons
+  decode async at low priority, the animation gets its own
+  composited layer, and index boot/app scripts are deferred
+  so the animation starts before parsing. Look, full-round
+  playback, and preload-first rules are unchanged. The app
+  name “讀咩 ReadMei” now fades and rises in below the logo
+  (opacity/transform, 0.95s start, 0.65s settle; static boot,
+  gate, and test button match; reduced motion shows it).
+- Content and APK shell both move to v2.7.1; apk-version
+  latestWeb / latestShell are both 2.7.1; assets `?v=2.7.1`,
+  SW cache `readmei-v2.7.1`.
+
+---
+
 ## v2.7.0（2026-12-23）
 
 **繁體中文**
