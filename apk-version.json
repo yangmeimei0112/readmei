@@ -1,7 +1,7 @@
 {
   "downloadUrl": "https://read-mei.vercel.app/download/readmei.apk",
   "latestShellVersion": "2.6.0",
-  "latestWebVersion": "2.6.2",
+  "latestWebVersion": "2.6.6",
   "releaseNotes": "新增 App 內更新：有新版時在 App 內下載並顯示進度，下載完成自動跳出安裝畫面，按一次確認就更新完成，不用再去下載資料夾找檔案（第一次需要允許讀咩安裝應用程式，畫面會引導你開啟）"
 }
 
