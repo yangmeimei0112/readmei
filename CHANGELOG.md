@@ -9,6 +9,52 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.6.2（2026-12-23）
+
+**繁體中文**
+
+- NFC 移轉接收等待畫面新增感應動畫圖示，與傳送端一致：
+  兩支手機背對背靠近、中央波紋擴散，並顯示
+  「正在感應另一支手機…」；掃描 QR code 時改顯示相機畫面，
+  深淺色跟隨外觀，開啟減少動態效果時維持靜止示意。
+- 修正單本書版面跳動：讀到單元最後一頁時單元區塊不再
+  縮成一行，下一單元以相同版面（標籤／標題／進度條／
+  統計）呈現，進度環與文字位置維持原樣。
+- 修正書架分頁瀏覽換頁時下方導覽列文字消失一下再回來：
+  換頁書列重掛滑入＋液體封面重繪壓在毛玻璃導覽列下方，
+  WebView 合成丟掉小字圖層；導覽列改獨立合成層、標籤改
+  實體元素、換頁動畫層 will-change 隔離，外觀不變。
+- 內容版 v2.6.2；APK 殼維持 v2.6.0（殼未變更，不誤叫
+  下載），apk-version latestWeb 2.6.2／latestShell 2.6.0；
+  資產 `?v=2.6.2`、SW 快取 `readmei-v2.6.2`。
+
+**English**
+
+- The NFC Transfer receive-waiting screen now shows the same
+  sensing animation as the sending side: two phones coming
+  together back to back with ripples spreading from the
+  centre, plus a “Sensing the other phone…” status. Scanning
+  a QR code shows the camera view instead; it follows
+  light/dark appearance and stays still with Reduce Motion.
+- Fixed the book page layout jumping on a unit's last page:
+  the unit block no longer collapses to one line; the next
+  unit uses the same layout (label/title/progress/stats), so
+  the ring and text stay in place.
+- Fixed bottom navigation labels briefly disappearing when
+  changing pages in bookshelf paged view: the remounted,
+  sliding book list plus repainting liquid covers forced the
+  frosted nav bar's backdrop blur to recompute every frame and
+  the WebView compositor dropped the small-text layer. The nav
+  bar now has its own compositor layer, labels are real
+  elements, and the page-change animation layer is isolated
+  with will-change; appearance unchanged.
+- Content v2.6.2; APK shell stays v2.6.0 (unchanged, so no
+  needless download prompt), apk-version latestWeb 2.6.2 /
+  latestShell 2.6.0; assets `?v=2.6.2`, SW cache
+  `readmei-v2.6.2`.
+
+---
+
 ## v2.6.1（2026-12-23）
 
 **繁體中文**
