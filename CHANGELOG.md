@@ -9,6 +9,55 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.8.0（2026-12-24）
+
+**繁體中文**
+
+- 書架分頁跟手指滑動（拖曳位移、速度／距離吸附、吸附中可反抓、
+  邊界橡皮筋、相鄰頁預載不整組重掛）；導覽列保留透明毛玻璃，
+  換頁期間凍結模糊取樣減負、文字獨立層。實機翻頁字消失待
+  Galaxy A25 連翻實測，不宣稱已根治。
+- 記錄進度小視窗左滑關閉並滑出單元清單（輸入框／按鈕起點
+  不觸發、下滑關閉不變）。
+- AirDrop 分享備份（設定資料區，只在 iPhone 顯示，iPad／
+  Android／電腦／APK／唯讀訪客不顯示）：系統分享面板傳送
+  同匯出格式 JSON，成功更新上次備份時間、取消不算、不支援
+  退回下載；隱私政策六語言補說明。
+- 黃色淺色修正：大面積明亮黃 #ffc400＋近黑字、小字加深琥珀；
+  紫色移除換石墨灰，舊值 purple 自動遷移 graphite（設定、
+  匯入備份皆然，書色獨立色票不動）。
+- 內容版 v2.8.0、APK 殼維持 2.7.1 不重打包；apk-version
+  latestWeb 2.8.0／latestShell 2.7.1；資產 `?v=2.8.0`、
+  SW 快取 `readmei-v2.8.0`。
+
+**English**
+
+- Bookshelf paging follows the finger (drag offset, distance/
+  velocity snap, re-grab mid-snap, rubber-band edges, adjacent
+  pages preloaded instead of remounting); the navigation bar
+  keeps its transparent frosted glass with blur sampling frozen
+  during paging and labels on their own layer. Label flicker on
+  device still needs a Galaxy A25 repeated-paging test; not
+  claimed fixed.
+- Swipe left in the record-progress sheet to close it and slide
+  out the unit list (no trigger from inputs/buttons; swipe-down
+  to close unchanged).
+- AirDrop backup sharing (Settings → Data, shown only on
+  iPhone; hidden on iPad/Android/desktop/APK/read-only):
+  system share sheet sends the same JSON as export, success
+  updates the last-backup time, cancel doesn't count, fallback
+  downloads the file; privacy policy updated in six languages.
+- Light-mode yellow fixed: bright yellow #ffc400 with near-black
+  text for large fills, deeper amber for small text; purple
+  removed for graphite, legacy `purple` auto-migrates to
+  `graphite` (settings and imported backups; book colors are a
+  separate palette, untouched).
+- Content v2.8.0, APK shell stays 2.7.1 (no repack);
+  apk-version latestWeb 2.8.0 / latestShell 2.7.1; assets
+  `?v=2.8.0`, SW cache `readmei-v2.8.0`.
+
+---
+
 ## v2.7.1（2026-12-23）
 
 **繁體中文**
