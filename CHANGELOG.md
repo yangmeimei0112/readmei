@@ -9,6 +9,47 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.9.0（2026-12-24）
+
+**繁體中文**
+
+- 開發者測試第一期：連點版本號 7 次、自訂密碼解鎖（PBKDF2
+  加鹽雜湊只存本機、session 解鎖、輸錯 5 次冷卻 1 分鐘），
+  裝置預覽切換（iPhone／iPad／Android／APK／電腦／PWA），
+  頂部提示條一鍵回真實裝置；假裝 APK 時原生功能顯示預覽
+  說明不假裝成功。
+- 修正記錄進度小視窗左滑開單元清單：全視窗（含遮罩、按鈕、
+  輸入框）可起手，斜滑不被下滑關閉搶走，點按不受影響。
+- 番茄鐘通知欄常駐通知（Android APK）：倒數中顯示階段與
+  剩餘時間（Chronometer），可暫停／繼續／跳過／重置，點開
+  專注頁；預設跟隨番茄鐘結束提醒，設定可單獨開關；背景
+  操作樂觀生效＋待套用佇列。
+- 內容與 APK 殼同版 v2.9.0（versionCode 20900）；apk-version
+  latestWeb 2.9.0／latestShell 2.9.0；資產 `?v=2.9.0`、SW 快取
+  `readmei-v2.9.0`。
+
+**English**
+
+- Developer test phase 1: tap the version number 7 times and
+  unlock with a self-set password (salted PBKDF2 hash stored
+  locally only, session unlock, 1-minute cooldown after 5 wrong
+  tries); device preview switching (iPhone / iPad / Android /
+  APK / computer / PWA) with a top banner to return to the real
+  device; native features under a pretend APK show a preview
+  notice instead of faking success.
+- Fixed swipe-left on the record-progress sheet to open the unit
+  list: swipes may start anywhere (backdrop, buttons, input),
+  diagonal swipes are not stolen by swipe-down to close, and
+  plain taps are unaffected.
+- Ongoing Pomodoro notification (Android APK): shows phase and
+  remaining time (Chronometer) while counting down, with pause /
+  resume / skip / reset actions and tap-to-open Focus; follows
+  the Pomodoro-end reminder by default, separately toggleable;
+  background actions apply optimistically with a pending queue.
+- Content and APK shell both v2.9.0 (versionCode 20900);
+  apk-version latestWeb 2.9.0 / latestShell 2.9.0; assets
+  `?v=2.9.0`, SW cache `readmei-v2.9.0`.
+
 ## v2.8.1（2026-12-24）
 
 **繁體中文**
