@@ -9,6 +9,45 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.6.7（2026-12-23）
+
+**繁體中文**
+
+- 修正書架分頁模式（三本一列）點第 1／2 頁換頁時，下方
+  導覽列文字消失一下再回來（v2.6.2 獨立合成層未根治，
+  使用者實測仍發生）：根因是導覽列 backdrop blur 每幀
+  依下方換頁動畫＋液體 canvas 重算，Android WebView 合成
+  丟掉小字圖層。保留原本透明毛玻璃（半透明 --ios-bar＋
+  blur 16px，捲動內容照樣透出模糊），改把毛玻璃拆到
+  ::before 獨立背景層、圖示文字放 .md-nav-inner 上層
+  合成層固定，blur 重算不再牽動文字；換頁 320ms 期間
+  暫停液體重繪（新封面首幀照畫）減輕合成負擔，動畫結束
+  自動恢復流動。外觀與換頁動畫不變。
+- 內容版 v2.6.7；APK 殼維持 v2.6.0，apk-version
+  latestWeb 2.6.7／latestShell 2.6.0；資產 `?v=2.6.7`、
+  SW 快取 `readmei-v2.6.7`。
+
+**English**
+
+- Fixed tab bar labels briefly disappearing when switching
+  pages in bookshelf paged mode (three per page, page 1/2;
+  the v2.6.2 isolated-layer fix did not fully cure it on
+  device): the tab bar's backdrop blur recomposited every
+  frame over the page-change animation and liquid canvases,
+  and Android WebView dropped the small-text layer. The
+  original translucent frosted glass stays; the frosted
+  background moves to a separate ::before layer and the
+  icons/labels sit fixed on their own layer above it, so
+  blur recompositing no longer touches the text. Liquid
+  repainting also pauses for 320ms during the page change
+  (new covers still paint their first frame) and resumes
+  flowing right after. Look and animation unchanged.
+- Content v2.6.7; APK shell stays v2.6.0, apk-version
+  latestWeb 2.6.7 / latestShell 2.6.0; assets `?v=2.6.7`,
+  SW cache `readmei-v2.6.7`.
+
+---
+
 ## v2.6.6（2026-12-23）
 
 **繁體中文**

@@ -17,13 +17,13 @@
  * （icon-192.png、icon-512.png、icon-maskable-512.png、
  * apple-touch-icon.png）；缺檔時逐項容錯，不會讓安裝整體失敗。
  */
-const CACHE = "readmei-v2.6.6";
+const CACHE = "readmei-v2.6.7";
 const SHELL = [
   "./",
   "./index.html",
-  "assets/app.js?v=2.6.6",
-  "assets/app.css?v=2.6.6",
-  "assets/boot.js?v=2.6.6",
+  "assets/app.js?v=2.6.7",
+  "assets/app.css?v=2.6.7",
+  "assets/boot.js?v=2.6.7",
   "./manifest-light.webmanifest",
   "./manifest-dark.webmanifest",
   "./apk-version.json",
