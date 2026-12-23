@@ -104,8 +104,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="讀咩" />
     <title>讀咩 ReadMei（網頁版）</title>
-    <link rel="preload" as="script" href="assets/app.js?v=2.6.2" />
-    <link rel="stylesheet" href="assets/app.css?v=2.6.2" />
+    <link rel="preload" as="script" href="assets/app.js?v=2.6.6" />
+    <link rel="stylesheet" href="assets/app.css?v=2.6.6" />
     <style>
       /* 載入畫面（App 啟動前）：與 App 同色票，避免白閃 */
       body { margin: 0; background: #f2f2f7; }
@@ -118,48 +118,44 @@
         color: rgb(60 60 67 / 0.75); font-size: 15px;
       }
       @media (prefers-color-scheme: dark) { .boot { color: rgb(235 235 245 / 0.6); } }
-      /* 載入 Logo 動畫（v2.4.0，參考宣傳影片結尾重繪）：進度環畫出、
-         書頁打開、名稱浮現，取代轉圈。純 CSS/SVG，不貼圖。 */
-      .boot-logo { width: 120px; height: 120px; }
-      .boot-logo .ring-track { stroke: rgb(10 157 108 / 0.15); }
+      /* 載入 Logo 動畫（v2.6.4，模擬 v5 使用者通過）：照原影片逐幀
+         量測重繪——藍→青綠漸層單環由頂端順時針畫出、書由書脊
+         展開、文字線逐條由內往外延展。不要背景（淺藍底／大圓／
+         卡片／陰影全無）、無名稱／標語／載入文字，只留 Logo 置中
+         在 App 純色底。座標以原影片量測值等比縮放（viewBox 360，
+         環外徑 179／內徑 145、書寬 263、描邊約 14）。純 CSS/SVG。 */
+      .boot-logo { width: min(200px, 56vw); height: auto; }
+      .boot-logo .ring-track { stroke: #d8e8f7; }
       .boot-logo .ring {
-        stroke: #0a9d6c; stroke-linecap: round;
-        stroke-dasharray: 302; stroke-dashoffset: 302;
-        transform: rotate(-90deg); transform-origin: 60px 60px;
-        animation: boot-ring-draw 1.1s cubic-bezier(.4,0,.2,1) forwards;
+        stroke-linecap: round;
+        stroke-dasharray: 758 1018; stroke-dashoffset: 758;
+        transform: rotate(-80deg); transform-origin: 180px 180px;
+        animation: boot-ring-draw 1.5s cubic-bezier(.16,.84,.3,1) forwards;
       }
-      .boot-logo .ring-blue {
-        stroke: #0a84ff; stroke-linecap: round;
-        stroke-dasharray: 302; stroke-dashoffset: 302;
-        transform: rotate(120deg); transform-origin: 60px 60px;
-        animation: boot-ring-draw2 1.1s cubic-bezier(.4,0,.2,1) .15s forwards;
+      @keyframes boot-ring-draw { to { stroke-dashoffset: 0; } }
+      .boot-logo .book {
+        transform-origin: 180px 180px;
+        animation: boot-book-open 1.4s cubic-bezier(.16,.84,.3,1) forwards;
       }
-      @keyframes boot-ring-draw { to { stroke-dashoffset: 90; } }
-      @keyframes boot-ring-draw2 { to { stroke-dashoffset: 230; } }
-      .boot-logo .page-l, .boot-logo .page-r {
-        fill: #fff; stroke: #1c4e80; stroke-width: 2.5; stroke-linejoin: round;
-        transform-origin: 60px 60px; opacity: 0;
+      @keyframes boot-book-open {
+        from { transform: scaleX(.148); } to { transform: scaleX(1); }
       }
-      @media (prefers-color-scheme: dark) { .boot-logo .page-l, .boot-logo .page-r { fill: #1c1c1e; stroke: #7ab8ff; } }
-      .boot-logo .page-l { animation: boot-page-l .7s cubic-bezier(.4,0,.2,1) .45s forwards; }
-      .boot-logo .page-r { animation: boot-page-r .7s cubic-bezier(.4,0,.2,1) .45s forwards; }
-      @keyframes boot-page-l { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
-      @keyframes boot-page-r { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
-      .boot-logo .lines { stroke: rgb(60 60 67 / 0.45); stroke-width: 2; stroke-linecap: round; opacity: 0; animation: boot-fade .5s ease .95s forwards; }
-      @media (prefers-color-scheme: dark) { .boot-logo .lines { stroke: rgb(235 235 245 / 0.45); } }
-      .boot-name {
-        margin: 0; font-size: 26px; font-weight: 700; letter-spacing: .02em;
-        color: #1c1c1e; opacity: 0; transform: translateY(8px);
-        animation: boot-name-in .6s cubic-bezier(.4,0,.2,1) .85s forwards;
+      .boot-logo .book-outer { fill: #134b8c; }
+      .boot-logo .book-inner { fill: #fff; }
+      .boot-logo .spine { stroke: #b8d0ee; stroke-width: 3; stroke-linecap: round; }
+      .boot-logo .tline {
+        fill: none; stroke: #b8d0ee; stroke-width: 8; stroke-linecap: round;
+        stroke-dasharray: 80; stroke-dashoffset: 80;
       }
-      @media (prefers-color-scheme: dark) { .boot-name { color: #fff; } }
-      @keyframes boot-name-in { to { opacity: 1; transform: translateY(0); } }
-      @keyframes boot-fade { to { opacity: 1; } }
+      .boot-logo .tline-1 { animation: boot-tline .92s cubic-bezier(.16,.84,.3,1) .6s forwards; }
+      .boot-logo .tline-2 { animation: boot-tline .63s cubic-bezier(.16,.84,.3,1) .88s forwards; }
+      .boot-logo .tline-3 { animation: boot-tline .63s cubic-bezier(.16,.84,.3,1) 1.11s forwards; }
+      @keyframes boot-tline { to { stroke-dashoffset: 0; } }
       @media (prefers-reduced-motion: reduce) {
-        .boot-logo .ring, .boot-logo .ring-blue, .boot-logo .page-l,
-        .boot-logo .page-r, .boot-logo .lines, .boot-name { animation: none; opacity: 1; transform: none; }
-        .boot-logo .ring { stroke-dashoffset: 90; }
-        .boot-logo .ring-blue { stroke-dashoffset: 230; }
+        .boot-logo .ring, .boot-logo .book, .boot-logo .tline { animation: none; }
+        .boot-logo .ring { stroke-dashoffset: 0; }
+        .boot-logo .book { transform: none; }
+        .boot-logo .tline { stroke-dashoffset: 0; }
       }
       /* 靜態介紹（v2.3.4 起視覺隱藏）：H1／介紹／連結保留在 HTML
          供不執行 JavaScript 的爬蟲讀取，但使用者畫面只看到 Logo 動畫＋
@@ -176,17 +172,28 @@
   </head>
   <body>
     <div data-app-root="">
-      <div class="boot" role="status">
-        <svg class="boot-logo" viewBox="0 0 120 120" aria-hidden="true">
-          <circle class="ring-track" cx="60" cy="60" r="48" fill="none" stroke-width="7"/>
-          <circle class="ring" cx="60" cy="60" r="48" fill="none" stroke-width="7"/>
-          <circle class="ring-blue" cx="60" cy="60" r="48" fill="none" stroke-width="7"/>
-          <path class="page-l" d="M60 42 C50 36, 38 35, 30 38 L30 82 C38 79, 50 80, 60 86 Z"/>
-          <path class="page-r" d="M60 42 C70 36, 82 35, 90 38 L90 82 C82 79, 70 80, 60 86 Z"/>
-          <path class="lines" d="M38 50 H52 M38 59 H52 M38 68 H48 M68 50 H82 M68 59 H82 M68 68 H78" fill="none"/>
+      <div class="boot" role="status" aria-label="載入中">
+        <svg class="boot-logo" viewBox="0 0 360 360" aria-hidden="true">
+          <defs>
+            <linearGradient id="boot-ring-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#257bfc"/>
+              <stop offset="1" stop-color="#03af98"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-track" cx="180" cy="180" r="162" fill="none" stroke-width="34"/>
+          <circle class="ring" cx="180" cy="180" r="162" fill="none" stroke="url(#boot-ring-grad)" stroke-width="34"/>
+          <g class="book">
+            <path class="book-outer" d="M48.5 89.5 C90 82 140 88 180 108 C220 88 270 82 311.5 89.5 L311.5 244.5 C270 237 220 245 180 268 C140 245 90 237 48.5 244.5 Z"/>
+            <path class="book-inner" d="M62.5 103.5 C98 97 142 102 180 120 C218 102 262 97 297.5 103.5 L297.5 230.5 C262 224 218 231 180 252 C142 231 98 224 62.5 230.5 Z"/>
+            <path class="spine" d="M180 120 L180 252" fill="none"/>
+          </g>
+          <path class="tline tline-1" d="M157.5 157 Q120 154.5 82.5 157"/>
+          <path class="tline tline-1" d="M202.5 157 Q241 154.5 279.5 157"/>
+          <path class="tline tline-2" d="M157.5 187 Q120 184.5 82.5 187"/>
+          <path class="tline tline-2" d="M202.5 187 Q241 184.5 279.5 187"/>
+          <path class="tline tline-3" d="M147.5 217 Q118 214.5 88.5 217"/>
+          <path class="tline tline-3" d="M212.5 217 Q243 214.5 273.5 217"/>
         </svg>
-        <p class="boot-name">讀咩 ReadMei</p>
-        <p style="margin:0">載入中…</p>
         <section class="boot-intro" aria-hidden="true">
           <h1>讀咩 ReadMei</h1>
           <p>讀咩 ReadMei 是免費的閱讀進度記錄 App，幫你記住每一頁：以書和單元記錄讀到第幾頁，不再忘記讀到哪裡。免註冊、無廣告，紀錄只存在你自己的瀏覽器裡，不上傳。</p>
@@ -207,9 +214,9 @@
         讀咩 ReadMei 需要啟用 JavaScript 才能使用。它是免費的閱讀進度記錄 App：以書和單元記頁數、液體進度圖塊、番茄鐘、考試倒數配速，免註冊，紀錄只存在你的瀏覽器裡。
       </p>
     </noscript>
-    <script src="assets/analytics.js?v=2.6.2"></script>
+    <script src="assets/analytics.js?v=2.6.6"></script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script src="assets/boot.js?v=2.6.2"></script>
-    <script src="assets/app.js?v=2.6.2"></script>
+    <script src="assets/boot.js?v=2.6.6"></script>
+    <script src="assets/app.js?v=2.6.6"></script>
   </body>
 </html>
