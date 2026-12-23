@@ -76,6 +76,29 @@ Catalog of known errors for ReadMei automatic error reporting. Detected errors r
 | #503 | 小工具資料橋接解析失敗（JSON） | Widget bridge data parse failed |
 | #504 | 小工具 +1 寫入失敗 | Widget +1 write failed |
 
+## 6xx NFC 移轉 6xx NFC transfer
+
+| 錯誤碼 Code | 繁體中文 | English |
+|---|---|---|
+| #601 | NFC 未開啟 | NFC is turned off |
+| #602 | 裝置不支援 NFC 移轉 | Device does not support NFC transfer |
+| #603 | 藍牙未開啟 | Bluetooth is turned off |
+| #604 | NFC／附近裝置權限被拒絕 | NFC / nearby-devices permission denied |
+| #605 | NFC 配對逾時 | NFC pairing timed out |
+| #606 | NFC 傳輸中斷 | NFC transfer interrupted |
+| #607 | 對方版本太舊（不支援 NFC 移轉） | Peer version too old (no NFC transfer) |
+| #608 | NFC 資料解密失敗 | NFC data decryption failed |
+
+## 7xx 本機通知 7xx Local notifications
+
+| 錯誤碼 Code | 繁體中文 | English |
+|---|---|---|
+| #701 | 通知權限被拒絕（使用者選擇，不自動回報） | Notification permission denied (user choice, not auto-reported) |
+| #702 | 通知排程失敗（自動回報） | Notification scheduling failed (auto-reported) |
+| #703 | 通知頻道建立失敗（自動回報） | Notification channel creation failed (auto-reported) |
+| #704 | 開機重排通知失敗（自動回報） | Boot rescheduling of notifications failed (auto-reported) |
+| #705 | 番茄鐘常駐通知失敗（自動回報） | Pomodoro ongoing notification failed (auto-reported) |
+
 ## 999 其他／未知 999 Other / unknown
 
 | 錯誤碼 Code | 繁體中文 | English |
