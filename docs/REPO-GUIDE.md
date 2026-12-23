@@ -23,8 +23,13 @@ APK 更新流程與版本統一原則，方便之後整理與查詢資料。
 | `manifest.webmanifest` | 舊連結相容（淺色內容） |
 | `apk-version.json` | APK 殼最新版號 `latestShellVersion`＋下載連結 |
 | `download/readmei.apk` | 正式簽名 APK 檔，供使用者下載更新 |
-| `vercel.json` | 安全標頭（CSP 等）、快取與 content-type 規則 |
+| `vercel.json` | 安全標頭（CSP 等）、快取、content-type、額度檢查 Cron |
 | `api/feedback.js` | 網頁版回饋 API 入口（Vercel Function） |
+| `api/backup.js` | 雲端備份 API 入口（v2.3.0，Vercel Function） |
+| `lib/backup-core.js` | 雲端備份核心（密文儲存、限流、額度提醒） |
+| `docs/CLOUD-BACKUP.md` | 雲端備份說明、加密方式與環境變數 |
+| `docs/CODE-MAP.md` | 程式檔分類索引：改哪個功能去哪找 |
+| `docs/ERROR-CODES.md` | 錯誤碼對照表 |
 | `lib/feedback-core.js` | 回饋 API 核心邏輯（限流、驗簽、Neon 查詢） |
 | `docs/web-feedback-schema.sql` | 回饋資料表建表 SQL |
 | `docs/REPO-GUIDE.md` | 本文件 |
