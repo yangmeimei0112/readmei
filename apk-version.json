@@ -1,5 +1,6 @@
 {
   "downloadUrl": "https://read-mei.vercel.app/download/readmei.apk",
-  "latestShellVersion": "2.2.5",
-  "releaseNotes": "修復部分手機開啟閃退，修復系統深色模式下 App 仍顯示淺色（現在會跟隨系統深淺），新增錯誤自動回報（閃退或載入問題會自動通知開發者，不含個人資料）"
+  "latestShellVersion": "2.3.2",
+  "latestWebVersion": "2.3.2",
+  "releaseNotes": "新增 App 內更新：有新版時在 App 內下載並顯示進度，下載完成自動跳出安裝畫面，按一次確認就更新完成，不用再去下載資料夾找檔案（第一次需要允許讀咩安裝應用程式，畫面會引導設定）"
 }
