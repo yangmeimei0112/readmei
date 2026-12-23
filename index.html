@@ -104,15 +104,15 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="讀咩" />
     <title>讀咩 ReadMei（網頁版）</title>
-    <link rel="preload" as="script" href="assets/app.js?v=2.7.0" />
-    <link rel="stylesheet" href="assets/app.css?v=2.7.0" />
+    <link rel="preload" as="script" href="assets/app.js?v=2.7.1" />
+    <link rel="stylesheet" href="assets/app.css?v=2.7.1" />
     <style>
       /* 載入畫面（App 啟動前）：與 App 同色票，避免白閃 */
       body { margin: 0; background: #f2f2f7; }
       @media (prefers-color-scheme: dark) { body { background: #000; } }
       .boot {
         min-height: 100dvh; display: flex; flex-direction: column;
-        align-items: center; justify-content: center; gap: 14px;
+        align-items: center; justify-content: center; gap: 18px;
         font-family: -apple-system, BlinkMacSystemFont, "PingFang TC",
           "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
         color: rgb(60 60 67 / 0.75); font-size: 15px;
@@ -124,17 +124,19 @@
          卡片／陰影全無）、無名稱／標語／載入文字，只留 Logo 置中
          在 App 純色底。座標以原影片量測值等比縮放（viewBox 360，
          環外徑 179／內徑 145、書寬 263、描邊約 14）。純 CSS/SVG。 */
-      .boot-logo { width: min(200px, 56vw); height: auto; }
+      .boot-logo { width: min(200px, 56vw); height: auto; transform: translateZ(0); contain: paint; }
       .boot-logo .ring-track { stroke: #d8e8f7; }
       .boot-logo .ring {
         stroke-linecap: round;
         stroke-dasharray: 758 1018; stroke-dashoffset: 758;
         transform: rotate(-80deg); transform-origin: 180px 180px;
+        will-change: stroke-dashoffset;
         animation: boot-ring-draw 1.5s cubic-bezier(.16,.84,.3,1) forwards;
       }
       @keyframes boot-ring-draw { to { stroke-dashoffset: 0; } }
       .boot-logo .book {
         transform-origin: 180px 180px;
+        will-change: transform;
         animation: boot-book-open 1.4s cubic-bezier(.16,.84,.3,1) forwards;
       }
       @keyframes boot-book-open {
@@ -151,7 +153,19 @@
       .boot-logo .tline-2 { animation: boot-tline .63s cubic-bezier(.16,.84,.3,1) .88s forwards; }
       .boot-logo .tline-3 { animation: boot-tline .63s cubic-bezier(.16,.84,.3,1) 1.11s forwards; }
       @keyframes boot-tline { to { stroke-dashoffset: 0; } }
+      /* App 名字動畫（v2.7.1）：Logo 下方淡入上浮，只用
+         opacity／transform 合成器動畫，0.95s 起 0.65s 定位 */
+      .boot-name {
+        font-size: 26px; font-weight: 700; letter-spacing: .02em;
+        color: #1c1c1e; opacity: 0;
+        transform: translateY(10px) scale(.96);
+        will-change: opacity, transform;
+        animation: boot-name-in .65s cubic-bezier(.16,.84,.3,1) .95s forwards;
+      }
+      @media (prefers-color-scheme: dark) { .boot-name { color: #fff; } }
+      @keyframes boot-name-in { to { opacity: 1; transform: translateY(0) scale(1); } }
       @media (prefers-reduced-motion: reduce) {
+        .boot-name { animation: none; opacity: 1; transform: none; }
         .boot-logo .ring, .boot-logo .book, .boot-logo .tline { animation: none; }
         .boot-logo .ring { stroke-dashoffset: 0; }
         .boot-logo .book { transform: none; }
@@ -194,6 +208,7 @@
           <path class="tline tline-3" d="M147.5 217 Q118 214.5 88.5 217"/>
           <path class="tline tline-3" d="M212.5 217 Q243 214.5 273.5 217"/>
         </svg>
+        <div class="boot-name" aria-hidden="true">讀咩 ReadMei</div>
         <section class="boot-intro" aria-hidden="true">
           <h1>讀咩 ReadMei</h1>
           <p>讀咩 ReadMei 是免費的閱讀進度記錄 App，幫你記住每一頁：以書和單元記錄讀到第幾頁，不再忘記讀到哪裡。免註冊、無廣告，紀錄只存在你自己的瀏覽器裡，不上傳。</p>
@@ -214,9 +229,12 @@
         讀咩 ReadMei 需要啟用 JavaScript 才能使用。它是免費的閱讀進度記錄 App：以書和單元記頁數、液體進度圖塊、番茄鐘、考試倒數配速，免註冊，紀錄只存在你的瀏覽器裡。
       </p>
     </noscript>
-    <script src="assets/analytics.js?v=2.7.0"></script>
+    <script src="assets/analytics.js?v=2.7.1"></script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script src="assets/boot.js?v=2.7.0"></script>
-    <script src="assets/app.js?v=2.7.0"></script>
+    <!-- defer：先讓載入動畫畫出首幀並開始播，程式解析不擋在
+         動畫前面凍住它（v2.7.1）；defer 依文件順序執行，
+         boot 看門狗仍先於 app.js 掛好錯誤偵測。 -->
+    <script defer src="assets/boot.js?v=2.7.1"></script>
+    <script defer src="assets/app.js?v=2.7.1"></script>
   </body>
 </html>
