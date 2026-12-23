@@ -9,6 +9,32 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.8.1（2026-12-24）
+
+**繁體中文**
+
+- 修正書架分頁滑動重疊破圖（使用者影片回報）：頁間加 16px
+  間距，滑動中兩頁卡片不再貼死；拖曳／吸附期間視窗高度撐到
+  相鄰頁最高者，2 本頁滑到 3 本頁時第 3 本不被裁掉、停穩
+  高度平順收回；頁碼改停穩才更新，吸附中途反抓不再出現
+  頁碼與內容不一致。
+- 內容版 v2.8.1、APK 殼維持 2.7.1；apk-version latestWeb
+  2.8.1／latestShell 2.7.1；資產 `?v=2.8.1`、SW 快取
+  `readmei-v2.8.1`。
+
+**English**
+
+- Fixed shelf paging overlap while swiping (user video report):
+  16px gap between pages so cards no longer stick together;
+  viewport height expands to the tallest neighboring page during
+  drag/settle so the third book is not clipped when swiping from
+  a 2-book page to a 3-book page, then eases back on settle; the
+  page indicator now updates only on settle, so re-grabbing
+  mid-swipe cannot desync it from the content.
+- Content v2.8.1, APK shell stays 2.7.1; apk-version latestWeb
+  2.8.1 / latestShell 2.7.1; assets `?v=2.8.1`, SW cache
+  `readmei-v2.8.1`.
+
 ## v2.8.0（2026-12-24）
 
 **繁體中文**
