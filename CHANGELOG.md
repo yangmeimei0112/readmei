@@ -9,6 +9,95 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.6.1（2026-12-23）
+
+**繁體中文**
+
+- NFC 移轉傳送等待畫面新增感應動畫示意：兩支手機背對背
+  靠近、中央波紋擴散，並顯示「正在感應另一支手機…」；
+  深淺色跟隨外觀，開啟減少動態效果時維持靜止示意。
+- QR code 配對備援改為延遲顯示：傳送等待 20 秒仍未感應到
+  才自動出現，也可點「改用 QR code 配對」提前顯示；
+  感應成功切換到確認碼畫面時清除計時，不會再跳出 QR。
+- 效能優化：捲動時液體降幀繼續流動（不暫停）、番茄鐘秒數
+  改變才重繪、
+  捲動偵測 rAF 節流，滑動更流暢。
+- 內容版 v2.6.1；APK 殼維持 v2.6.0（殼未變更，不誤叫
+  下載），apk-version latestWeb 2.6.1／latestShell 2.6.0；
+  資產 `?v=2.6.1`、SW 快取 `readmei-v2.6.1`。
+
+**English**
+
+- The NFC Transfer send-waiting screen now shows a sensing
+  animation: two phones coming together back to back with
+  ripples spreading from the centre, plus a “Sensing the
+  other phone…” status. It follows light/dark appearance,
+  and stays still when Reduce Motion is on.
+- The QR code pairing fallback is now delayed: it appears
+  automatically only after 20 seconds without sensing, or
+  sooner via “Use QR Code Pairing Instead”. A successful
+  sense moves to the confirmation code and clears the
+  timer, so no QR code pops up afterwards.
+- Performance: while scrolling, the liquid keeps flowing
+  at a lower frame rate instead of freezing; the pomodoro
+  re-renders only when the seconds change; scroll detection
+  is throttled to once per frame.
+- Content v2.6.1; APK shell stays v2.6.0 (shell unchanged,
+  no needless download prompt). apk-version latestWeb
+  2.6.1 / latestShell 2.6.0; assets `?v=2.6.1`, SW cache
+  `readmei-v2.6.1`.
+
+---
+
+## v2.6.0（2026-12-23）
+
+**繁體中文**
+
+- 傾斜感應重做：改讀 DeviceMotion 真重力向量
+  （accelerationIncludingGravity，低通濾波約 0.08 秒，
+  高頻分量激起波浪），DeviceOrientation 作備援；
+  液面永遠垂直真實重力、角度 1:1，移動加速會被甩。
+- 真水動力學：參數依圖塊尺寸推導（大圖塊慢而沉、
+  小封面快而輕，zeta≈0.55 約 1 秒平穩），水面加
+  輕微彎月面；體積守恆不變。
+- 設定「動態效果」新增即時水平儀（氣泡＋重力箭頭＋
+  左右／前後角度）、「以目前姿勢為水平」校準＋恢復
+  預設、靈敏度三段（柔和／標準／靈敏）；校準與
+  靈敏度存本機，隱私政策感應條目六語言微調。
+- 番茄鐘小工具改 Android Chronometer 倒數元件，
+  每秒跳動不用喚醒 App；暫停停在剩餘秒數。
+- 內容與 APK 殼同版 v2.6.0（versionCode 20600，
+  APK `readmei-v2.6.0.apk`），apk-version
+  latestWeb／latestShell 皆 2.6.0；資產 `?v=2.6.0`、
+  SW 快取 `readmei-v2.6.0`。
+
+**English**
+
+- Tilt sensing rebuilt on the real gravity vector
+  (DeviceMotion accelerationIncludingGravity, ~0.08s
+  low-pass, high-frequency component drives waves),
+  with DeviceOrientation as fallback. The surface stays
+  perpendicular to real gravity at a true 1:1 angle, and
+  movement sloshes the liquid.
+- Real-water dynamics: parameters derive from tile size
+  (big tiles slow and heavy, small covers quick and
+  light, zeta≈0.55 settling in about a second), with a
+  slight meniscus; volume conservation unchanged.
+- Settings → Motion Effects gains a live level (bubble,
+  gravity arrow, roll/pitch), “Use current hold”
+  calibration with reset, and Gentle/Standard/Sensitive
+  sensitivity. Calibration and sensitivity stay on
+  device; privacy sensor wording updated in six languages.
+- Pomodoro widget uses an Android Chronometer countdown,
+  ticking every second without waking the app; paused it
+  holds at the remaining seconds.
+- Content and APK shell both v2.6.0 (versionCode 20600,
+  APK `readmei-v2.6.0.apk`); apk-version latestWeb and
+  latestShell both 2.6.0; assets `?v=2.6.0`, SW cache
+  `readmei-v2.6.0`.
+
+---
+
 ## v2.5.1（2026-12-23）
 
 **繁體中文**
