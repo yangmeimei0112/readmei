@@ -1,5 +1,5 @@
 {
   "downloadUrl": "https://read-mei.vercel.app/download/readmei.apk",
-  "latestShellVersion": "2.2.4",
-  "releaseNotes": "修復部分手機開啟閃退（啟動防呆）"
+  "latestShellVersion": "2.2.5",
+  "releaseNotes": "修復部分手機開啟閃退，修復系統深色模式下 App 仍顯示淺色（現在會跟隨系統深淺），新增錯誤自動回報（閃退或載入問題會自動通知開發者，不含個人資料）"
 }

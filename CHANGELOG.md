@@ -9,6 +9,56 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.3.0（2026-12-23）
+
+**繁體中文**
+
+- 新增雲端備份（選用、預設關閉、免帳號）：開啟自動產生同步碼
+  並立即備份，備份在裝置上以 AES-256-GCM 加密後上傳，伺服器
+  只存密文；可另設備份密碼（10 分鐘內完成設定），同步碼或
+  密碼任一可還原。改動自動上傳（停頓合併、離線待上傳連網
+  補傳、狀態小字），衝突跳提示不自動覆蓋，歷史保留 3 份、
+  1 年未更新自動刪除，每日上傳上限 50 次安全閥，額度達
+  70%／90% 收件匣提醒。隱私權政策六語言兩段式更新。
+- 修復深色模式書本圖塊液體顏色太淡：液體顏色跟隨 App 外觀
+  設定，深色維持飽和深色、文字可讀。
+- 程式檔分類索引 `docs/CODE-MAP.md`。
+- 資產 `?v=2.3.0`，SW 快取 `readmei-v2.3.0`。
+
+**English**
+
+- New optional Cloud Backup (off by default, no account): turning
+  it on generates a sync code and backs up right away. Backups
+  are encrypted on-device with AES-256-GCM; the server stores
+  ciphertext only. An optional backup password (set within
+  10 minutes) works as a second key. Changes upload
+  automatically (debounced, queued offline), conflicts prompt
+  instead of overwriting, 3 history versions are kept, backups
+  idle for 1 year are deleted, daily uploads cap at 50, and
+  quota alerts fire at 70%/90%. Privacy Policy updated in six
+  languages.
+- Fixed washed-out book-tile liquid in dark mode: liquid color
+  now follows the app appearance setting and stays saturated.
+- Code classification index in `docs/CODE-MAP.md`.
+- Assets `?v=2.3.0`, SW cache `readmei-v2.3.0`.
+
+---
+
+## v2.2.4（2026-12-23）
+
+**繁體中文**
+
+- 新增錯誤自動回報（閃退／程式錯誤／載入失敗／API 失敗，附
+  錯誤碼、未知 999），與一般回饋區分；隱私權政策備註六語言。
+
+**English**
+
+- Automatic error reporting (crashes, program errors, load and
+  API failures, with error codes; 999 = unknown), separated from
+  regular feedback; Privacy Policy note in six languages.
+
+---
+
 ## v2.2.3（2026-12-22）
 
 **繁體中文**

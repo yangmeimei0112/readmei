@@ -122,5 +122,11 @@
       ],
       "source": "/download/readmei.apk"
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/backup?action=quota-check",
+      "schedule": "0 3 * * *"
+    }
   ]
 }
