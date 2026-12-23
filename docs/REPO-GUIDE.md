@@ -86,7 +86,19 @@ APK 更新流程與版本統一原則，方便之後整理與查詢資料。
 ### 版本統一原則
 
 - 主版（Muse Space）、網頁版（Muse 分享版）、read-mei 網站、
-  GitHub、APK 殼，**統一同一個版號**（例如全部 v2.2.3）。
+  GitHub、APK 殼，**統一同一個版號**（例如全部 v2.3.2）：
+  內容版與 APK 殼版號對齊，不再分開編號（2026-12-23 使用者核准，
+  殼 v2.2.6 重打包為 v2.3.2 與內容版統一）。
+- APK 檔名帶版號註記：`readmei-v<版號>.apk`（例如
+  `readmei-v2.3.2.apk`），三處一致：`your_files/`、
+  `readmei-apk/download/`、`readmei-github/download/`；
+  網站固定下載路徑 `download/readmei.apk` 內容與版號檔相同。
+- 打包新殼時 versionName、versionCode、UA 標記
+  `ReadMeiAndroid/<版號>`、`apk-version.json` 的
+  `latestShellVersion` 與 `latestWebVersion` 全部用同一版號。
+  只有內容更新、殼未變更時不要升 `latestShellVersion`
+  誤叫使用者下載 APK（見上方 APK 更新流程）；下次打包殼時
+  直接對齊當時內容版號。
 - 先在主版完成並驗證，再同步網頁版與部署檔案，上傳 GitHub 部署
   read-mei，最後打包 APK；逐處確認版號再交付。
 - Muse 公開連結需在分享連結 UI 同步更新才會換新版（連結不變）。
@@ -183,7 +195,20 @@ and can be ignored when organizing.
 
 - Main version (Muse Space), web version (Muse shared version), the
   read-mei site, GitHub, and the APK shell all share **one version number**
-  (e.g. everything at v2.2.3).
+  (e.g. everything at v2.3.2): the content version and the APK shell
+  version are aligned, no longer numbered separately (approved by the
+  user on 2026-12-23; shell v2.2.6 was repackaged as v2.3.2).
+- APK filenames carry the version: `readmei-v<version>.apk` (e.g.
+  `readmei-v2.3.2.apk`), identical in three places: `your_files/`,
+  `readmei-apk/download/`, and `readmei-github/download/`; the site's
+  fixed download path `download/readmei.apk` holds the same file.
+- When packaging a new shell, versionName, versionCode, the UA marker
+  `ReadMeiAndroid/<version>`, and both `latestShellVersion` and
+  `latestWebVersion` in `apk-version.json` all use that one version.
+  For content-only updates with no shell change, do not raise
+  `latestShellVersion` and wrongly prompt an APK download (see the APK
+  update flow above); align to the then-current content version at the
+  next shell packaging.
 - Finish and verify on the main version first, then sync the web version
   and deployment files, push to GitHub to deploy read-mei, and package the
   APK last; confirm the version at each surface before delivering.
