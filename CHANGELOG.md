@@ -9,6 +9,33 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.3.3（2026-12-23）
+
+**繁體中文**
+
+- 設定新增「版本檢查」：顯示目前／最新內容版本，已是最新
+  標示「已是最新版本」，不是最新顯示「同步到最新版」按鈕
+  一鍵切換新版；檢查失敗可重新檢查。APK 環境另外顯示
+  APK 目前／最新版本（註記 APK），不是最新顯示「更新 APK」
+  按鈕走 App 內更新，舊殼 fallback 下載連結；非 APK 不顯示。
+- 資產 `?v=2.3.3`，SW 快取 `readmei-v2.3.3`；
+  apk-version latestWebVersion 2.3.3、latestShellVersion 維持
+  2.3.2（殼未變更，不誤叫下載 APK）。
+
+**English**
+
+- Settings gains Version Check: shows current/latest content
+  version, marks "Up to date", or a Sync to Latest button to
+  switch in one tap; failed checks can be retried. In the APK
+  it also shows current/latest APK version (annotated APK)
+  with an Update APK button using in-app updates (older shells
+  fall back to the download link); hidden outside the APK.
+- Assets `?v=2.3.3`, SW cache `readmei-v2.3.3`;
+  apk-version latestWebVersion 2.3.3, latestShellVersion stays
+  2.3.2 (shell unchanged, no needless APK download prompt).
+
+---
+
 ## v2.3.2（2026-12-23）
 
 **繁體中文**
