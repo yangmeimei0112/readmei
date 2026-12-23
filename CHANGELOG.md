@@ -9,6 +9,74 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.7.0（2026-12-23）
+
+**繁體中文**
+
+- 新增本機通知第一期（設定「通知」，僅 Android APK 顯示完整
+  功能，總開關預設關、打開才要求權限；舊殼顯示更新 App
+  說明，非 APK 白話說明建議改用 APK）：每日閱讀提醒
+  （預設 20:00 每天、今天讀過不跳預設開、延後 30 分鐘／
+  今天跳過按鈕）、考試倒數（30／14／7／3／1 天＋當天早上
+  節點勾選，帶配速）、番茄鐘結束（震動開關）、備份提醒
+  （7／14／30 天，雲端備份成功不跳）、本週彙整（週日
+  20:00，預設關）、更新提醒（只殼更新，預設關）、安靜
+  時段 23:00–07:00（每日跳過、考試當天照跳、其他延後）、
+  測試通知按鈕、權限被拒白話說明＋直達系統設定、鎖屏
+  隱藏書名。排程邏輯網頁端計算（notifications.ts），設定
+  存本機不進備份／雲端，資料變動（讀書、考試、備份狀態、
+  番茄鐘開始／暫停／結束）自動 debounce 重算整包交給殼
+  （scheduleNotifications）；點通知以 #tab= deepLink 跳
+  對應分頁。六語言文案、鈴鐺／月亮／彙整線條圖示、隱私
+  政策六語言補通知本機排程資料不出手機。錯誤碼新增
+  701–704（701 權限拒絕不自動回報、702 排程／703 頻道／
+  704 開機重排自動回報），同步 errorCodes.ts、
+  lib/error-codes.js、docs/ERROR-CODES.md 與伺服器錯誤
+  類別白名單（notification_error）。自訂提醒未做（企劃
+  待決定）。
+- 內容與 APK 殼同升 v2.7.0；apk-version latestWeb／
+  latestShell 皆 2.7.0；資產 `?v=2.7.0`、SW 快取
+  `readmei-v2.7.0`。
+
+**English**
+
+- Local notifications, phase one (Settings → Notifications;
+  full features only in the Android APK, master switch off
+  by default and permission asked only when turned on; old
+  shells get update guidance, non-APK environments get a
+  plain-language explanation suggesting the APK): daily
+  reading reminder (20:00 every day by default, skip-if-read
+  on by default, snooze-30-minutes / skip-today actions),
+  exam countdowns (30/14/7/3/1-day and exam-day-morning
+  nodes, with pace), Pomodoro end alerts (vibration toggle),
+  backup reminders (7/14/30 days, quiet while cloud backup
+  succeeds), weekly summary (Sundays 20:00, off by default),
+  update reminders (shell updates only, off by default),
+  quiet hours 23:00–07:00 (daily skipped, exam-day morning
+  still comes, others deferred), a test notification button,
+  plain-language permission-denied guidance with a shortcut
+  to system settings, and hiding titles on the lock screen.
+  Scheduling is computed on the web side (notifications.ts);
+  settings stay on the device (not in backups or cloud
+  backup), and data changes (reading, exams, backup state,
+  Pomodoro start/pause/end) debounce-recompute the whole
+  schedule for the shell (scheduleNotifications). Tapping a
+  notification opens the matching tab via a #tab= deep link.
+  Six-language copy, bell/moon/summary line icons, and a
+  privacy-policy note in all six languages that notifications
+  are scheduled locally and data never leaves the phone.
+  New error codes 701–704 (701 permission denied is not
+  auto-reported; 702 scheduling / 703 channel / 704 boot
+  rescheduling are), synced across errorCodes.ts,
+  lib/error-codes.js, docs/ERROR-CODES.md, and the server
+  error-category whitelist (notification_error). Custom
+  reminders are not included (pending decision in the plan).
+- Content and APK shell both move to v2.7.0; apk-version
+  latestWeb / latestShell are both 2.7.0; assets `?v=2.7.0`,
+  SW cache `readmei-v2.7.0`.
+
+---
+
 ## v2.6.7（2026-12-23）
 
 **繁體中文**
