@@ -9,6 +9,158 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.6.6（2026-12-23）
+
+**繁體中文**
+
+- 設定「安裝 APP」新增「下載 APK」按鈕：Android 手機與
+  電腦可直接下載官方 APK 安裝檔（含桌面小工具與 NFC
+  移轉），不用再自己找下載連結。iPhone／iPad 無法安裝
+  APK 所以不顯示；已在 APK 裡開啟時也不重複顯示，更新
+  仍走「版本檢查」的「更新 APK」。按鈕下方附安裝安全
+  提醒（Play 安全防護誤判點「仍要安裝」），並說明 App
+  紀錄與瀏覽器版分開保存、搬移用匯出／匯入或雲端備份。
+- 內容版 v2.6.6；APK 殼維持 v2.6.0，apk-version
+  latestWeb 2.6.6／latestShell 2.6.0；資產 `?v=2.6.6`、
+  SW 快取 `readmei-v2.6.6`。
+
+**English**
+
+- Settings → Install App now has a Download APK button:
+  Android phones and computers can download the official
+  APK installer directly (with home-screen widgets and
+  NFC transfer) instead of hunting for the link. It is
+  hidden on iPhone/iPad, which cannot install APKs, and
+  inside the APK itself, where updates still go through
+  Version Check → Update APK. An install safety note sits
+  under the button (tap "Install anyway" if Play Protect
+  blocks it), and the text explains that app records are
+  kept separately from the browser version.
+- Content v2.6.6; APK shell stays v2.6.0, apk-version
+  latestWeb 2.6.6 / latestShell 2.6.0; assets `?v=2.6.6`,
+  SW cache `readmei-v2.6.6`.
+
+---
+
+## v2.6.5（2026-12-23）
+
+**繁體中文**
+
+- NFC 感應動畫精細循環：動畫只演目前進行到的步驟，
+  還沒做到的不先演。等待＝兩支手機靠近感應、波紋擴散；
+  已配對＝連結成立待確認確認碼（資料不流動）；傳送中＝
+  資料點依傳送／接收方向流動；完成＝勾勾。手機圖示
+  細節加深（螢幕、鏡頭、NFC 標記），減少動態效果靜止示意。
+- 內容版 v2.6.5；APK 殼維持 v2.6.0，apk-version
+  latestWeb 2.6.5／latestShell 2.6.0；資產 `?v=2.6.5`、
+  SW 快取 `readmei-v2.6.5`。
+
+**English**
+
+- Refined looping NFC sensing animation: it only acts out
+  the step you are actually on, never later steps early.
+  Waiting shows the phones moving close with spreading
+  ripples; paired shows the link established while you
+  check the confirmation code (no data moves yet);
+  transferring shows data dots flowing in the send or
+  receive direction; done shows the check mark. Phone
+  details are richer (screen, camera, NFC mark), and
+  Reduce Motion keeps a still illustration.
+- Content v2.6.5; APK shell stays v2.6.0, apk-version
+  latestWeb 2.6.5 / latestShell 2.6.0; assets `?v=2.6.5`,
+  SW cache `readmei-v2.6.5`.
+
+---
+
+## v2.6.4（2026-12-23）
+
+**繁體中文**
+
+- 載入動畫播完一輪再進入 App：開啟時 Logo 動畫完整播完
+  （約 1.85 秒）才淡出揭露，不再播到一半跳進去；同一個
+  瀏覽工作階段內重新整理／更新重載不重複播放
+  （sessionStorage 記錄），關閉瀏覽器後下次開啟再播；
+  網站版接續 index.html 已先播的部分不重頭，減少動態
+  效果不播放也不等待。
+- 播放同時預載：全部狀態（書本／單元／考試／設定）進
+  查詢快取、選定字體＋設定預覽字體、版號設定與圖示
+  先抓，App 先在動畫底下掛載渲染，揭露後切分頁／開
+  設定流暢。預載優先於動畫：一輪播完資料未載好就再
+  播一輪，直到載入完成才揭露（非核心預載有逾時防掛住）。
+- 內容版 v2.6.4；APK 殼維持 v2.6.0，apk-version
+  latestWeb 2.6.4／latestShell 2.6.0；資產 `?v=2.6.4`、
+  SW 快取 `readmei-v2.6.4`。
+
+**English**
+
+- The loading animation now plays one full round before
+  entering the app: the logo animation finishes (about
+  1.85s) and fades out instead of cutting off halfway.
+  Refreshing or reloading for an update within the same
+  browsing session does not replay it (recorded in
+  sessionStorage); it plays again next launch after the
+  browser is closed. On the website it continues from
+  where the static boot screen left off instead of
+  restarting, and Reduce Motion skips playback and waiting.
+- Preloading while it plays: all state (books, units,
+  exams, settings) into the query cache, the chosen font
+  plus Settings preview fonts, version info and icons are
+  fetched first, and the app mounts and renders underneath
+  the animation, so tab switches and Settings feel smooth
+  after reveal. Preloading takes priority over the
+  animation: if a round finishes before the data is ready,
+  another round plays until loading completes (non-core
+  preloads time out so a hung network cannot block entry).
+- Content v2.6.4; APK shell stays v2.6.0, apk-version
+  latestWeb 2.6.4 / latestShell 2.6.0; assets `?v=2.6.4`,
+  SW cache `readmei-v2.6.4`.
+
+---
+
+## v2.6.3（2026-12-23）
+
+**繁體中文**
+
+- 完成單元跳出的「第 N 單元讀完了」改為彈入彈出流暢動畫：
+  整行帶回彈彈入、停留、縮小上移淡出，高度同步收放，
+  下方單元區塊平滑讓位／歸位不跳版面；減少動態效果時
+  改為淡入淡出。
+- 設定「雲端備份」移除「顯示同步碼」左邊的
+  「同步碼：••••-••••-••••-••••」標籤，只保留
+  「顯示同步碼」與「複製同步碼」按鈕。
+- 載入畫面換成模擬 v5 的 Logo 動畫：藍→青綠漸層單環
+  順時針畫出、書由書脊展開、文字線逐條由內往外延展；
+  不要背景、無名稱／標語／載入文字，只留 Logo 置中。
+  設定「測試載入動畫」同步同一套；減少動態效果直接
+  顯示完成畫面。
+- 內容版 v2.6.3；APK 殼維持 v2.6.0，apk-version
+  latestWeb 2.6.3／latestShell 2.6.0；資產 `?v=2.6.3`、
+  SW 快取 `readmei-v2.6.3`。
+
+**English**
+
+- The "Finished Unit N" message now pops in and out
+  smoothly: the whole line springs in with a bounce, stays a
+  moment, then shrinks, rises and fades, with its height
+  easing open and closed so the unit block below glides out
+  of the way and back without jumping. With Reduce Motion
+  on, it simply fades in and out.
+- Settings > Cloud Backup no longer shows the masked
+  "Sync code: ••••-••••-••••-••••" label to the left of
+  Show Sync Code; only the Show / Copy buttons remain.
+- Loading screen now plays the approved v5 logo animation:
+  a blue-to-teal gradient ring draws clockwise, the book
+  opens from its spine, and text lines grow outward one
+  by one; no background, name, tagline or loading text,
+  just the centred logo. The Test Loading Animation
+  button plays the same animation; Reduce Motion shows
+  the finished logo immediately.
+- Content v2.6.3; APK shell stays v2.6.0, apk-version
+  latestWeb 2.6.3 / latestShell 2.6.0; assets `?v=2.6.3`,
+  SW cache `readmei-v2.6.3`.
+
+---
+
 ## v2.6.2（2026-12-23）
 
 **繁體中文**
