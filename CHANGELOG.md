@@ -9,6 +9,44 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.20.1（2026-12-24）
+
+**繁體中文**
+
+- 緊急修復 v2.20.0 正式網站重新載入失敗：
+  v2.20.0 把主程式延後載入寫成 index.html
+  內嵌腳本，正式站 CSP（script-src 無
+  'unsafe-inline'）會擋掉內嵌腳本，重新載入
+  時 app.js 永遠不注入、看門狗逾時顯示
+  「載入失敗或太久了」。改由外部同源腳本
+  負責（assets/boot.js 延後注入 app.js、
+  新增 assets/boot-head.js 判定更新標記），
+  CSP 維持嚴格不放寬；載入動畫隔離、外觀
+  與時間不變，設定最下方官方 Threads 卡
+  維持不變。
+- 內容與 APK 殼同版 v2.20.1（需更新 APK）。
+
+**English**
+
+- Emergency fix for v2.20.0 failing to reload
+  on the official website: v2.20.0 put the main
+  program's deferred loading in an inline
+  script in index.html, which the site's CSP
+  (script-src without 'unsafe-inline') blocks,
+  so on reload app.js was never injected and
+  the watchdog timed out with "loading failed
+  or took too long". Deferred loading now lives
+  in external same-origin scripts (assets/boot.js
+  injects app.js; new assets/boot-head.js checks
+  the update marker), and the CSP stays strict.
+  The isolated loading animation, its look and
+  timing, and the official Threads card at the
+  bottom of Settings are unchanged.
+- Content and APK shell both v2.20.1
+  (APK update required).
+
+---
+
 ## v2.20.0（2026-12-24）
 
 **繁體中文**
