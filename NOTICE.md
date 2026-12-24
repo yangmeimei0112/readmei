@@ -19,6 +19,7 @@
 | 元件 | 用途 | 授權 |
 |---|---|---|
 | React、React DOM | UI 框架 | MIT |
+| Lucide（lucide-static 1.96.0） | 設定頁圖示（SVG 路徑內嵌於 settingsIcons.tsx） | ISC（部分源自 Feather 為 MIT） |
 | Tailwind CSS | 樣式工具 | MIT |
 | TanStack Query（@tanstack/react-query） | 資料狀態管理 | MIT |
 | Recharts | 圖表 | MIT |
@@ -82,6 +83,7 @@ copyright and license notices each component requires.
 | Component | Purpose | License |
 |---|---|---|
 | React, React DOM | UI framework | MIT |
+| Lucide (lucide-static 1.96.0) | Settings icons (SVG paths inlined in settingsIcons.tsx) | ISC (portions from Feather under MIT) |
 | Tailwind CSS | Styling utility | MIT |
 | TanStack Query (@tanstack/react-query) | Data state management | MIT |
 | Recharts | Charts | MIT |
