@@ -9,6 +9,35 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.12.0（2026-12-24）
+
+**繁體中文**
+
+- 載入動畫環繞圈：開場一輪後資料未就緒，不再整套重播，
+  改 Logo 外環順時針繞圈等待（加速 0.5 秒、之後 1.2 秒
+  一圈，書與名字不動）；載好後環繼續往前約 0.9 秒滑停回
+  正確位置、定格後淡入，無縫不跳格。網站靜態首屏同步
+  繞圈，閘門接手依已繞時間接續角度；設定「測試載入
+  動畫」示範完整四階段。減少動態效果與同工作階段不重播
+  規則不變。
+- 內容版 v2.12.0，APK 殼維持 v2.11.0（不用下載 APK）。
+
+**English**
+
+- Loading ring spin: after the intro round, if data is not
+  ready the animation no longer replays in full; the Logo's
+  outer ring spins clockwise instead (0.5s spin-up, then one
+  revolution per 1.2s, book and name stay still). Once loaded,
+  the ring glides forward and settles back into the exact
+  Logo position in about 0.9s before fading in — seamless,
+  no jump. The static first screen spins the same way and
+  the gate resumes from the elapsed angle; Settings → Test
+  loading animation demos all four stages. Reduced-motion
+  and once-per-session rules unchanged.
+- Content v2.12.0; APK shell stays v2.11.0 (no APK download).
+
+---
+
 ## v2.11.0（2026-12-24）
 
 **繁體中文**
