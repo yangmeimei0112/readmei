@@ -9,6 +9,41 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.13.0（2026-12-24）
+
+**繁體中文**
+
+- 設定圖示重新設計：62 顆專屬圖示整顆重繪（無右下角徽章），
+  底色統一跟隨主題色（柔和底＋深淺一階線條，七主題色與深淺
+  模式自動適應）；未開放／回收站／條款／隱藏／測試維持灰色，
+  清空與救援灰底紅圖。參考 iOS 設定與 SF Symbols 慣例，風格
+  統一、大眾一看就懂、不重複。
+- APK 原生開場動畫：原生層 Canvas 重繪播放，WebView 背後
+  載入；外觀時間軸不變（1.85 秒開場→環繞圈→滑停回正確位置）。
+  交接分兩段：Logo 留著、底先換主頁，Logo 再漸漸消失。
+  只冷啟動播，逾時 12 秒出口，網頁版／PWA 不受影響。
+- 內容與 APK 殼同版 v2.13.0（需更新 APK）。
+
+**English**
+
+- Redesigned Settings icons: 62 purpose-drawn icons (no corner
+  badges), backgrounds unified with the theme color (soft tint,
+  one-step darker/lighter strokes, all seven themes and both
+  appearances); unavailable/Trash/Terms/hidden/test stay gray,
+  destructive actions gray with red. Following iOS Settings and
+  SF Symbols conventions — one consistent, instantly readable
+  style with no repeats.
+- Native APK boot animation: drawn and played in the native
+  layer while the WebView loads behind it; look and timing
+  unchanged (1.85s intro, ring spin, glide back into place).
+  Two-stage handover: the Logo stays while the background
+  switches to the home page first, then the Logo gradually
+  fades away. Cold start only, 12s timeout exit; web/PWA
+  unaffected.
+- Content and APK shell both v2.13.0 (APK update required).
+
+---
+
 ## v2.12.0（2026-12-24）
 
 **繁體中文**
