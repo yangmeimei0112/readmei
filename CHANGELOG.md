@@ -9,6 +9,48 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.20.0（2026-12-24）
+
+**繁體中文**
+
+- 載入與更新動畫完全隔離播放：開場播放期間不
+  載入主程式與資料（網頁版只先下載不執行），
+  等環進入轉圈狀態才開始載入，載好後環停回
+  正確位置再淡出；非核心初始化延後到動畫
+  結束後。Android APK 開場與更新動畫改由
+  SurfaceView 專用繪製執行緒播放、WebView
+  延後到轉圈才建立載入，不跟網頁載入搶效能。
+  動畫外觀與時間不變。
+- 設定頁最下方新增官方 Threads 資訊卡：
+  點按開啟官方帳號 @readmei.tw（圖示依官方
+  螺旋造型以 App 線條風格重繪）。
+- 內容與 APK 殼同版 v2.20.0（需更新 APK）。
+
+**English**
+
+- Loading and update animations now play fully
+  isolated: during the intro, the main program
+  and data do not load (the web version only
+  downloads the bundle without executing it);
+  loading starts once the ring enters its
+  spinning state, and when it finishes the ring
+  settles back into place before fading in.
+  Non-core setup waits until the animation ends.
+  In the Android APK, the intro and update
+  animations render on a dedicated SurfaceView
+  thread, and the WebView is only created and
+  loaded once the spinner is up, so they never
+  compete with web loading. Look and timing are
+  unchanged.
+- New official Threads card at the very bottom
+  of Settings: tap to open @readmei.tw (icon
+  redrawn from the official spiral shape in the
+  app's line style).
+- Content and APK shell both v2.20.0
+  (APK update required).
+
+---
+
 ## v2.19.0（2026-12-24）
 
 **繁體中文**
