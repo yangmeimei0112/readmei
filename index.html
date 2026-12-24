@@ -104,8 +104,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="讀咩" />
     <title>讀咩 ReadMei（網頁版）</title>
-    <link rel="preload" as="script" href="assets/app.js?v=2.17.0" />
-    <link rel="stylesheet" href="assets/app.css?v=2.17.0" />
+    <link rel="preload" as="script" href="assets/app.js?v=2.19.0" />
+    <link rel="stylesheet" href="assets/app.css?v=2.19.0" />
     <style>
       /* 載入畫面（App 啟動前）：與 App 同色票，避免白閃 */
       body { margin: 0; background: #f2f2f7; }
@@ -195,6 +195,41 @@
         .boot-logo .book { transform: none; }
         .boot-logo .tline { stroke-dashoffset: 0; }
       }
+
+      /* 更新動畫靜態 boot（企劃 v3）：按下更新寫的 sessionStorage
+         標記還在時，head 內嵌腳本加上 html.boot-update——直接
+         黑底＋短弧轉圈＋「正在更新版本」，不播開場、不閃一般
+         載入畫面。轉圈角度以標記的轉圈起始時間戳推算：負
+         animation-delay 接續同一角度（加速 0.5s 二次曲線＋
+         縮短弧＋0.9s 一圈，與 bootGateLogic 公式一致），
+         bootGate 更新模式接手不跳格。文字欄位固定高度，
+         Logo 位置與閘門一致。 */
+      html.boot-update, html.boot-update body { background: #000; }
+      html.boot-update .boot { background: #000; color: rgb(255 255 255 / 0.88); }
+      html.boot-update .boot-logo .ring {
+        stroke-dashoffset: 0;
+        animation:
+          boot-ring-accel .5s cubic-bezier(.333,0,.667,.333) calc(0s - var(--boot-update-elapsed, 0s)) forwards,
+          boot-ring-shrink .5s ease-in-out calc(0s - var(--boot-update-elapsed, 0s)) forwards,
+          boot-ring-spin .9s linear calc(.5s - var(--boot-update-elapsed, 0s)) infinite;
+      }
+      html.boot-update .boot-logo .book { animation: none; transform: none; }
+      html.boot-update .boot-logo .tline { animation: none; stroke-dashoffset: 0; }
+      html.boot-update .boot-name { display: none; }
+      .boot-update-name {
+        display: none; height: 34px; align-items: center; justify-content: center;
+        font-size: 17px; font-weight: 600; letter-spacing: .02em;
+        color: rgb(255 255 255 / 0.88); white-space: nowrap;
+      }
+      html.boot-update .boot-update-name { display: flex; }
+      @media (prefers-reduced-motion: reduce) {
+        /* 減少動態效果：靜態完整 Logo＋「正在更新版本」，不轉圈 */
+        html.boot-update .boot-logo .ring {
+          animation: none; stroke-dasharray: 758 1018;
+          stroke-dashoffset: 0; transform: rotate(-80deg);
+        }
+        html.boot-update .boot-name { display: none; }
+      }
       /* 靜態介紹（v2.3.4 起視覺隱藏）：H1／介紹／連結保留在 HTML
          供不執行 JavaScript 的爬蟲讀取，但使用者畫面只看到 Logo 動畫＋
          「載入中」。用 visually-hidden（1px＋clip）而非 display:none，
@@ -207,6 +242,36 @@
         white-space: nowrap; border: 0;
       }
     </style>
+    <script>
+      /* 更新動畫標記判定（企劃 v3）：與 share-src/src/bootGateLogic.ts
+         的 UPDATE_ANIMATION_STORAGE_KEY／欄位／90 秒逾時同步。
+         在 body 繪製前執行：有有效標記就切黑底轉圈畫面，
+         --boot-update-elapsed 讓 CSS 負延遲接續轉圈角度。 */
+      (function () {
+        try {
+          var raw = window.sessionStorage.getItem("readmei-update-animation-v1");
+          if (!raw) return;
+          var marker = JSON.parse(raw);
+          var now = Date.now();
+          var valid = marker && marker.v === 1
+            && typeof marker.startedAt === "number"
+            && typeof marker.spinStartedAt === "number"
+            && marker.spinStartedAt >= marker.startedAt
+            && marker.startedAt <= now + 5000
+            && now - marker.startedAt <= 90000;
+          if (!valid) {
+            window.sessionStorage.removeItem("readmei-update-animation-v1");
+            return;
+          }
+          var elapsed = Math.max(0, (now - marker.spinStartedAt) / 1000);
+          document.documentElement.classList.add("boot-update");
+          document.documentElement.style.setProperty(
+            "--boot-update-elapsed", elapsed + "s");
+          window.__readmeiUpdateLabel = typeof marker.label === "string"
+            ? marker.label : "";
+        } catch (e) { /* 讀不到標記就播一般開場，不擋啟動 */ }
+      })();
+    </script>
   </head>
   <body>
     <div data-app-root="">
@@ -233,6 +298,18 @@
           <path class="tline tline-3" d="M212.5 217 Q243 214.5 273.5 217"/>
         </svg>
         <div class="boot-name" aria-hidden="true">讀咩 ReadMei</div>
+        <div class="boot-update-name" aria-hidden="true">正在更新版本</div>
+        <script>
+          /* 更新模式文字用標記裡的在地化字串（head 腳本已讀好） */
+          (function () {
+            try {
+              if (window.__readmeiUpdateLabel) {
+                document.querySelector(".boot-update-name").textContent =
+                  window.__readmeiUpdateLabel;
+              }
+            } catch (e) { /* 保留預設繁中文字 */ }
+          })();
+        </script>
         <section class="boot-intro" aria-hidden="true">
           <h1>讀咩 ReadMei</h1>
           <p>讀咩 ReadMei 是免費的閱讀進度記錄 App，幫你記住每一頁：以書和單元記錄讀到第幾頁，不再忘記讀到哪裡。免註冊、無廣告，紀錄只存在你自己的瀏覽器裡，不上傳。</p>
@@ -253,12 +330,12 @@
         讀咩 ReadMei 需要啟用 JavaScript 才能使用。它是免費的閱讀進度記錄 App：以書和單元記頁數、液體進度圖塊、番茄鐘、考試倒數配速，免註冊，紀錄只存在你的瀏覽器裡。
       </p>
     </noscript>
-    <script src="assets/analytics.js?v=2.17.0"></script>
+    <script src="assets/analytics.js?v=2.19.0"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <!-- defer：先讓載入動畫畫出首幀並開始播，程式解析不擋在
          動畫前面凍住它（v2.7.1）；defer 依文件順序執行，
          boot 看門狗仍先於 app.js 掛好錯誤偵測。 -->
-    <script defer src="assets/boot.js?v=2.17.0"></script>
-    <script defer src="assets/app.js?v=2.17.0"></script>
+    <script defer src="assets/boot.js?v=2.19.0"></script>
+    <script defer src="assets/app.js?v=2.19.0"></script>
   </body>
 </html>
