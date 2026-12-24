@@ -9,6 +9,35 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.14.0（2026-12-24）
+
+**繁體中文**
+
+- 載入等待改成網站轉圈：開場後資料未就緒時 Logo 外環縮成
+  短弧（約 100 度）快速繞圈（0.9 秒一圈），載好後展開回
+  原本弧長並滑停回 Logo 正確位置。網頁靜態首屏、閘門、
+  測試載入動畫與 APK 原生層一致。
+- APK 開場計時改首幀畫出才起算：點進來從頭播，不再播一半。
+- 交接淡出放慢：底 1.2 秒先換主頁、Logo 停 0.4 秒、
+  再 1.8 秒慢慢消失（網頁版同節奏）。
+- 內容與 APK 殼同版 v2.14.0（需更新 APK）。
+
+**English**
+
+- Loading wait is now a website-style spinner: if data is not
+  ready after the intro, the Logo ring shrinks to a short arc
+  (~100 degrees) and spins fast (0.9s per revolution); when
+  ready it expands back to its full arc and glides to a stop
+  in the Logo position. Consistent across the static boot
+  screen, the gate, the test animation, and the native APK.
+- The APK intro clock now starts on the first drawn frame, so
+  it plays from the beginning instead of halfway through.
+- Slower handover fade: background becomes the home page over
+  1.2s, the Logo pauses 0.4s, then fades over 1.8s (same on web).
+- Content and APK shell both v2.14.0 (APK update required).
+
+---
+
 ## v2.13.0（2026-12-24）
 
 **繁體中文**
