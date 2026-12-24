@@ -9,6 +9,37 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.11.0（2026-12-24）
+
+**繁體中文**
+
+- 常駐通知版面二選一（設定 → 通知）：頂端膠囊優先（預設，
+  Android 16 Live Updates）／右側倒數優先（自訂版面，右邊
+  大字倒數系統逐秒跳、不申請膠囊）；切換即時重發、計時不
+  重來、選擇存本機。膠囊優先時附可展開「膠囊沒有顯示？」
+  說明（Samsung 開發者選項 Live notifications for all apps
+  步驟＋改選右側倒數退路）。
+- AirDrop 分享備份圖示改官方造型（三圈同心弧線＋三角開口）
+  線條重繪；設定頁所有欄位加設計彩色圓角圖示（深淺色適應）。
+- 內容與 APK 殼同版 v2.11.0（versionCode 21100）。
+
+**English**
+
+- Ongoing-notification layout choice (Settings → Notifications):
+  top capsule first (default, Android 16 Live Updates) or
+  right-side countdown first (custom layout with a large
+  countdown on the right, ticking by the system, no capsule
+  request); switching reposts instantly without restarting the
+  timer, stored on-device. Capsule mode includes an expandable
+  "capsule not showing?" help note (Samsung Developer options
+  "Live notifications for all apps" steps plus the right-side
+  fallback).
+- AirDrop backup-sharing icon redrawn in the official AirDrop
+  shape (three concentric arcs, triangular opening) in ReadMei
+  line style; every Settings row now has a designed colorful
+  rounded icon (light/dark adaptive).
+- Content and APK shell both v2.11.0 (versionCode 21100).
+
 ## v2.10.0（2026-12-24）
 
 **繁體中文**
