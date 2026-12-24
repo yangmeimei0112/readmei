@@ -170,4 +170,65 @@
     if (r) noteError((r && r.message) || r);
   });
   setTimeout(showReload, 25000);
+
+  /* ---- 主程式延後注入（v2.20.0 動畫隔離，v2.20.1 改外部檔）----
+     app.js 只 preload 下載、不立刻執行；等開場播完、環進入轉圈
+     （只剩 transform 旋轉）才注入執行，bundle 解析與 React 掛載
+     不跟開場搶主執行緒。例外立即執行：APK 原生接手、本工作階段
+     已播過、減少動態效果；更新模式等短弧縮好（轉圈＋0.5s）。
+     判定與 share-src/src/bootGateLogic.ts appLoadDelayMs 同步。
+     v2.20.0 把這段寫成 index.html 內嵌 loader，正式站 CSP
+     script-src 沒有 'unsafe-inline'，內嵌腳本被瀏覽器擋掉，
+     重新載入時 app.js 永遠不注入、看門狗逾時顯示載入失敗；
+     改放本檔（外部同源、defer，看門狗監聽已先掛好，注入的
+     app.js 載入失敗仍由上方 capture 監聽捕捉）。版號取自本檔
+     src 的 ?v=，與 index.html 資產版號一致。
+     其他環境（Space 等）若已用 script 標籤直接載入 app.js，
+     不重複注入。 */
+  (function loadAppDelayed() {
+    try {
+      if (document.querySelector('script[src*="assets/app.js"]')) return;
+      var version = "";
+      var vm = /[?&]v=([\d.]+)/.exec(bootSrc);
+      if (vm) version = vm[1];
+      function loadApp() {
+        if (document.querySelector('script[src*="assets/app.js"]')) return;
+        var el = document.createElement("script");
+        el.src = "assets/app.js" + (version ? "?v=" + version : "");
+        document.body.appendChild(el);
+      }
+      var delay = 0;
+      try {
+        var bridge = window.ReadMeiAndroid;
+        var nativeClaimed = !!(bridge
+          && typeof bridge.supportsNativeBoot === "function"
+          && bridge.supportsNativeBoot() === true);
+        var reduced = window.matchMedia
+          && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var played = false;
+        try {
+          played = window.sessionStorage.getItem(
+            "readmei-boot-played-v1") === "1";
+        } catch (e) { /* 讀不到就照播開場 */ }
+        if (!nativeClaimed && !reduced && !played) {
+          if (document.documentElement.classList.contains("boot-update")) {
+            var elapsed = parseFloat(getComputedStyle(
+              document.documentElement).getPropertyValue(
+              "--boot-update-elapsed")) || 0;
+            delay = Math.max(0, 500 - elapsed * 1000);
+          } else {
+            delay = Math.max(0, 2850 - performance.now());
+          }
+        }
+      } catch (e) { delay = 0; }
+      window.setTimeout(loadApp, delay);
+    } catch (e) {
+      /* loader 本身出錯也不能擋啟動：立刻注入 app.js */
+      try {
+        var fallback = document.createElement("script");
+        fallback.src = "assets/app.js";
+        document.body.appendChild(fallback);
+      } catch (e2) { /* 看門狗逾時會顯示重載提示 */ }
+    }
+  })();
 })();
