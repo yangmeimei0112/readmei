@@ -104,8 +104,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="讀咩" />
     <title>讀咩 ReadMei（網頁版）</title>
-    <link rel="preload" as="script" fetchpriority="low" href="assets/app.js?v=2.20.0" />
-    <link rel="stylesheet" href="assets/app.css?v=2.20.0" />
+    <link rel="preload" as="script" fetchpriority="low" href="assets/app.js?v=2.20.1" />
+    <link rel="stylesheet" href="assets/app.css?v=2.20.1" />
     <style>
       /* 載入畫面（App 啟動前）：與 App 同色票，避免白閃 */
       body { margin: 0; background: #f2f2f7; }
@@ -242,36 +242,8 @@
         white-space: nowrap; border: 0;
       }
     </style>
-    <script>
-      /* 更新動畫標記判定（企劃 v3）：與 share-src/src/bootGateLogic.ts
-         的 UPDATE_ANIMATION_STORAGE_KEY／欄位／90 秒逾時同步。
-         在 body 繪製前執行：有有效標記就切黑底轉圈畫面，
-         --boot-update-elapsed 讓 CSS 負延遲接續轉圈角度。 */
-      (function () {
-        try {
-          var raw = window.sessionStorage.getItem("readmei-update-animation-v1");
-          if (!raw) return;
-          var marker = JSON.parse(raw);
-          var now = Date.now();
-          var valid = marker && marker.v === 1
-            && typeof marker.startedAt === "number"
-            && typeof marker.spinStartedAt === "number"
-            && marker.spinStartedAt >= marker.startedAt
-            && marker.startedAt <= now + 5000
-            && now - marker.startedAt <= 90000;
-          if (!valid) {
-            window.sessionStorage.removeItem("readmei-update-animation-v1");
-            return;
-          }
-          var elapsed = Math.max(0, (now - marker.spinStartedAt) / 1000);
-          document.documentElement.classList.add("boot-update");
-          document.documentElement.style.setProperty(
-            "--boot-update-elapsed", elapsed + "s");
-          window.__readmeiUpdateLabel = typeof marker.label === "string"
-            ? marker.label : "";
-        } catch (e) { /* 讀不到標記就播一般開場，不擋啟動 */ }
-      })();
-    </script>
+    <!-- 更新動畫標記判定：外部檔 assets/boot-head.js（CSP 禁內嵌腳本，v2.20.1） -->
+    <script src="assets/boot-head.js?v=2.20.1"></script>
   </head>
   <body>
     <div data-app-root="">
@@ -299,17 +271,6 @@
         </svg>
         <div class="boot-name" aria-hidden="true">讀咩 ReadMei</div>
         <div class="boot-update-name" aria-hidden="true">正在更新版本</div>
-        <script>
-          /* 更新模式文字用標記裡的在地化字串（head 腳本已讀好） */
-          (function () {
-            try {
-              if (window.__readmeiUpdateLabel) {
-                document.querySelector(".boot-update-name").textContent =
-                  window.__readmeiUpdateLabel;
-              }
-            } catch (e) { /* 保留預設繁中文字 */ }
-          })();
-        </script>
         <section class="boot-intro" aria-hidden="true">
           <h1>讀咩 ReadMei</h1>
           <p>讀咩 ReadMei 是免費的閱讀進度記錄 App，幫你記住每一頁：以書和單元記錄讀到第幾頁，不再忘記讀到哪裡。免註冊、無廣告，紀錄只存在你自己的瀏覽器裡，不上傳。</p>
@@ -330,9 +291,9 @@
         讀咩 ReadMei 需要啟用 JavaScript 才能使用。它是免費的閱讀進度記錄 App：以書和單元記頁數、液體進度圖塊、番茄鐘、考試倒數配速，免註冊，紀錄只存在你的瀏覽器裡。
       </p>
     </noscript>
-    <script defer src="assets/analytics.js?v=2.20.0"></script>
+    <script defer src="assets/analytics.js?v=2.20.1"></script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <!-- 動畫隔離（v2.20.0）：app.js 只 preload 下載、不立刻
+    <!-- 動畫隔離（v2.20.0，v2.20.1 loader 改放外部 boot.js，CSP 禁內嵌腳本）：app.js 只 preload 下載、不立刻
          執行；等開場播完、環進入轉圈（只剩 transform 旋轉，
          合成器可獨立跑）才注入執行，1.5MB bundle 解析與
          React 掛載不跟開場搶主執行緒（舊版 defer 仍在開場
@@ -341,42 +302,8 @@
          載入頁面）、本工作階段已播過、減少動態效果；更新
          模式等短弧縮好（轉圈開始＋0.5s）才執行。判定與
          share-src/src/bootGateLogic.ts appLoadDelayMs 同步。
-         boot 看門狗（defer）先掛好錯誤偵測，注入的 app.js
+         boot 看門狗（defer）先掛好錯誤偵測、再延後注入 app.js，
          載入失敗仍由看門狗捕捉（capture 監聽）。 -->
-    <script defer src="assets/boot.js?v=2.20.0"></script>
-    <script>
-      (function () {
-        function loadApp() {
-          var el = document.createElement("script");
-          el.src = "assets/app.js?v=2.20.0";
-          document.body.appendChild(el);
-        }
-        var delay = 0;
-        try {
-          var bridge = window.ReadMeiAndroid;
-          var nativeClaimed = !!(bridge
-            && typeof bridge.supportsNativeBoot === "function"
-            && bridge.supportsNativeBoot() === true);
-          var reduced = window.matchMedia
-            && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          var played = false;
-          try {
-            played = window.sessionStorage.getItem(
-              "readmei-boot-played-v1") === "1";
-          } catch (e) { /* 讀不到就照播開場 */ }
-          if (!nativeClaimed && !reduced && !played) {
-            if (document.documentElement.classList.contains("boot-update")) {
-              var elapsed = parseFloat(getComputedStyle(
-                document.documentElement).getPropertyValue(
-                "--boot-update-elapsed")) || 0;
-              delay = Math.max(0, 500 - elapsed * 1000);
-            } else {
-              delay = Math.max(0, 2850 - performance.now());
-            }
-          }
-        } catch (e) { delay = 0; }
-        window.setTimeout(loadApp, delay);
-      })();
-    </script>
+    <script defer src="assets/boot.js?v=2.20.1"></script>
   </body>
 </html>
