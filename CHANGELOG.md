@@ -9,6 +9,34 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.9.2（2026-12-24）
+
+**繁體中文**
+
+- 安裝安全提醒改為可展開收合：預設只顯示標題與向下箭頭，
+  點按展開全文，再點收合（更新通知／版本檢查／下載 APK／
+  通知舊殼說明四處共用）。
+
+**English**
+
+- The install safety note is now expandable: title and down
+  arrow by default, tap to expand the full note, tap again to
+  collapse (update notice, version check, Download APK, and
+  the old-shell notification note).
+
+## v2.9.1（2026-12-24）
+
+**繁體中文**
+
+- 設定頁重新排版為五大區：外觀與語言、資料與備份、通知、
+  App 與版本、關於。只調順序與分區，功能與各區版面不變。
+
+**English**
+
+- Settings reorganized into five sections: Appearance & Language,
+  Data & Backup, Notifications, App & Version, and About. Order
+  and grouping only; features and layouts unchanged.
+
 ## v2.9.0（2026-12-24）
 
 **繁體中文**
