@@ -20,7 +20,7 @@
 | `ui.tsx` | 共用 UI 元件、圖示（StrokeIcon）、`APP_VERSION` |
 | `theme.css` | 設計 token、淺／深色、元件樣式 |
 | `themeColor.ts` | 主題色選項與套用 |
-| `fonts.ts` | 字體選項與載入 |
+| `fonts.ts` | 字體選項與載入；waitFontSlicesReady 等選定字體首頁切片就緒（v2.21.3，tests/fonts.test.ts） |
 | `swipeDismiss.ts` | 彈窗下滑收回手勢 |
 
 ### 閱讀／書架
