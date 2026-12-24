@@ -9,6 +9,33 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.10.0（2026-12-24）
+
+**繁體中文**
+
+- 番茄鐘頂端倒數（Android 16 Live Updates）：倒數時頂端狀態列
+  顯示膠囊倒數（系統逐秒跳動），暫停停在剩餘時間，結束／
+  跳過／重置消失；常駐通知與操作不變，跟隨常駐通知開關。
+  Samsung 可能需系統允許（開發者選項／商店核准）才顯示，
+  未顯示退回常駐通知。通知右邊大圖 Logo 移除（一般提醒與
+  常駐通知皆然），小圖示維持 Logo 剪影。內容與 APK 殼同版 v2.10.0
+  （versionCode 21000）。
+
+**English**
+
+- Pomodoro status-bar countdown (Android 16 Live Updates): a
+  countdown chip in the top status bar while the timer runs
+  (ticking by the system), frozen at the remaining time when
+  paused, removed on finish/skip/reset; the ongoing notification
+  and its actions are unchanged and follow the same toggle.
+  Samsung devices may need system allowance (developer option /
+  store approval) for the chip; otherwise it falls back to the
+  ongoing notification. The large Logo image on the right side
+  of notifications is removed (reminders and ongoing alike);
+  the small icon stays as the Logo silhouette. Content and APK
+  shell both v2.10.0
+  (versionCode 21000).
+
 ## v2.9.2（2026-12-24）
 
 **繁體中文**
