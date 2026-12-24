@@ -104,8 +104,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="讀咩" />
     <title>讀咩 ReadMei（網頁版）</title>
-    <link rel="preload" as="script" href="assets/app.js?v=2.14.0" />
-    <link rel="stylesheet" href="assets/app.css?v=2.14.0" />
+    <link rel="preload" as="script" href="assets/app.js?v=2.15.0" />
+    <link rel="stylesheet" href="assets/app.css?v=2.15.0" />
     <style>
       /* 載入畫面（App 啟動前）：與 App 同色票，避免白閃 */
       body { margin: 0; background: #f2f2f7; }
@@ -118,7 +118,10 @@
         color: rgb(60 60 67 / 0.75); font-size: 15px;
       }
       @media (prefers-color-scheme: dark) { .boot { color: rgb(235 235 245 / 0.6); } }
-      /* 載入 Logo 動畫（v2.6.4，模擬 v5 使用者通過）：照原影片逐幀
+      /* 載入 Logo 動畫（v2.6.4，模擬 v5 使用者通過）：開頭先
+         0.3 秒靜止起始畫面（v2.15.0 使用者指定「進度條還沒跑」：
+         只有淺色軌道環可見，進度弧未開始畫、書合起、文字線與
+         名稱未出現），0.3 秒後原本動畫整體平移開始。照原影片逐幀
          量測重繪——藍→青綠漸層單環由頂端順時針畫出、書由書脊
          展開、文字線逐條由內往外延展。不要背景（淺藍底／大圓／
          卡片／陰影全無）、無名稱／標語／載入文字，只留 Logo 置中
@@ -136,10 +139,10 @@
            一致，閘門接手不跳格），之後 1.2s 一圈等速繞圈；
            書與名字不動。程式接手後由閘門滑停回正確位置。 */
         animation:
-          boot-ring-draw 1.5s cubic-bezier(.16,.84,.3,1) forwards,
-          boot-ring-accel .5s cubic-bezier(.333,0,.667,.333) 1.85s forwards,
-          boot-ring-shrink .5s ease-in-out 1.85s forwards,
-          boot-ring-spin .9s linear 2.35s infinite;
+          boot-ring-draw 1.5s cubic-bezier(.16,.84,.3,1) .3s forwards,
+          boot-ring-accel .5s cubic-bezier(.333,0,.667,.333) 2.15s forwards,
+          boot-ring-shrink .5s ease-in-out 2.15s forwards,
+          boot-ring-spin .9s linear 2.65s infinite;
       }
       @keyframes boot-ring-draw { to { stroke-dashoffset: 0; } }
       @keyframes boot-ring-accel {
@@ -158,7 +161,7 @@
       .boot-logo .book {
         transform-origin: 180px 180px;
         will-change: transform;
-        animation: boot-book-open 1.4s cubic-bezier(.16,.84,.3,1) forwards;
+        animation: boot-book-open 1.4s cubic-bezier(.16,.84,.3,1) .3s both;
       }
       @keyframes boot-book-open {
         from { transform: scaleX(.148); } to { transform: scaleX(1); }
@@ -170,18 +173,18 @@
         fill: none; stroke: #b8d0ee; stroke-width: 8; stroke-linecap: round;
         stroke-dasharray: 80; stroke-dashoffset: 80;
       }
-      .boot-logo .tline-1 { animation: boot-tline .92s cubic-bezier(.16,.84,.3,1) .6s forwards; }
-      .boot-logo .tline-2 { animation: boot-tline .63s cubic-bezier(.16,.84,.3,1) .88s forwards; }
-      .boot-logo .tline-3 { animation: boot-tline .63s cubic-bezier(.16,.84,.3,1) 1.11s forwards; }
+      .boot-logo .tline-1 { animation: boot-tline .92s cubic-bezier(.16,.84,.3,1) .9s forwards; }
+      .boot-logo .tline-2 { animation: boot-tline .63s cubic-bezier(.16,.84,.3,1) 1.18s forwards; }
+      .boot-logo .tline-3 { animation: boot-tline .63s cubic-bezier(.16,.84,.3,1) 1.41s forwards; }
       @keyframes boot-tline { to { stroke-dashoffset: 0; } }
       /* App 名字動畫（v2.7.1）：Logo 下方淡入上浮，只用
-         opacity／transform 合成器動畫，0.95s 起 0.65s 定位 */
+         opacity／transform 合成器動畫，1.25s 起 0.65s 定位（v2.15.0 前置 0.3s 靜止後平移） */
       .boot-name {
         font-size: 26px; font-weight: 700; letter-spacing: .02em;
         color: #1c1c1e; opacity: 0;
         transform: translateY(10px) scale(.96);
         will-change: opacity, transform;
-        animation: boot-name-in .65s cubic-bezier(.16,.84,.3,1) .95s forwards;
+        animation: boot-name-in .65s cubic-bezier(.16,.84,.3,1) 1.25s forwards;
       }
       @media (prefers-color-scheme: dark) { .boot-name { color: #fff; } }
       @keyframes boot-name-in { to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -250,12 +253,12 @@
         讀咩 ReadMei 需要啟用 JavaScript 才能使用。它是免費的閱讀進度記錄 App：以書和單元記頁數、液體進度圖塊、番茄鐘、考試倒數配速，免註冊，紀錄只存在你的瀏覽器裡。
       </p>
     </noscript>
-    <script src="assets/analytics.js?v=2.14.0"></script>
+    <script src="assets/analytics.js?v=2.15.0"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <!-- defer：先讓載入動畫畫出首幀並開始播，程式解析不擋在
          動畫前面凍住它（v2.7.1）；defer 依文件順序執行，
          boot 看門狗仍先於 app.js 掛好錯誤偵測。 -->
-    <script defer src="assets/boot.js?v=2.14.0"></script>
-    <script defer src="assets/app.js?v=2.14.0"></script>
+    <script defer src="assets/boot.js?v=2.15.0"></script>
+    <script defer src="assets/app.js?v=2.15.0"></script>
   </body>
 </html>
