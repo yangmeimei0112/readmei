@@ -9,6 +9,82 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.21.1（2026-12-24）
+
+**繁體中文**
+
+- 載入動畫開頭「進度條還沒跑」的靜止起始
+  畫面由 1 秒改為 0.6 秒，整輪由 2.85 秒
+  縮短為 2.45 秒；繞圈等待、停回與交接
+  淡出不變。內容與 APK 殼同版 v2.21.1
+  （latestWeb／latestShell 皆 2.21.1），
+  APK 原生開場一併對齊 0.6 秒，本次需
+  更新 APK。統計圖表（v2.21.0）一併包含
+  在這版上線。
+
+**English**
+
+- The loading animation's opening still frame
+  (before the progress arc starts drawing) is
+  shortened from 1s to 0.6s, bringing one
+  round from 2.85s down to 2.45s; the spinning
+  wait, settle-back, and handover fade are
+  unchanged. Content and APK shell share
+  v2.21.1 (latestWeb/latestShell both
+  2.21.1); the APK native intro aligns to
+  0.6s as well, and this update requires a
+  new APK. The statistics charts (v2.21.0)
+  ship in this release too.
+
+---
+
+## v2.21.0（2026-12-24）
+
+**繁體中文**
+
+- 專注頁新增統計圖表（升級原「最近 7 天」卡）：
+  週／月切換，連續閱讀天數、本週（月）專注
+  與頁數大數字；週檢視專注長條＋閱讀頁數折線
+  同圖，月檢視熱力圖（深淺＝專注分鐘，點某天
+  看那天數字）；日均與跟上週／上月比較；
+  下方各書占比橫條（書自己的顏色，未分類灰色
+  放最後、其餘合併「其他」）；完全沒紀錄時
+  顯示空狀態引導，不顯示一排 0。
+- 統計的「週」改為週一到週日，跟閱讀頁
+  「本週閱讀」一致（以前專注頁是最近 7 天
+  滾動，數字會略有不同）。
+- 資料結構與備份格式不變，只放大 getState
+  彙總回傳範圍；純 div／SVG 不裝圖表套件，
+  不進開場路徑。內容更新（latestWeb 2.21.0），
+  APK 殼維持 2.20.1、不用下載 APK。
+
+**English**
+
+- Statistics charts on the Focus tab (upgrading
+  the old Last 7 Days card): week/month switch,
+  big numbers for reading streak, focus time
+  and pages; the week view combines focus bars
+  with a pages line, the month view is a
+  heatmap (shade = focus minutes, tap a day to
+  see its numbers); daily average and comparison
+  with last week/month; a by-book breakdown
+  below in each book's own colour (uncategorized
+  last in grey, the rest merged as Other); an
+  empty-state guide instead of a row of zeros
+  when there are no records yet.
+- A statistics "week" now runs Monday to
+  Sunday, matching This Week on the Reading
+  tab (the Focus tab previously used a rolling
+  last 7 days, so numbers may differ slightly).
+- Data structure and backup format unchanged;
+  only the getState aggregate range grew. Pure
+  div/SVG, no chart library, nothing added to
+  the boot path. Content update (latestWeb
+  2.21.0); APK shell stays 2.20.1, no APK
+  download needed.
+
+---
+
 ## v2.20.1（2026-12-24）
 
 **繁體中文**
