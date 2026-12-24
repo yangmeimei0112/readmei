@@ -9,6 +9,55 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.17.0（2026-12-24）
+
+**繁體中文**
+
+- 載入動畫開頭「進度條還沒跑」的靜止起始畫面由
+  0.3 秒改為 1 秒：只有淺色軌道環、進度弧未開始、
+  書合起、文字線與名稱未出現，1 秒後銜接原本開場
+  （一輪 2.15 秒→2.85 秒）；繞圈等待、轉圈短弧、
+  停回與交接淡出不變。網頁靜態首屏、閘門、測試
+  載入動畫與 APK 原生層一致。
+- 內容與 APK 殼同版 v2.17.0（需更新 APK）。
+
+**English**
+
+- The loading animation's opening still frame — the
+  progress bar has not started yet — now lasts 1s
+  instead of 0.3s: only the pale track ring shows, the
+  progress arc has not begun, the book stays closed,
+  and the text lines and name have not appeared. After
+  1s the original intro plays (one round 2.15s →
+  2.85s); the spinning wait, short-arc spinner,
+  settle-back, and handover fade are unchanged.
+  Consistent across the static boot screen, the gate,
+  the test animation, and the native APK.
+- Content and APK shell both v2.17.0 (APK update required).
+
+---
+
+## v2.16.0（2026-12-24）
+
+**繁體中文**
+
+- 書架分頁模式的頁碼列固定在滿頁 3 本書底下的位置：
+  最後一頁只有 2 本（或 1 本）時，下方留白補滿到
+  3 本的高度，頁碼不再往上移，換頁時不再閃動。
+- 內容更新 v2.16.0，APK 殼維持 v2.15.0，不用下載 APK。
+
+**English**
+
+- In paged bookshelf mode, the page-number row now stays
+  fixed below a full page of 3 books: when the last page
+  has only 2 books (or 1), blank space fills the height
+  of 3 books, so the page numbers no longer move up or
+  flicker when changing pages.
+- Content update v2.16.0; APK shell stays v2.15.0,
+  no APK download needed.
+
+---
+
 ## v2.15.0（2026-12-24）
 
 **繁體中文**
