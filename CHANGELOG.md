@@ -9,6 +9,36 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.21.2（2026-12-24）
+
+**繁體中文**
+
+- 修復載入與更新動畫中 Logo 的書被外環
+  蓋住：繪製順序改為軌道環→漸層環→書，
+  書永遠在最上層（APK 原生開場／更新動畫
+  與網頁版一致），動畫外觀與時間（開頭
+  靜止 0.6 秒、整輪 2.45 秒、繞圈、停回、
+  交接）不變。內容與 APK 殼同版 v2.21.2
+  （latestWeb／latestShell 皆 2.21.2），
+  本次需更新 APK。
+
+**English**
+
+- Fixed the book in the logo being covered
+  by the outer ring during the loading and
+  update animations: draw order is now track
+  ring → gradient ring → book, so the book
+  always stays on top (APK native intro /
+  update animation and web alike). Look and
+  timing (0.6s opening still frame, 2.45s
+  per round, spinning wait, settle-back,
+  handover) are unchanged. Content and APK
+  shell share v2.21.2 (latestWeb/latestShell
+  both 2.21.2); this update requires a new
+  APK.
+
+---
+
 ## v2.21.1（2026-12-24）
 
 **繁體中文**
