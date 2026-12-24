@@ -104,8 +104,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="讀咩" />
     <title>讀咩 ReadMei（網頁版）</title>
-    <link rel="preload" as="script" href="assets/app.js?v=2.19.0" />
-    <link rel="stylesheet" href="assets/app.css?v=2.19.0" />
+    <link rel="preload" as="script" fetchpriority="low" href="assets/app.js?v=2.20.0" />
+    <link rel="stylesheet" href="assets/app.css?v=2.20.0" />
     <style>
       /* 載入畫面（App 啟動前）：與 App 同色票，避免白閃 */
       body { margin: 0; background: #f2f2f7; }
@@ -330,12 +330,53 @@
         讀咩 ReadMei 需要啟用 JavaScript 才能使用。它是免費的閱讀進度記錄 App：以書和單元記頁數、液體進度圖塊、番茄鐘、考試倒數配速，免註冊，紀錄只存在你的瀏覽器裡。
       </p>
     </noscript>
-    <script src="assets/analytics.js?v=2.19.0"></script>
+    <script defer src="assets/analytics.js?v=2.20.0"></script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <!-- defer：先讓載入動畫畫出首幀並開始播，程式解析不擋在
-         動畫前面凍住它（v2.7.1）；defer 依文件順序執行，
-         boot 看門狗仍先於 app.js 掛好錯誤偵測。 -->
-    <script defer src="assets/boot.js?v=2.19.0"></script>
-    <script defer src="assets/app.js?v=2.19.0"></script>
+    <!-- 動畫隔離（v2.20.0）：app.js 只 preload 下載、不立刻
+         執行；等開場播完、環進入轉圈（只剩 transform 旋轉，
+         合成器可獨立跑）才注入執行，1.5MB bundle 解析與
+         React 掛載不跟開場搶主執行緒（舊版 defer 仍在開場
+         中途解析執行，實測仍卡）。例外立即執行：APK 原生
+         接手（原生 render thread 已隔離，殼延後到轉圈才
+         載入頁面）、本工作階段已播過、減少動態效果；更新
+         模式等短弧縮好（轉圈開始＋0.5s）才執行。判定與
+         share-src/src/bootGateLogic.ts appLoadDelayMs 同步。
+         boot 看門狗（defer）先掛好錯誤偵測，注入的 app.js
+         載入失敗仍由看門狗捕捉（capture 監聽）。 -->
+    <script defer src="assets/boot.js?v=2.20.0"></script>
+    <script>
+      (function () {
+        function loadApp() {
+          var el = document.createElement("script");
+          el.src = "assets/app.js?v=2.20.0";
+          document.body.appendChild(el);
+        }
+        var delay = 0;
+        try {
+          var bridge = window.ReadMeiAndroid;
+          var nativeClaimed = !!(bridge
+            && typeof bridge.supportsNativeBoot === "function"
+            && bridge.supportsNativeBoot() === true);
+          var reduced = window.matchMedia
+            && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          var played = false;
+          try {
+            played = window.sessionStorage.getItem(
+              "readmei-boot-played-v1") === "1";
+          } catch (e) { /* 讀不到就照播開場 */ }
+          if (!nativeClaimed && !reduced && !played) {
+            if (document.documentElement.classList.contains("boot-update")) {
+              var elapsed = parseFloat(getComputedStyle(
+                document.documentElement).getPropertyValue(
+                "--boot-update-elapsed")) || 0;
+              delay = Math.max(0, 500 - elapsed * 1000);
+            } else {
+              delay = Math.max(0, 2850 - performance.now());
+            }
+          }
+        } catch (e) { delay = 0; }
+        window.setTimeout(loadApp, delay);
+      })();
+    </script>
   </body>
 </html>
