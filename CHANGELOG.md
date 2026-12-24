@@ -9,6 +9,35 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.15.0（2026-12-24）
+
+**繁體中文**
+
+- 載入動畫開頭加 0.3 秒「進度條還沒跑」的靜止起始畫面：
+  只有淺色軌道環可見，進度弧未開始畫、書維持合起、
+  文字線與名稱未出現；0.3 秒後原本開場動畫整體平移
+  銜接（一輪 1.85 秒→2.15 秒），繞圈等待、轉圈短弧、
+  停回與交接淡出（底 1.2 秒、停 0.4 秒、Logo 1.8 秒）
+  不變。網頁靜態首屏、閘門、測試載入動畫與 APK 原生層
+  一致。
+- 內容與 APK 殼同版 v2.15.0（需更新 APK）。
+
+**English**
+
+- The loading animation now opens with a 0.3s still starting
+  frame — the progress bar has not started yet: only the pale
+  track ring is visible, the progress arc has not begun
+  drawing, the book stays closed, and the text lines and name
+  have not appeared. After 0.3s the original intro plays,
+  shifted as a whole (one round 1.85s → 2.15s); the spinning
+  wait, short-arc spinner, settle-back, and handover fade
+  (background 1.2s, pause 0.4s, Logo 1.8s) are unchanged.
+  Consistent across the static boot screen, the gate, the test
+  animation, and the native APK.
+- Content and APK shell both v2.15.0 (APK update required).
+
+---
+
 ## v2.14.0（2026-12-24）
 
 **繁體中文**
