@@ -104,8 +104,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="讀咩" />
     <title>讀咩 ReadMei（網頁版）</title>
-    <link rel="preload" as="script" fetchpriority="low" href="assets/app.js?v=2.21.2" />
-    <link rel="stylesheet" href="assets/app.css?v=2.21.2" />
+    <link rel="preload" as="script" fetchpriority="low" href="assets/app.js?v=2.21.3" />
+    <link rel="stylesheet" href="assets/app.css?v=2.21.3" />
     <style>
       /* 載入畫面（App 啟動前）：與 App 同色票，避免白閃 */
       body { margin: 0; background: #f2f2f7; }
@@ -243,7 +243,7 @@
       }
     </style>
     <!-- 更新動畫標記判定：外部檔 assets/boot-head.js（CSP 禁內嵌腳本，v2.20.1） -->
-    <script src="assets/boot-head.js?v=2.21.2"></script>
+    <script src="assets/boot-head.js?v=2.21.3"></script>
   </head>
   <body>
     <div data-app-root="">
@@ -291,7 +291,7 @@
         讀咩 ReadMei 需要啟用 JavaScript 才能使用。它是免費的閱讀進度記錄 App：以書和單元記頁數、液體進度圖塊、番茄鐘、考試倒數配速，免註冊，紀錄只存在你的瀏覽器裡。
       </p>
     </noscript>
-    <script defer src="assets/analytics.js?v=2.21.2"></script>
+    <script defer src="assets/analytics.js?v=2.21.3"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <!-- 動畫隔離（v2.20.0，v2.20.1 loader 改放外部 boot.js，CSP 禁內嵌腳本）：app.js 只 preload 下載、不立刻
          執行；等開場播完、環進入轉圈（只剩 transform 旋轉，
@@ -304,6 +304,6 @@
          share-src/src/bootGateLogic.ts appLoadDelayMs 同步。
          boot 看門狗（defer）先掛好錯誤偵測、再延後注入 app.js，
          載入失敗仍由看門狗捕捉（capture 監聽）。 -->
-    <script defer src="assets/boot.js?v=2.21.2"></script>
+    <script defer src="assets/boot.js?v=2.21.3"></script>
   </body>
 </html>
