@@ -49,6 +49,9 @@
 | 檔案 | 用途 |
 |---|---|
 | `settings.tsx` | 設定頁：語言／字體／外觀／資料／關於／回饋 |
+| `settingsIcons.tsx` | 設定各列專屬圖示（方案 A 主題色底、灰色例外，v2.13.0） |
+| `versionCheck.ts`、`versionCheckSection.tsx` | 設定版本檢查（內容／APK 目前與最新、同步／更新按鈕） |
+| `devTest.ts`、`devTestSection.tsx` | 開發者測試：連點版本號、密碼雜湊、裝置預覽（v2.9.0） |
 | `i18n.tsx` | 六語言文案字典與翻譯 |
 | `privacyContent.ts` | 隱私權政策全文（六語言） |
 | `termsContent.ts` | 使用條款全文（六語言） |
@@ -71,7 +74,7 @@
 |---|---|
 | `feedbackWeb.ts` | 網頁版回饋送出＋Turnstile（網頁版專屬） |
 | `errorReport.ts` | 錯誤自動回報偵測與佇列（網頁版專屬） |
-| `errorCodes.ts` | 錯誤碼目錄（45 碼，999 未知） |
+| `errorCodes.ts` | 錯誤碼目錄（57 碼，999 未知） |
 | `api/feedback.js`、`lib/feedback-core.js` | 回饋 API（Vercel＋Neon） |
 | `lib/error-codes.js` | 錯誤碼伺服器鏡像 |
 | `docs/ERROR-CODES.md` | 錯誤碼對照表 |
@@ -83,6 +86,30 @@
 | `cloudBackupSection.tsx` | 設定頁雲端備份區塊與彈窗（網頁版專屬） |
 | `api/backup.js`、`lib/backup-core.js` | 雲端備份 API（密文儲存、限流、額度提醒） |
 | `docs/CLOUD-BACKUP.md` | 雲端備份說明與環境變數 |
+
+### NFC 移轉（v2.5.0）
+| 檔案 | 用途 |
+|---|---|
+| `nfcTransfer.ts` | 原生橋接合約、payload 剔密鑰、接收預覽解析、錯誤對應、QR 自行編碼（client 鏡像） |
+| `nfcTransferSection.tsx` | 設定頁 NFC 移轉區塊與傳送／接收流程（網頁版專屬，僅 APK 顯示） |
+
+### 本機通知（v2.7.0，網頁版專屬）
+| 檔案 | 用途 |
+|---|---|
+| `notifications.ts` | 通知設定（本機保存）、排程計算（每日／考試／番茄鐘／備份／彙整／更新／安靜時段）、原生橋接對接 |
+| `notificationScheduler.ts` | 資料變動自動重算整包交給殼（debounce） |
+| `notificationSection.tsx` | 設定頁「通知」區塊（APK 完整／舊殼更新說明／非 APK 說明） |
+
+### 載入動畫（v2.6.3 起）
+| 檔案 | 用途 |
+|---|---|
+| `bootLogo.tsx` | Logo 動畫元件（環／書／文字線／名稱，逐幀定版） |
+| `bootGate.tsx`、`bootGateLogic.ts` | 載入閘門：開場播完進轉圈才掛載 App＋預載（v2.20.0 動畫隔離，bundle 執行延後判定 appLoadDelayMs）、沒載好轉圈短弧、載好滑停回 Logo、交接淡出 |
+| `animationPriority.ts` | 非核心初始化延後到動畫結束（readmei-boot-done 事件）後空閒時執行 |
+| `bootRingSpin.ts` | 繞圈／停回角度控制器（WAAPI transform） |
+| `loadingAnimationTest.tsx` | 設定「測試載入動畫」暫時按鈕（使用者說移除才移除） |
+| `index.html` 靜態 boot | 網站首屏同一套動畫（visually-hidden 介紹＋JSON-LD 勿動） |
+| APK `BootSplashView.java` | 原生層開場／更新動畫（SurfaceView 專用繪製執行緒，v2.20.0；`readmei-apk/app-src/`，橋接 supportsNativeBoot/nativeBootReady/requestUpdateBoot） |
 
 ### 更新／PWA／APK（網頁版專屬）
 | 檔案 | 用途 |
@@ -112,3 +139,14 @@
 - `share-src/tests/`：網頁版（i18n、雲端備份加密、資料安全等）
 - `tests/`：主版邏輯＋回饋／備份 API（mock DB）
 - 跑法：`bun test tests`（各目錄內）
+
+## 檔案存放位置（2026-12-24 整理）
+
+- 現役原始碼：`workspace/readmei-github/`（share-src 為準，client/src 為舊鏡像）、
+  `workspace/readmei-apk/`（含 signing 金鑰，勿刪）、`workspace/reading-widget-android/`（工具鏈）。
+- 交付成品：`workspace/your_files/apk/`（各版 APK，最新版也在此）、`your_files/promo/`
+  （宣傳影片 mp4 與腳本）、`your_files/plans/`（企劃書）、`your_files/reports/`（報告／模擬）。
+- 封存備案：`workspace/archive/readmei/`（舊宣傳逐幀 `promo-frames/*.tar.zst` 逐版壓縮、
+  `deploy/` 舊部署包、`misc/` 散檔）；還原用 `tar --zstd -xf <檔>`。
+- APK 打包輸出到 `your_files/apk/readmei-v<版號>.apk`，再複製到兩處 `download/`
+  （固定名 `readmei.apk` 為網站下載路徑）；download 只留最新版＋固定名，舊版在 your_files/apk。
