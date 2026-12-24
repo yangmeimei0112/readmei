@@ -9,6 +9,44 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.21.3（2026-12-24）
+
+**繁體中文**
+
+- 載入完成標準新增一項：選定字體不只等
+  Google Fonts CSS 下載完，還要等首頁用到
+  的 woff2 切片（依實際字重、介面字＋書名
+  樣本）真的載好才揭露，進 App 後字不再
+  閃一下換樣。等待只在開場播完進轉圈後
+  進行（動畫隔離不變），全程非同步、不做
+  版面量測；切片最多等約 6 秒、字體總等待
+  上限 12 秒，逾時放行。系統字體跳過，
+  其他字體／圖示／版號／統計維持不等。
+  內容 v2.21.3、殼維持 2.21.2
+  （latestWeb 2.21.3／latestShell 2.21.2），
+  不用下載 APK。
+
+**English**
+
+- The loading-complete standard gains one
+  item: the chosen font now waits not only
+  for its Google Fonts CSS but for the woff2
+  slices the home screen uses (actual
+  weights, UI text + book-title sample), so
+  text no longer flashes and swaps after
+  entering. The wait runs only after the
+  intro, while the ring spins (animation
+  isolation unchanged), fully asynchronously
+  with no layout measurement; slices wait at
+  most ~6s and total font wait is capped at
+  12s. System font is skipped; other fonts,
+  icons, version check and analytics still
+  do not block. Content v2.21.3, shell stays
+  2.21.2 (latestWeb 2.21.3 / latestShell
+  2.21.2); no APK download needed.
+
+---
+
 ## v2.21.2（2026-12-24）
 
 **繁體中文**
