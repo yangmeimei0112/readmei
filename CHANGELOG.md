@@ -9,6 +9,81 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.19.0（2026-12-24）
+
+**繁體中文**
+
+- 新增更新動畫（六階段）：按「立即更新」或設定
+  「同步到最新版」時，Logo 先在原畫面上浮現、
+  背景變黑、環縮成短弧轉圈並顯示「正在更新
+  版本」，轉圈建立後才在黑畫面底下套用新版與
+  重新載入；載好後環停回正確位置、文字換回
+  「讀咩 ReadMei」，再淡出回到更新前的頁面。
+  套用失敗會淡回原畫面並顯示失敗提示，不假完成。
+  Android APK 由原生層播放同一套更新動畫，
+  網頁版／PWA／舊殼由網頁覆蓋層播放。
+- 動畫優先：開場與更新動畫期間，資料預載與
+  非核心初始化延後到動畫首幀／轉圈建立後才
+  開始，不跟動畫搶效能。
+- 內容與 APK 殼同版 v2.19.0（需更新 APK）。
+
+**English**
+
+- New six-stage update animation: tapping
+  "Update Now" or Settings → "Sync to Latest"
+  first raises the Logo over the current screen,
+  fades the background to black, and shrinks the
+  ring into a short spinning arc labeled
+  "Updating to the new version"; only once the
+  spinner is up does the new version apply and
+  reload underneath the black screen. When
+  loading finishes, the ring settles back into
+  place, the text swaps back to "讀咩 ReadMei",
+  and the screen fades back to where you were.
+  If applying fails, it fades back and shows the
+  failure notice instead of pretending to finish.
+  The Android APK plays the same animation
+  natively; web, PWA, and older shells use the
+  web overlay.
+- Animation-first loading: during the intro and
+  update animations, data preloading and non-core
+  setup wait until the first animation frame /
+  spinner is on screen, so they never compete
+  with the animation.
+- Content and APK shell both v2.19.0
+  (APK update required).
+
+---
+
+## v2.18.0（2026-12-24）
+
+**繁體中文**
+
+- 設定每一列的圖示改用 Lucide 圖示庫（lucide.dev，
+  ISC 授權）：同一家族、同一線寬，大眾熟悉造型；
+  底色維持方案 A 柔和主題色底，灰色例外與危險
+  紅圖不變。AirDrop 保留自繪官方三圈造型；
+  傾斜感應圖示改為手機搖晃（傾斜手機＋搖晃線），
+  與通知「震動」直立圖示區分。
+- 內容更新 v2.18.0，APK 殼維持 v2.17.0，
+  不用下載 APK。
+
+**English**
+
+- Every Settings row icon now uses the Lucide icon
+  library (lucide.dev, ISC license): one family, one
+  stroke width, familiar shapes. Backgrounds keep the
+  soft theme-color style, with the same gray exceptions
+  and red danger icons. AirDrop keeps its hand-drawn
+  official three-ring shape; the tilt sensing icon is
+  now a shaking phone (tilted phone with shake lines),
+  distinct from the upright vibration icon in
+  Notifications.
+- Content update v2.18.0; APK shell stays v2.17.0,
+  no APK download needed.
+
+---
+
 ## v2.17.0（2026-12-24）
 
 **繁體中文**
