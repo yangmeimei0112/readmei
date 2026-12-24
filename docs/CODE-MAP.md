@@ -105,6 +105,7 @@
 |---|---|
 | `bootLogo.tsx` | Logo 動畫元件（環／書／文字線／名稱，逐幀定版） |
 | `bootGate.tsx`、`bootGateLogic.ts` | 載入閘門：開場播完進轉圈才掛載 App＋預載（v2.20.0 動畫隔離，bundle 執行延後判定 appLoadDelayMs）、沒載好轉圈短弧、載好滑停回 Logo、交接淡出 |
+| `assets/boot.js`、`assets/boot-head.js` | 啟動看門狗＋主程式延後注入（boot.js，判定同 appLoadDelayMs）／更新標記判定（boot-head.js，head 同步）；正式站 CSP 禁內嵌腳本，index.html 不得放可執行內嵌 script（v2.20.1，tests/bootLoaderCsp.test.ts 守門） |
 | `animationPriority.ts` | 非核心初始化延後到動畫結束（readmei-boot-done 事件）後空閒時執行 |
 | `bootRingSpin.ts` | 繞圈／停回角度控制器（WAAPI transform） |
 | `loadingAnimationTest.tsx` | 設定「測試載入動畫」暫時按鈕（使用者說移除才移除） |
