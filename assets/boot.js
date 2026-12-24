@@ -217,7 +217,7 @@
               "--boot-update-elapsed")) || 0;
             delay = Math.max(0, 500 - elapsed * 1000);
           } else {
-            delay = Math.max(0, 2850 - performance.now());
+            delay = Math.max(0, 2450 - performance.now());
           }
         }
       } catch (e) { delay = 0; }
