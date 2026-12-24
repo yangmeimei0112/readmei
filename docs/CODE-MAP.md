@@ -40,6 +40,7 @@
 | 檔案 | 用途 |
 |---|---|
 | `focus.tsx` | 番茄鐘、六款樣式、專注紀錄 |
+| `focusStats.tsx`、`stats.ts` | 專注頁統計圖表（v2.21.0）：週／月切換、長條＋折線、月熱力圖、各書占比、空狀態；stats.ts 純邏輯（週一到週日、彙總、占比合併），資料來自 getState 的 statsDaily／statsByBook，tests/stats.test.ts |
 | `timerStyleSwipe.ts` | 番茄鐘樣式滑動切換（網頁版） |
 | `pomodoroNav.ts` | 閱讀頁番茄鐘狀態導覽（網頁版） |
 | `streamMusic.tsx` | YouTube 串流音樂 |
@@ -103,7 +104,7 @@
 ### 載入動畫（v2.6.3 起）
 | 檔案 | 用途 |
 |---|---|
-| `bootLogo.tsx` | Logo 動畫元件（環／書／文字線／名稱，逐幀定版） |
+| `bootLogo.tsx` | Logo 動畫元件（環／書／文字線／名稱，逐幀定版）；圖層順序 ring-track→ring→book→tline，書永遠在環之上（v2.21.2，tests/bootLogoLayer.test.ts 守門；APK BootSplash 同順序） |
 | `bootGate.tsx`、`bootGateLogic.ts` | 載入閘門：開場播完進轉圈才掛載 App＋預載（v2.20.0 動畫隔離，bundle 執行延後判定 appLoadDelayMs）、沒載好轉圈短弧、載好滑停回 Logo、交接淡出 |
 | `assets/boot.js`、`assets/boot-head.js` | 啟動看門狗＋主程式延後注入（boot.js，判定同 appLoadDelayMs）／更新標記判定（boot-head.js，head 同步）；正式站 CSP 禁內嵌腳本，index.html 不得放可執行內嵌 script（v2.20.1，tests/bootLoaderCsp.test.ts 守門） |
 | `animationPriority.ts` | 非核心初始化延後到動畫結束（readmei-boot-done 事件）後空閒時執行 |
