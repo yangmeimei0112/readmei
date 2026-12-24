@@ -104,8 +104,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="讀咩" />
     <title>讀咩 ReadMei（網頁版）</title>
-    <link rel="preload" as="script" href="assets/app.js?v=2.13.0" />
-    <link rel="stylesheet" href="assets/app.css?v=2.13.0" />
+    <link rel="preload" as="script" href="assets/app.js?v=2.14.0" />
+    <link rel="stylesheet" href="assets/app.css?v=2.14.0" />
     <style>
       /* 載入畫面（App 啟動前）：與 App 同色票，避免白閃 */
       body { margin: 0; background: #f2f2f7; }
@@ -138,16 +138,22 @@
         animation:
           boot-ring-draw 1.5s cubic-bezier(.16,.84,.3,1) forwards,
           boot-ring-accel .5s cubic-bezier(.333,0,.667,.333) 1.85s forwards,
-          boot-ring-spin 1.2s linear 2.35s infinite;
+          boot-ring-shrink .5s ease-in-out 1.85s forwards,
+          boot-ring-spin .9s linear 2.35s infinite;
       }
       @keyframes boot-ring-draw { to { stroke-dashoffset: 0; } }
       @keyframes boot-ring-accel {
         from { transform: rotate(-80deg); }
-        to { transform: rotate(-5deg); }
+        to { transform: rotate(20deg); }
+      }
+      /* 沒載好縮成網站轉圈短弧（100 度，dash 283）快速繞 */
+      @keyframes boot-ring-shrink {
+        from { stroke-dasharray: 758 1018; }
+        to { stroke-dasharray: 283 1018; }
       }
       @keyframes boot-ring-spin {
-        from { transform: rotate(-5deg); }
-        to { transform: rotate(355deg); }
+        from { transform: rotate(20deg); }
+        to { transform: rotate(380deg); }
       }
       .boot-logo .book {
         transform-origin: 180px 180px;
@@ -244,12 +250,12 @@
         讀咩 ReadMei 需要啟用 JavaScript 才能使用。它是免費的閱讀進度記錄 App：以書和單元記頁數、液體進度圖塊、番茄鐘、考試倒數配速，免註冊，紀錄只存在你的瀏覽器裡。
       </p>
     </noscript>
-    <script src="assets/analytics.js?v=2.13.0"></script>
+    <script src="assets/analytics.js?v=2.14.0"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <!-- defer：先讓載入動畫畫出首幀並開始播，程式解析不擋在
          動畫前面凍住它（v2.7.1）；defer 依文件順序執行，
          boot 看門狗仍先於 app.js 掛好錯誤偵測。 -->
-    <script defer src="assets/boot.js?v=2.13.0"></script>
-    <script defer src="assets/app.js?v=2.13.0"></script>
+    <script defer src="assets/boot.js?v=2.14.0"></script>
+    <script defer src="assets/app.js?v=2.14.0"></script>
   </body>
 </html>
