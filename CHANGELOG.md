@@ -24,9 +24,18 @@ first. The v1 entries are condensed from the in-app work log
   （繁英）與 CODE-MAP：`apk-version.json`
   永遠最後上傳（index 之後），它是公布
   最新版號的開關，全部上完才傳。
-- 內容 v2.22.1、APK 殼維持 v2.22.0
-  （latestWeb 2.22.1／latestShell 2.22.0），
-  不用下載 APK。
+- 修復 APK 殼版號漏改：v2.22.0 的
+  ErrorReporter.SHELL_VERSION 停在 2.21.2，
+  UA 仍報舊版，更新完仍被叫重複更新。
+  殼重打包對齊 v2.22.1（versionCode
+  22201、SHELL_VERSION 2.22.1），
+  build-apk.sh 改讀 manifest 版號不寫死，
+  新增守門測試 shellVersion.test.ts 確保
+  SHELL_VERSION＝manifest versionName＝
+  apk-version latestShellVersion。
+- 內容與 APK 殼同版 v2.22.1
+  （latestWeb 2.22.1／latestShell 2.22.1），
+  本次需更新 APK。
 
 **English**
 
@@ -46,9 +55,21 @@ first. The v1 entries are condensed from the in-app work log
   (after index) — it is the switch that publishes
   the latest version, so it goes up only once
   everything else is deployed.
-- Content v2.22.1, APK shell stays v2.22.0
-  (latestWeb 2.22.1 / latestShell 2.22.0);
-  no APK download needed.
+- Fixed a missed APK shell version bump:
+  v2.22.0 shipped with
+  ErrorReporter.SHELL_VERSION still at 2.21.2,
+  so the UA reported the old shell and the
+  update notice kept repeating after updating.
+  Shell repackaged as v2.22.1 (versionCode
+  22201, SHELL_VERSION 2.22.1); build-apk.sh
+  now reads the version from the manifest
+  instead of hardcoding it, and a guard test
+  (shellVersion.test.ts) enforces
+  SHELL_VERSION = manifest versionName =
+  apk-version latestShellVersion.
+- Content and APK shell both v2.22.1
+  (latestWeb 2.22.1 / latestShell 2.22.1);
+  an APK update is needed this time.
 
 ---
 
