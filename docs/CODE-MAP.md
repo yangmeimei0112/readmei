@@ -91,8 +91,9 @@
 ### NFC 移轉（v2.5.0）
 | 檔案 | 用途 |
 |---|---|
-| `nfcTransfer.ts` | 原生橋接合約、payload 剔密鑰、接收預覽解析、錯誤對應、QR 自行編碼（client 鏡像） |
-| `nfcTransferSection.tsx` | 設定頁 NFC 移轉區塊與傳送／接收流程（網頁版專屬，僅 APK 顯示） |
+| `nfcTransfer.ts` | 原生橋接合約（含 v2.22.0 防呆 warning 事件）、payload 剔密鑰、接收預覽解析、錯誤對應、QR 自行編碼、防呆判定純函式（雜湊比大小／RSSI 門檻／停滯／頁面飛行節奏，client 鏡像） |
+| `nfcTransferSection.tsx` | 設定頁 NFC 移轉區塊與傳送／接收流程（網頁版專屬，僅 APK 顯示）；v2.22.0 兩邊都傳送琥珀提示卡＋一鍵切接收、12 秒溫和提示、等待→配對→傳送→完成同一 SVG 不卸載連續變換、資料頁弧線飛＋進度環／文字線＋速度連動 |
+| APK `NfcTransferManager.java` | NFC 移轉原生核心（HCE＋BLE GATT 加密傳輸）；v2.22.0 傳送等待 BLE 掃描偵測對方傳送廣播（RSSI ≥ −65 持續 1.5s、雜湊比大小指定一邊改接收、掃描權限選用拒絕不擋傳送，`readmei-apk/app-src/`） |
 
 ### 本機通知（v2.7.0，網頁版專屬）
 | 檔案 | 用途 |
@@ -101,7 +102,7 @@
 | `notificationScheduler.ts` | 資料變動自動重算整包交給殼（debounce） |
 | `notificationSection.tsx` | 設定頁「通知」區塊（APK 完整／舊殼更新說明／非 APK 說明） |
 
-### 載入動畫（v2.6.3 起）
+### 載入動畫（v2.6.3 起；v2.22.0 開頭靜止 0.4s／整輪 2.25s 四處對齊，tests/bootTiming.test.ts 守門）
 | 檔案 | 用途 |
 |---|---|
 | `bootLogo.tsx` | Logo 動畫元件（環／書／文字線／名稱，逐幀定版）；圖層順序 ring-track→ring→book→tline，書永遠在環之上（v2.21.2，tests/bootLogoLayer.test.ts 守門；APK BootSplash 同順序） |
