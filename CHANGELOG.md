@@ -9,6 +9,49 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.22.1（2026-12-25）
+
+**繁體中文**
+
+- 更新通知保險：跳出「立即更新」前先確認
+  新版主程式真的部署完成（index 引用的
+  app.js 版號與 app.js 內容版號都吻合）
+  才通知；部署半套時不通知、等下次開啟
+  再檢查，修復更新完又被叫更新同一個
+  版本的問題。驗證通過的版號不重複下載
+  主程式驗證（串流讀取、找到版號即停）。
+- 部署順序規則寫入 docs/REPO-GUIDE.md
+  （繁英）與 CODE-MAP：`apk-version.json`
+  永遠最後上傳（index 之後），它是公布
+  最新版號的開關，全部上完才傳。
+- 內容 v2.22.1、APK 殼維持 v2.22.0
+  （latestWeb 2.22.1／latestShell 2.22.0），
+  不用下載 APK。
+
+**English**
+
+- Update notice safeguard: before showing
+  "Update now", the app verifies the new main
+  program is really deployed (the app.js version
+  referenced by index and the version inside
+  app.js both match). Mid-deployment it stays
+  silent and re-checks next launch, fixing the
+  notice asking to update to the same version
+  again right after updating. A verified version
+  is not re-downloaded for re-verification
+  (streamed read, stops once the version is found).
+- Deployment order rule documented in
+  docs/REPO-GUIDE.md (zh/en) and CODE-MAP:
+  `apk-version.json` is always uploaded last
+  (after index) — it is the switch that publishes
+  the latest version, so it goes up only once
+  everything else is deployed.
+- Content v2.22.1, APK shell stays v2.22.0
+  (latestWeb 2.22.1 / latestShell 2.22.0);
+  no APK download needed.
+
+---
+
 ## v2.22.0（2026-12-25）
 
 **繁體中文**
