@@ -11,7 +11,7 @@ APK 更新流程與版本統一原則，方便之後整理與查詢資料。
 
 | 路徑 | 用途 |
 |---|---|
-| `index.html` | 網頁版入口頁，載入 `assets/` 資產；部署時最後上傳 |
+| `index.html` | 網頁版入口頁，載入 `assets/` 資產；部署時倒數第二上傳（只在 `apk-version.json` 之前） |
 | `assets/app.js` | 網頁版主程式 bundle（IIFE 打包，勿手改） |
 | `assets/app.css` | 網頁版樣式（建置產物，勿手改） |
 | `assets/boot.js` | 啟動看門狗：判定啟動成功、顯示實際錯誤 |
@@ -51,9 +51,15 @@ APK 更新流程與版本統一原則，方便之後整理與查詢資料。
 
 1. Vercel 專案 `readmei` 已連結本 repo，push `main` 自動部署
    read-mei.vercel.app，不需手動部署。
-2. 上傳順序：**先資產、最後 `index.html`**
-   （assets → download/apk 與根目錄設定檔 → index.html），
-   避免部署途中首頁引用到未更新的資產。
+2. 上傳順序：**先資產、再 `index.html`、`apk-version.json` 永遠最後**
+   （assets → download/apk 與根目錄設定檔 → `sw.js` → 文件 →
+   `index.html` → **`apk-version.json` 最後**）。
+   `apk-version.json` 是對外公布「最新版號」的開關：它一上線，
+   舊版使用者就會看到更新通知，所以必須等主程式、index、APK
+   全部上完才傳，否則部署半套時使用者按更新、重載仍是舊版，
+   通知會再跳出來叫他更新同一個版本（v2.22.1 起 App 端另有
+   保險：通知前先驗證 index 與 app.js 版號吻合才通知；
+   部署順序與保險兩層都要守）。
 3. 網頁版 bundle 必須 **IIFE（或 ESM）隔離打包**
    （`share-src/build.mjs` 的 Bun `format: "iife"`），
    頂層變數不可掛上 `window`（v2.0.5 `window.va` 撞名教訓）。
@@ -116,7 +122,7 @@ version-unification principle, for easier organization and lookup later.
 
 | Path | Purpose |
 |---|---|
-| `index.html` | Web-version entry page; loads `assets/`; uploaded last when deploying |
+| `index.html` | Web-version entry page; loads `assets/`; uploaded second-to-last when deploying (only before `apk-version.json`) |
 | `assets/app.js` | Web-version main bundle (IIFE; do not hand-edit) |
 | `assets/app.css` | Web-version styles (build artifact; do not hand-edit) |
 | `assets/boot.js` | Startup watchdog: judges startup success, shows real errors |
@@ -152,9 +158,18 @@ and can be ignored when organizing.
 
 1. The Vercel project `readmei` is connected to this repo; pushing to
    `main` auto-deploys read-mei.vercel.app. No manual deployment needed.
-2. Upload order: **assets first, `index.html` last**
-   (assets → download/apk and root config files → index.html), so the
-   homepage never references not-yet-updated assets mid-deploy.
+2. Upload order: **assets first, then `index.html`, and
+   `apk-version.json` always last**
+   (assets → download/apk and root config files → `sw.js` → docs →
+   `index.html` → **`apk-version.json` last**).
+   `apk-version.json` is the switch that publishes the "latest
+   version": once it is live, old-version users see the update
+   notice, so it must go up only after the main program, index, and
+   APK are all deployed — otherwise a mid-deploy user taps update,
+   reloads into the old version, and gets asked to update to the
+   same version again. (Since v2.22.1 the app also safeguards this:
+   it verifies the index and app.js versions match before notifying.
+   Keep both layers.)
 3. The web bundle must be **IIFE- (or ESM-) isolated**
    (Bun `format: "iife"` in `share-src/build.mjs`); top-level variables
    must not leak onto `window` (the v2.0.5 `window.va` collision lesson).
