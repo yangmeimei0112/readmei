@@ -9,6 +9,99 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.22.0（2026-12-25）
+
+**繁體中文**
+
+- 載入開頭靜止 0.6 → 0.4 秒，整輪
+  2.45 → 2.25 秒，四處對齊（index 靜態
+  boot、theme.css、bootGateLogic
+  BOOT_ANIMATION_MS=2250、APK 原生
+  BootSplash INTRO_DELAY_MS=400），
+  動畫優先原則不變。
+- NFC 兩邊都按「傳送資料」防呆：傳送端
+  等待時同時 BLE 掃描讀咩傳送廣播
+  （RSSI ≥ −65 dBm 持續 1.5 秒判定，
+  廣播格式不變、舊版對方也偵測得到），
+  彈窗內滑入琥珀提示卡（橘色上箭頭徽章
+  ＋波紋撞回動畫）；系統依一次性編號
+  雜湊比大小指定一邊「這支改按接收
+  資料」（一鍵切換）／另一邊保持傳送，
+  廣播消失自動收起，繼續等待可手動收起。
+  掃描權限選用：拒絕傳送照常、改靠
+  12 秒溫和提示（傳送／接收兩版，涵蓋
+  兩邊都接收；QR 備援仍在 20 秒）。
+  不新增錯誤碼、不送錯誤回報；隱私政策
+  補掃描說明（六語言）。
+- NFC 連接中→連接成功改為同一個 SVG
+  元件不卸載連續變換約 1.4 秒：手機停穩、
+  波紋收攏、中心點長成徽章（邊框藍轉
+  青綠）、勾勾一筆畫出、確認碼與按鈕
+  淡入上浮；傳送中、完成接續同一元件。
+- NFC 傳送中精細化：資料頁（圓角矩形＋
+  文字線）沿弧線飛、微傾斜落地縮小，
+  接收方向反向飛；傳送端進度環、接收端
+  文字線跟著百分比；飛行節奏依真實進度
+  速度連動，停滯 2 秒放慢＋軌道變淡＋
+  「傳送變慢了」提示；完成徽章長回打勾。
+  減少動態效果靜態顯示完成態。
+- 內容與 APK 殼同版 v2.22.0
+  （latestWeb／latestShell 皆 2.22.0，
+  versionCode 22200），需下載 APK。
+
+**English**
+
+- Loading opening still frame 0.6s → 0.4s,
+  one round 2.45s → 2.25s, aligned in all
+  four places (static index boot, theme.css,
+  bootGateLogic BOOT_ANIMATION_MS=2250,
+  native APK BootSplash INTRO_DELAY_MS=400);
+  the animation-first rule is unchanged.
+- NFC both-phones-sending foolproofing: while
+  waiting to send, the sender also BLE-scans
+  for ReadMei sending advertisements (RSSI
+  ≥ −65 dBm sustained 1.5s; advertisement
+  format unchanged, so older peers are
+  detected too) and slides an amber prompt
+  card into the sheet (orange up-arrow badges,
+  ripples bouncing back). The system compares
+  the one-time ID hashes and designates one
+  side to switch to Receive Data (one tap)
+  while the other keeps sending; the prompt
+  clears when the advertisement disappears,
+  and Keep Waiting dismisses it manually.
+  Scanning permission is optional: declining
+  keeps sending working, falling back to the
+  12-second gentle hint (send/receive versions,
+  covering both-phones-receiving; QR fallback
+  still at 20s). No new error code and no
+  error report; the privacy policy gains a
+  scanning note in all six languages.
+- NFC connecting → connected is now one SVG
+  component that never unmounts, morphing
+  continuously over ~1.4s: phones settle,
+  ripples gather in, the center dot grows
+  into a badge (border blue → teal), the
+  check draws itself, and the confirmation
+  code and buttons fade up; transferring and
+  done continue in the same component.
+- Finer NFC transferring: data pages (rounded
+  rectangle + text lines) fly along an arc,
+  tilting slightly and shrinking as they land,
+  reversed when receiving; the sender's
+  progress ring and receiver's text lines
+  follow the percentage; flight pace tracks
+  the real progress rate, and a 2-second stall
+  slows the pages, fades the track, and shows
+  a "transfer slowed down" hint; on completion
+  the badge grows back with its check. Reduced
+  motion shows the static end state.
+- Content and APK shell share v2.22.0
+  (latestWeb / latestShell both 2.22.0,
+  versionCode 22200); APK download required.
+
+---
+
 ## v2.21.3（2026-12-24）
 
 **繁體中文**
