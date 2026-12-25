@@ -121,7 +121,7 @@
 | `apkShellUpdate.ts` | APK 殼更新通知 |
 | `systemBars.ts` | 系統列顏色跟隨淺／深色 |
 | `widgetBridge.ts` | APK 桌面小工具橋接 |
-| `pwa.ts` | PWA 安裝、更新偵測、裝置資訊；更新通知保險（v2.22.1）：通知前驗證 index 的 app.js?v= 與 app.js 內容版號都吻合才通知，部署半套不通知（tests/updateVerify.test.ts）。部署順序規則：`apk-version.json` 永遠最後上傳（見 docs/REPO-GUIDE.md 部署流程） |
+| `pwa.ts` | PWA 安裝、更新偵測、裝置資訊；更新通知保險（v2.22.1）：通知前驗證 index 的 app.js?v= 與 app.js 內容版號都吻合才通知，部署半套不通知（tests/updateVerify.test.ts）。部署順序規則：`apk-version.json` 永遠最後上傳（見 docs/REPO-GUIDE.md 部署流程）。殼版號守門 tests/shellVersion.test.ts：SHELL_VERSION＝manifest versionName＝apk-version latestShellVersion，build-apk.sh 讀 manifest 不寫死（v2.22.1） |
 
 ## 常見修改去哪找
 
