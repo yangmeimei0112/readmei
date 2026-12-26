@@ -9,6 +9,48 @@ first. The v1 entries are condensed from the in-app work log
 
 ---
 
+## v2.22.2（2026-12-26）
+
+**繁體中文**
+
+- 文案修正：公開站首頁搜尋／分享說明、
+  JSON-LD、FAQ、靜態介紹與 noscript，
+  以及 App 內空狀態、網頁版提示、
+  安裝／資料說明、隱私摘要與隱私權
+  政策註記（六語言），舊的「只存在
+  瀏覽器」說法全數改為
+  預設本機＋可選雲端備份加密上傳
+  （伺服器只存密文）＋同步碼／密碼
+  還原＋沒開備份建議匯出。
+- 公開站 FAQ 小工具句改「可看目前
+  書名與進度」，移除未實測的 +1 宣傳句。
+- 內容 v2.22.2、殼維持 v2.22.1
+  （latestWeb 2.22.2／latestShell 2.22.1），
+  不用下載 APK。
+
+**English**
+
+- Wording fix: the public homepage search/share
+  descriptions, JSON-LD, FAQ, static intro and
+  noscript text, plus the in-app empty states,
+  web-version notes, install/data notes, privacy
+  summary and the privacy-policy note (six
+  languages) no longer use the old browser-only
+  wording that contradicted cloud backup.
+  They now say records stay on your device by
+  default, with optional cloud backup uploaded
+  encrypted (ciphertext only on the server) and
+  restored with a sync code or password, and
+  regular export recommended without it.
+- Public FAQ widget line now says widgets show
+  the current book title and progress; the
+  unverified "+1" claim is removed.
+- Content v2.22.2, shell stays v2.22.1
+  (latestWeb 2.22.2 / latestShell 2.22.1);
+  no APK download needed.
+
+---
+
 ## v2.22.1（2026-12-25）
 
 **繁體中文**
