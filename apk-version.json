@@ -1,6 +1,6 @@
 {
   "downloadUrl": "https://read-mei.vercel.app/download/readmei.apk",
   "latestShellVersion": "2.22.1",
-  "latestWebVersion": "2.22.1",
-  "releaseNotes": "新增 App 內更新：有新版時在 App 內下載並顯示進度，下載完成自動跳出安裝畫面，按一次確認就更新完成，不用再去下載資料夾找檔案（第一次需要允許讀咩安裝應用程式，畫面會引導你開啟）"
+  "latestWebVersion": "2.22.2",
+  "releaseNotes": "文案修正：紀錄預設只存在自己的裝置，可開啟雲端備份加密上傳、換裝置用同步碼或密碼還原；公開站小工具說明移除未實測的 +1 句。內容更新 v2.22.2，不用下載 APK（殼維持 v2.22.1）。"
 }
