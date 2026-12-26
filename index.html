@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="description" content="讀咩 ReadMei：記錄書本、單元與閱讀進度、考試倒數與專注時間。免註冊，可安裝到主畫面或桌面（iOS／Android／Mac／Windows）；紀錄只存在你的瀏覽器裡，換裝置不會同步，建議定期匯出備份。" />
+    <meta name="description" content="讀咩 ReadMei：記錄書本、單元與閱讀進度、考試倒數與專注時間。免註冊，可安裝到主畫面或桌面（iOS／Android／Mac／Windows）；紀錄預設只存在你的裝置裡，可開啟雲端備份：備份先加密才上傳，伺服器只存密文，換裝置用同步碼或密碼還原；沒開備份建議定期匯出。" />
     <link rel="canonical" href="https://read-mei.vercel.app/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="讀咩 ReadMei" />
     <meta property="og:title" content="讀咩 ReadMei｜記錄每一頁的閱讀進度" />
-    <meta property="og:description" content="以書和單元記錄閱讀頁數：液體進度圖塊、長按快速翻頁、六款番茄鐘、考試倒數配速、六語言。免註冊免費，資料只存在你的瀏覽器裡。" />
+    <meta property="og:description" content="以書和單元記錄閱讀頁數：液體進度圖塊、長按快速翻頁、六款番茄鐘、考試倒數配速、六語言。免註冊免費，紀錄預設只存在你的裝置裡，可開啟加密雲端備份、換裝置還原。" />
     <meta property="og:url" content="https://read-mei.vercel.app/" />
     <meta property="og:image" content="https://read-mei.vercel.app/icon-512.png" />
     <meta property="og:locale" content="zh_TW" />
@@ -34,7 +34,7 @@
             "@id": "https://read-mei.vercel.app/#app",
             "name": "讀咩 ReadMei",
             "url": "https://read-mei.vercel.app/",
-            "description": "讀咩 ReadMei 是免費的閱讀進度記錄 App：以書和單元記錄閱讀頁數，液體進度圖塊隨進度填滿，支援長按快速翻頁、六款番茄鐘、考試倒數與每日配速、六種語言。免註冊，紀錄只存在使用者自己的瀏覽器裡，不上傳。",
+            "description": "讀咩 ReadMei 是免費的閱讀進度記錄 App：以書和單元記錄閱讀頁數，液體進度圖塊隨進度填滿，支援長按快速翻頁、六款番茄鐘、考試倒數與每日配速、六種語言。免註冊，紀錄預設只存在使用者自己的裝置裡；可開啟雲端備份，備份先加密才上傳、伺服器只存密文，換裝置可用同步碼或密碼還原。",
             "applicationCategory": "EducationApplication",
             "operatingSystem": "Web, Android",
             "browserRequirements": "Requires JavaScript",
@@ -71,7 +71,7 @@
               {
                 "@type": "Question",
                 "name": "我的閱讀紀錄存在哪裡？",
-                "acceptedAnswer": { "@type": "Answer", "text": "紀錄只存在你自己的瀏覽器裡，不上傳到伺服器；換裝置不會同步，建議定期在設定裡匯出備份。" }
+                "acceptedAnswer": { "@type": "Answer", "text": "紀錄預設只存在你自己的裝置裡。想換裝置也不怕：可在設定開啟雲端備份，備份會先加密才上傳，伺服器只存看不懂的密文；換裝置時用同步碼（或你自己設的密碼）就能還原。沒開雲端備份的話，建議定期匯出備份檔。" }
               },
               {
                 "@type": "Question",
@@ -81,7 +81,7 @@
               {
                 "@type": "Question",
                 "name": "怎麼安裝 Android 版讀咩 ReadMei？",
-                "acceptedAnswer": { "@type": "Answer", "text": "到 https://read-mei.vercel.app/download/readmei.apk 下載 APK 安裝，或在瀏覽器把網頁版加入主畫面。Android 版有桌面小工具，可顯示書名頁數並按下一頁 +1。" }
+                "acceptedAnswer": { "@type": "Answer", "text": "到 https://read-mei.vercel.app/download/readmei.apk 下載 APK 安裝，或在瀏覽器把網頁版加入主畫面。Android 版有桌面小工具，可看目前書名與進度。" }
               }
             ]
           },
@@ -104,8 +104,8 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="讀咩" />
     <title>讀咩 ReadMei（網頁版）</title>
-    <link rel="preload" as="script" fetchpriority="low" href="assets/app.js?v=2.22.1" />
-    <link rel="stylesheet" href="assets/app.css?v=2.22.1" />
+    <link rel="preload" as="script" fetchpriority="low" href="assets/app.js?v=2.22.2" />
+    <link rel="stylesheet" href="assets/app.css?v=2.22.2" />
     <style>
       /* 載入畫面（App 啟動前）：與 App 同色票，避免白閃 */
       body { margin: 0; background: #f2f2f7; }
@@ -243,7 +243,7 @@
       }
     </style>
     <!-- 更新動畫標記判定：外部檔 assets/boot-head.js（CSP 禁內嵌腳本，v2.20.1） -->
-    <script src="assets/boot-head.js?v=2.22.1"></script>
+    <script src="assets/boot-head.js?v=2.22.2"></script>
   </head>
   <body>
     <div data-app-root="">
@@ -273,7 +273,7 @@
         <div class="boot-update-name" aria-hidden="true">正在更新版本</div>
         <section class="boot-intro" aria-hidden="true">
           <h1>讀咩 ReadMei</h1>
-          <p>讀咩 ReadMei 是免費的閱讀進度記錄 App，幫你記住每一頁：以書和單元記錄讀到第幾頁，不再忘記讀到哪裡。免註冊、無廣告，紀錄只存在你自己的瀏覽器裡，不上傳。</p>
+          <p>讀咩 ReadMei 是免費的閱讀進度記錄 App，幫你記住每一頁：以書和單元記錄讀到第幾頁，不再忘記讀到哪裡。免註冊、無廣告，紀錄預設只存在你自己的裝置裡，可開啟雲端備份加密上傳、換裝置用同步碼或密碼還原。</p>
           <ul>
             <li>以書和單元記錄閱讀頁數，長按快速翻頁</li>
             <li>液體進度圖塊隨進度填滿，手機傾斜液體跟著晃</li>
@@ -288,10 +288,10 @@
     </div>
     <noscript>
       <p style="padding:24px;font-family:system-ui,sans-serif;line-height:1.7">
-        讀咩 ReadMei 需要啟用 JavaScript 才能使用。它是免費的閱讀進度記錄 App：以書和單元記頁數、液體進度圖塊、番茄鐘、考試倒數配速，免註冊，紀錄只存在你的瀏覽器裡。
+        讀咩 ReadMei 需要啟用 JavaScript 才能使用。它是免費的閱讀進度記錄 App：以書和單元記頁數、液體進度圖塊、番茄鐘、考試倒數配速，免註冊，紀錄預設只存在你的裝置裡，可開啟雲端備份加密上傳、換裝置還原。
       </p>
     </noscript>
-    <script defer src="assets/analytics.js?v=2.22.1"></script>
+    <script defer src="assets/analytics.js?v=2.22.2"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <!-- 動畫隔離（v2.20.0，v2.20.1 loader 改放外部 boot.js，CSP 禁內嵌腳本）：app.js 只 preload 下載、不立刻
          執行；等開場播完、環進入轉圈（只剩 transform 旋轉，
@@ -304,6 +304,6 @@
          share-src/src/bootGateLogic.ts appLoadDelayMs 同步。
          boot 看門狗（defer）先掛好錯誤偵測、再延後注入 app.js，
          載入失敗仍由看門狗捕捉（capture 監聽）。 -->
-    <script defer src="assets/boot.js?v=2.22.1"></script>
+    <script defer src="assets/boot.js?v=2.22.2"></script>
   </body>
 </html>
